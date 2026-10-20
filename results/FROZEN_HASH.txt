@@ -1,0 +1,17 @@
+9feab32e40e52ae11d4fbd2b1732e776c419ac0d1e9d998375cf607f86bb527f
+commneg/__init__.py
+commneg/channel.py
+commneg/config.py
+commneg/deadline.py
+commneg/domain.py
+commneg/dso.py
+commneg/gate.py
+commneg/llm.py
+commneg/metrics.py
+commneg/opponent_model.py
+commneg/parallel.py
+commneg/protocol.py
+commneg/provider.py
+commneg/validator.py
+scripts/run_direction_a.py
+scripts/analyze_direction_a.py

@@ -1,0 +1,194 @@
+# commneg — simulator for Proposal v2 (Communication-Aware Confidence Gating)
+
+Status: **direction A (communication-aware deadline management) chosen 20 Oct 2026; closing rule built, pre-registered pilot run.** Mock LLM throughout.
+No real LLM is connected yet, so no result below is evidence about real LLMs.
+
+## Layout
+
+| File | What it implements (Proposal v2 section) |
+|---|---|
+| `commneg/config.py` | every parameter; `[v2]` = from the proposal, `[choice]` = must be frozen before test, `[fix]` = change found during implementation |
+| `commneg/domain.py` | 8,330-bid grid, operator cost J, Uop, provider issue values, feasibility F (4.2) |
+| `commneg/channel.py` | Gilbert–Elliott state shared by both directions, ARQ inside the budget, fragmentation, miss-rate matching, common random numbers (4.5) |
+| `commneg/provider.py` | Boulware / Linear / Conceder / relative TFT, hint facts (some wrong), back-references (4.3) |
+| `commneg/llm.py` | `MockLLM`: cue extractor, proposer, utterance writer. Error rates are parameters. Replace with a real backend (same 3 methods) |
+| `commneg/opponent_model.py` | Bayesian model, 286 weight hypotheses × 20 concession hypotheses (time-dependent + reactive), C_model, decision confidence P_acc, in-reply-to view (5.1–5.2) |
+| `commneg/gate.py` | rho_t, A_t, g_t; gate P and B2; hysteresis (4.6, 5.3–5.4) |
+| `commneg/validator.py` | feasibility + utility band, repair by projection (5.5) |
+| `commneg/dso.py` | Algorithm 1; `policy="tactic"` (v2) or `"target"` (option 1); Pareto filter; all bids in shadow mode; label Y_t |
+| `commneg/protocol.py` | non-blocking rounds, accept + ack, receipt rule, outcome and trace |
+| `commneg/metrics.py` | ECE (equal mass), OG, AUC, negotiation-level bootstrap, constrained logistic fit, risk-controlled tau_H |
+| `commneg/parallel.py` | process-parallel map (results identical to serial) |
+| `commneg/deadline.py` | **direction A**: Gilbert–Elliott burst filter, expected-utility closing rule (backward induction over rounds × channel state), clairvoyant reference |
+| `scripts/run_pilot.py` | pre-declared pilot, G1 (literal and recalibrated) and G2 |
+| `scripts/sweep_mechanism_c.py` | how strong LLM gap-hallucination must be before anything shows |
+| `scripts/fit_gate.py` | validation (random modes), gate fit, thresholds, dry test B0/B1/B2/P/ORACLE/INFO |
+| `scripts/run_pilot_decision.py` | option-1 go/no-go pilot on the decision event (P_acc vs actual acceptance) |
+| `scripts/sweep_severity.py` | deadline × loss sweep: does the channel hurt outcomes anywhere? (incl. in-reply-to arm) |
+| `tests/test_worked_examples.py` | every worked example in v2 as a unit test + a calibration test of the Bayes engine |
+| `tests/test_option1.py` | Pareto filter, P_acc (time-dependent and TFT), normaliser accuracy, hysteresis cap, in-reply-to |
+| `tests/test_deadline.py` | filter vs brute-force enumeration, planner vs hand example and Monte Carlo of the protocol, clairvoyant = planner on a perfect channel, fast multi-round P_acc = direct, filter arm = blind arm on clean |
+| `scripts/run_direction_a.py` | direction-A arms (EU / INFO / NOISY × blind / heur / ge / clairv, B0) on any seed range |
+| `scripts/analyze_direction_a.py` | pre-registered analysis (H1–H6, cluster bootstrap over seeds, Holm) |
+| `PREREGISTRATION_direction_A.md` | frozen design, hypotheses and decision rules (also saved in the project) |
+
+```
+pip install numpy scipy pytest
+python -m pytest -q tests                 # 37 tests, ~20 s
+python scripts/check_pilot_replay.py      # defaults still reproduce the pre-registered pilot
+python scripts/run_pilot.py --n 200 --tag A_default        # v2 belief-level pilot
+python scripts/sweep_mechanism_c.py 160
+python scripts/run_pilot_decision.py --n 300 --tag v3      # option-1 decision-level pilot
+python scripts/fit_gate.py 40 40
+python scripts/sweep_severity.py 100
+python scripts/run_direction_a.py --seed0 600000 --n 400 --tag pilotA --hold tactic \
+    --arms EU-blind,EU-ge,EU-heur,EU-ge@bursty15,INFO-blind,INFO-ge,INFO-clairv,B0
+python scripts/analyze_direction_a.py pilotA
+```
+
+## Changes to v2 forced by the implementation
+
+1. **Offer likelihood normalised per hypothesis.** v2's `P(o|h,τ) ∝ exp(...)` used as a score over h is not a likelihood; hypotheses with few bids near ū get a free bonus. Fixed (`offer_norm=True`).
+2. **Concession curve is unknown → joint posterior over (w, e, r).** With v2's single fixed curve the model is *worse than the prior mean* (L1 0.59 vs 0.64) for Boulware and Conceder opponents. Joint model: L1 0.32 (σ_o = 0.05).
+3. **Cue likelihood meaning.** In v2's binary form, ℓ = 0.75 means the speaker names the true issue only 50% of the time (0.75 / (0.75 + 3·0.25)). `cue_form="categorical"` makes ℓ the probability of a correct cue. Decide which one the paper uses.
+4. **Receipt rule for contracts.** A two-message handshake cannot guarantee common knowledge at a deadline (two generals). The contract exists once the proposer receives the accept; `in_doubt` and `conflict` are counted separately.
+5. **Pilot G1 must be relative to clean.** See finding A.
+
+## Option 1 (chosen 20 Oct 2026): the opponent model sets the concession
+
+`agent.policy = "target"` (v2 behaviour kept as `"tactic"`).
+
+- **Safe mode** = the operator's time-dependent tactic (unchanged).
+- **Full mode** = offer the best bid for the operator among those the model predicts the provider accepts next round, with P_acc(b) ≥ 0.5. The model only uses this bid when it is at least as good as the tactic level u*(t), or in the last `lead` = 2 rounds. Otherwise it holds on the tactic band.
+- **P_acc(b)** = Σ_{h,k} p(h,k)·1[U_h(b) ≥ T_{h,k}(t+1)], the model's own probability that the provider accepts b. This is the **decision confidence** and replaces C_model as the gate input. C_model and E_t are still logged for the H1 analysis.
+- **Shrinkage** = the same rule with a stricter requirement P_acc ≥ p* + (1−p*)(1−C).
+- **Acceptance rule** = AC_next: accept the provider's offer if it is at least as good as the bid I would send.
+- **Validator**: in full mode the tactic band becomes a floor, Uop ≥ u_min.
+- **Label Y_t** = 0 only if the safe bid would be accepted next round and the full bid would not, or if both would be accepted and the full bid gives up more than 0.01 Uop.
+- **Reference methods**: `INFO` (full mode with the true provider), `ORACLE` (gate that knows Y_t).
+
+Model changes needed for option 1:
+6. **Reactive (TFT) hypotheses** in the concession family. Without them, the bids chosen for TFT providers were rated at 0.75 acceptance and accepted 0 of 62 times. A TFT hypothesis needs to know which DSO offers the provider has *seen*. The model assumes all its own offers were delivered. Under DSO→provider loss this assumption is wrong, which gives a real communication mechanism (common-ground uncertainty).
+7. **Fast normaliser**: per-hypothesis utility histogram plus a precomputed table (error < 0.02 in log-likelihood). Runtime 0.13 s per negotiation.
+8. **Hysteresis cap**: η ≤ (1 − τ_H)/2. Otherwise a risk-controlled τ_H near 1 makes full mode unreachable.
+
+## Dry-pilot findings (mock LLM, 200 negotiations per condition, wide link)
+
+**A. The model is overconfident on the clean channel already (OG ≈ +0.26).** The v2 rule "OG ≥ 0.10 in an impaired condition" passes with no communication effect at all. After recalibrating C_model on clean seeds (what B2 does anyway), the residual gap is ≈ 0.00 in every impaired condition (CI ±0.07).
+
+**B. No residual overconfidence even with an extreme mock LLM.** Sweep: gap-hallucination 0 → 100%, high strength, back-references 30% → 60%, narrow link (unsupported cues up to 30%). Recalibrated OG stays between −0.05 and −0.02; G2 dAUC ≈ 0. Reason: ~20 numeric offers dominate a handful of cues, and content-independent loss is *ignorable* for a Bayesian posterior (Rubin 1976).
+
+**C. The gate has no headroom in the current decision design.** Y_t base rate 0.86; C_model AUC for Y_t = 0.53; fitted gate weights on rho, A, g = 0. Always-full (B1) Jt 0.516 vs Oracle 0.520 (impaired). The full value of opponent modelling is B0 − B1 ≈ 0.04 Jt. Cause: every candidate lies on the operator's iso-utility band, so a wrong model only costs the provider's satisfaction (a second-order effect on acceptance time).
+
+These are properties of the *design*, not of the mock LLM, so they will hold with a real LLM unless the design changes.
+
+## Option-1 findings (20 Oct 2026, mock LLM)
+
+Scripts: `scripts/run_pilot_decision.py --n 300` (log `results/pilot_decision_v3.log`), `scripts/fit_gate.py 40 40` (log `results/fit_gate_v3.log`), `scripts/sweep_severity.py 100` (log `results/sweep_severity.log`).
+
+**D. Option 1 creates real stakes.** Dry test, 40 seeds × 20 cells per method:
+
+| Method | Jt clean | Jt impaired | Agreement |
+|---|---|---|---|
+| B0 safe tactic | 0.497 | 0.504 | 0.73 |
+| B1 always full | 0.483 | 0.494 | 0.73 |
+| ORACLE gate (knows Y_t) | 0.454 | 0.465 | 0.78 |
+| INFO (true provider) | 0.421 | 0.434 | 0.81 |
+
+So a perfect gate is worth about 0.03 Jt (≈ €120 per event) and a perfect model about 0.06 Jt. Under v2's design these were about 0.004 and 0.04.
+
+**E. The decision confidence P_acc is overconfident on the clean channel, and not because of communication.** On rounds where the model claims "the provider accepts this bid": P_acc 0.73 vs actual 0.41 (TFT 0.74 vs 0.17). Over *random* bids P_acc is well calibrated (ECE 0.05). The two causes:
+  - the **optimizer's curse**: picking the best bid among those rated acceptable selects bids whose acceptability is overestimated (Smith & Winkler 2006);
+  - **reactive vs time-dependent opponents cannot be told apart** while the DSO concedes on a fixed schedule: posterior mass on TFT hypotheses is 0.2–0.45 for TFT providers and about the same for Linear providers.
+
+**F. Decision-event pilot: NO-GO for the communication hypothesis.** After recalibrating P_acc on clean seeds, the held-out gap in every impaired condition is between −0.005 and +0.027 (95% CIs about ±0.10). G2': ΔAUC −0.009 [−0.033, +0.017]. In the refit, the learned gates again give zero weight to confidence (θ₁ = 0, b = 0). P and B2 collapse to constant policies ("always full" and "always shrinkage").
+
+**G. Why: ignorability.** For a Bayesian model with a correct likelihood, losing or delaying messages independently of their content (bursty loss included, since bursts depend on the channel state and not on content) keeps the posterior calibrated, only less sharp. A channel can bias beliefs only through a *non-ignorable* mechanism:
+  1. timing misattribution: avoided here by using send timestamps;
+  2. **common-ground failure**: a reactive provider acts on the DSO offers *it received*, while the model assumes it received all of them;
+  3. LLM misreadings that depend on gaps: tested in sweep B, no detectable effect.
+
+  Mechanism 2 is real but rare at 15% loss: the provider's anchor offer differs from the model's assumption in 1–4% of TFT rounds. The protocol fix is FIPA-ACL-style **in-reply-to**: each provider offer states which DSO offers it is based on (`model.reply_to=True`).
+
+**H. The channel hurts outcomes through *time*, not beliefs** (`sweep_severity.py`, 100 seeds per cell, same seeds across channels). Increase in Jt versus clean:
+
+| Deadline | Channel | B0 | B1 | INFO (true model) |
+|---|---|---|---|---|
+| D = 8 | bursty 15% | +0.069 | +0.064 | +0.088 |
+| D = 8 | bursty 30% | +0.095 | +0.107 | +0.128 |
+| D = 20 | bursty 30% | +0.058 | +0.049 | +0.058 |
+
+The agent with *perfect* beliefs loses as much as the others, so better beliefs cannot recover this loss. At D = 8, agreement for INFO falls from 0.76 to 0.57 under 30% bursty loss. Tight deadlines also raise the value of modelling: at D = 8, B0 0.632 / B1 0.564 / ORACLE 0.523 / INFO 0.475. In-reply-to (B1rt) changes Jt by at most 0.009.
+
+**I. Channel-aware timing helps a little** (`agent.channel_aware=True`; `sweep_timing.py`). The DSO concedes and closes on an effective deadline D_eff = t + (D − t)·q, where q is the smoothed round-trip success estimated from ρ_t (q = 1 on a clean channel). For B0 at D = 8 this recovers 0.019–0.033 Jt (≈ 2 SE, about 30% of the channel loss) and adds 4–6 points of agreement. For B1 and INFO the effect is within noise. This is a crude heuristic, not a designed policy.
+
+## Reviewer verdict after option 1
+
+The v2 hypothesis (communication evidence makes the confidence gate better) is now contradicted three ways:
+1. **Theory:** ignorable loss does not bias a correct Bayesian model.
+2. **Belief-level pilot:** finding A/B.
+3. **Decision-level pilot:** finding F.
+
+What the simulator *does* support:
+- option 1 makes opponent modelling and gating worth real money (findings D and H);
+- the channel's cost is lost time at tight deadlines (finding H);
+- the same communication evidence is useful for *timing* (finding I).
+
+Decision pending with the author: (A) communication-aware deadline management, (B) a decision-confidence gate against misspecification and the optimizer's curse, or (C) keep v2 and test with a real LLM.
+
+
+## Direction A: communication-aware deadline management (chosen 20 Oct 2026)
+
+**Idea.** Use the communication evidence to decide *when to close*, not whether to trust the model.
+
+**Mechanism.** A Gilbert–Elliott filter turns the arrival record of provider messages (on time, late, missing) into P(burst now). The expected-utility closing rule (`policy="eu"`) runs backward induction over the remaining rounds × channel state, so it accounts for the chance that an offer, and later the accept, get through before the deadline. The same code with the channel model switched off is the blind arm, so the comparison isolates the channel model.
+
+**Development findings (dev seeds only):**
+- **Headroom with a perfect opponent model is large.** At D = 8 with 30% bursty loss, the blind planner loses 0.29 Jt against a clean channel. It waits for the provider's lowest threshold, which comes in the last round, exactly where bursts kill deals. The filter planner recovers about half of this, which is ~86% of what a clairvoyant agent recovers.
+- **The learned-model planner first deadlocked against TFT**, with 0 agreements. The hold rule `tactic` (keep conceding on the safe path while waiting) fixed it. After the fix, the learned planner beats the v2 safe tactic on the clean channel (0.459 vs 0.510 at D = 8), and the filter beats the blind arm in all six impaired cells (pooled −0.024 Jt).
+- **Not supported:** "opponent uncertainty acts as a hedge". In the noisy-oracle sweep, the channel-aware gain stays large at every noise level. Dropped before pre-registration.
+- **Side finding:** the noisy oracle's acceptance probabilities are calibrated for each bid, but the planner's *chosen* bids are overestimated, because picking the best bid also picks the most favourable noise (the winner's curse again).
+
+**Pre-registration:** `PREREGISTRATION_direction_A.md`, frozen at code hash `9feab32e…527f` before any pilot seed was run.
+
+### Pre-registered pilot result (fresh seeds 600000–600399, 400 per cell): **GO**
+
+Run with the frozen code (hash verified at start). Logs: `results/pilotA_run.log`, `results/pilotA_analysis.log`; figure: `results/fig_direction_a_pilotA.png`.
+
+| Test | Estimate (Jt) | 95% CI | Verdict |
+|---|---|---|---|
+| **H1** EU-ge − EU-blind, pooled impaired | **−0.022** | [−0.031, −0.013] | **GO** (≤ −0.01 and CI < 0) |
+| H2 cells with a gain | 6 of 6 | −0.002 to −0.041 | supported |
+| H3 EU-ge − EU-heur | −0.008 | [−0.014, −0.002] | supported (Holm) |
+| H4a clean: EU-ge vs EU-blind | 0 of 800 negotiations differ | — | supported |
+| H4b wrong assumption on clean | +0.010 | [+0.002, +0.017] | supported (bound ≤ 0.02), but the cost is real |
+| H5 INFO-ge − INFO-blind | −0.102 | [−0.117, −0.086] | supported |
+| H5 share of the clairvoyant's gain | 80% | [76%, 83%] | — |
+| H6 EU-ge − B0 (all 8 cells) | −0.048 | [−0.066, −0.031] | supported |
+
+Agreement under loss rises by 7.0 points (EU-ge vs EU-blind). In money, at J₀ = €4,000 per event, H1 is about €88 per event and H5 about €400.
+
+Jt (agreement) for the main arms:
+
+| D | Channel | B0 | EU-blind | EU-ge | INFO-blind | INFO-ge | INFO-clairv |
+|---|---|---|---|---|---|---|---|
+| 8 | clean | 0.545 (0.66) | 0.477 (0.76) | 0.477 (0.76) | 0.401 (0.81) | 0.401 (0.81) | 0.401 (0.81) |
+| 8 | bursty 15% | 0.615 (0.55) | 0.558 (0.64) | 0.555 (0.67) | 0.545 (0.62) | 0.495 (0.70) | 0.470 (0.72) |
+| 8 | bursty 30% | 0.669 (0.47) | 0.631 (0.54) | 0.612 (0.60) | 0.669 (0.45) | 0.560 (0.63) | 0.534 (0.64) |
+| 8 | indep 30% | 0.659 (0.48) | 0.628 (0.54) | 0.587 (0.65) | 0.657 (0.47) | 0.521 (0.69) | 0.497 (0.69) |
+| 12 | clean | 0.524 (0.70) | 0.475 (0.75) | 0.475 (0.75) | 0.401 (0.81) | 0.401 (0.81) | 0.401 (0.81) |
+| 12 | bursty 15% | 0.563 (0.64) | 0.536 (0.66) | 0.534 (0.69) | 0.517 (0.66) | 0.464 (0.76) | 0.436 (0.77) |
+| 12 | bursty 30% | 0.603 (0.57) | 0.605 (0.56) | 0.575 (0.65) | 0.646 (0.49) | 0.508 (0.71) | 0.482 (0.72) |
+| 12 | indep 30% | 0.596 (0.58) | 0.612 (0.54) | 0.574 (0.64) | 0.625 (0.52) | 0.501 (0.71) | 0.479 (0.72) |
+
+**Reading.**
+- A planner that is rational about the deadline but blind to the channel is fragile: it pushes agreement to the last rounds. INFO-blind under 30% loss is no better than the v2 safe tactic.
+- The channel filter fixes most of this. The gain is large with an accurate opponent model (0.10 Jt) and smaller but reliable with the learned one (0.022 Jt).
+- The gap between the two suggests the filter's value will grow as opponent models (LLMs) improve. That is an interpretation, not something this pilot tested.
+
+**Not shown yet:**
+- a real LLM in the loop;
+- narrow links, delay channels and measured traces;
+- more than one misspecified channel model;
+- a per-round cost of time;
+- several providers at once.

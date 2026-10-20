@@ -1,0 +1,285 @@
+{
+ "tag": "v2_default",
+ "config": {
+  "domain": {
+   "R_kw": 400.0,
+   "win_start_min": 1080,
+   "win_end_min": 1200,
+   "voll": 5000.0,
+   "q_vals": [
+    50,
+    100,
+    150,
+    200,
+    250,
+    300,
+    350,
+    400,
+    450,
+    500
+   ],
+   "s_vals": [
+    1050,
+    1065,
+    1080,
+    1095,
+    1110,
+    1125,
+    1140
+   ],
+   "d_vals": [
+    30,
+    45,
+    60,
+    75,
+    90,
+    105,
+    120
+   ],
+   "c_vals": [
+    200,
+    250,
+    300,
+    350,
+    400,
+    450,
+    500,
+    550,
+    600,
+    650,
+    700,
+    750,
+    800,
+    850,
+    900,
+    950,
+    1000
+   ],
+   "c_cap": 1000,
+   "latest_end_min": 1230,
+   "notice_min": 0
+  },
+  "channel": {
+   "name": "clean",
+   "target_miss": 0.0,
+   "link": "wide",
+   "latency_ms": 50.0,
+   "rto_ms": 200.0,
+   "retries": 2,
+   "budget_ms": 300.0,
+   "p_bg": 0.3,
+   "p_loss_good": 0.01,
+   "p_loss_bad": 0.8,
+   "payload_bytes": 200,
+   "delay_frac": 0.15,
+   "delay_max_rounds": 2
+  },
+  "provider": {
+   "tactic": "linear",
+   "reservation_range": [
+    0.3,
+    0.5
+   ],
+   "band": 0.03,
+   "p_hint": 0.6,
+   "p_wrong_hint": 0.15,
+   "p_ref": 0.3,
+   "strength_probs": [
+    0.3,
+    0.4,
+    0.3
+   ]
+  },
+  "llm": {
+   "p_misread": 0.05,
+   "p_gap_hallucination": 0.5,
+   "p_proposal_noise": 0.15,
+   "p_invalid": 0.05,
+   "p_unparseable": 0.01,
+   "utter_bytes": [
+    250,
+    700
+   ]
+  },
+  "model": {
+   "weight_step": 0.1,
+   "eps": 0.2,
+   "sigma_o": 0.1,
+   "ubar_end": 0.5,
+   "cue_ell": [
+    0.6,
+    0.75,
+    0.9
+   ],
+   "cue_form": "binary",
+   "offer_norm": true,
+   "temper_gaps": false
+  },
+  "agent": {
+   "deadline": 20,
+   "u_min": 0.55,
+   "beta": 0.5,
+   "band": 0.03,
+   "window": 6,
+   "tau_h": 0.8,
+   "tau_l": 0.4,
+   "eta": 0.05,
+   "no_harm": 0.01,
+   "method": "P",
+   "theta": [
+    -0.5,
+    1.0,
+    2.0,
+    0.8,
+    0.6
+   ],
+   "theta_b2": [
+    0.0,
+    1.0
+   ],
+   "use_llm_proposer": true,
+   "two_modes": false,
+   "features": [
+    "rho",
+    "age",
+    "gap"
+   ]
+  }
+ },
+ "conditions": [
+  {
+   "condition": "clean",
+   "negotiations": 200,
+   "rounds": 3354,
+   "mean_C": 0.4255053838185535,
+   "P_E": 0.1592128801431127,
+   "OG": 0.26629250367544083,
+   "OG_ci": [
+    0.216016879245491,
+    0.317939476845022
+   ],
+   "ECE": 0.2667953141806286,
+   "l1_err": 0.5467626919935439,
+   "top_issue_acc": 0.699165175909362,
+   "miss_rate": 0.0,
+   "lost_rate": 0.0,
+   "unsupported_cue_rate": 0.04207573632538569,
+   "halluc_per_neg": 0.0,
+   "agreement": 0.73,
+   "Jt": 0.5090718750000001,
+   "in_doubt": 0.15,
+   "OG_by_tactic": {
+    "boulware": 0.2987240540919611,
+    "linear": -0.1918325924748579,
+    "conceder": 0.7023328274062749,
+    "tft": 0.32496574832143765
+   },
+   "OG_minus_clean": 0.0
+  },
+  {
+   "condition": "indep",
+   "negotiations": 200,
+   "rounds": 3372,
+   "mean_C": 0.4032506222499216,
+   "P_E": 0.15688018979833926,
+   "OG": 0.24637043245158233,
+   "OG_ci": [
+    0.19454822723048118,
+    0.2979772478194985
+   ],
+   "ECE": 0.24878086232650581,
+   "l1_err": 0.5467927112744021,
+   "top_issue_acc": 0.6897983392645315,
+   "miss_rate": 0.14594747057208357,
+   "lost_rate": 0.05379013272589123,
+   "unsupported_cue_rate": 0.046120058565153735,
+   "halluc_per_neg": 0.09,
+   "agreement": 0.715,
+   "Jt": 0.5160164062500001,
+   "in_doubt": 0.155,
+   "OG_by_tactic": {
+    "boulware": 0.27609648661426445,
+    "linear": -0.1982898821522074,
+    "conceder": 0.6790023123470786,
+    "tft": 0.2976191953929551
+   },
+   "OG_minus_clean": -0.0199220712238585
+  },
+  {
+   "condition": "bursty",
+   "negotiations": 200,
+   "rounds": 3382,
+   "mean_C": 0.3772610470305006,
+   "P_E": 0.14547604967474867,
+   "OG": 0.23178499735575195,
+   "OG_ci": [
+    0.18252241736558317,
+    0.2817537203510379
+   ],
+   "ECE": 0.2342783017080398,
+   "l1_err": 0.5582912050748069,
+   "top_issue_acc": 0.6685393258426966,
+   "miss_rate": 0.14927964716741807,
+   "lost_rate": 0.11449592564298447,
+   "unsupported_cue_rate": 0.08018154311649017,
+   "halluc_per_neg": 0.26,
+   "agreement": 0.69,
+   "Jt": 0.5314070312500001,
+   "in_doubt": 0.145,
+   "OG_by_tactic": {
+    "boulware": 0.24921335506049994,
+    "linear": -0.1865998578945426,
+    "conceder": 0.6523199411457407,
+    "tft": 0.27787586697937267
+   },
+   "OG_minus_clean": -0.03450750631968888
+  },
+  {
+   "condition": "delay",
+   "negotiations": 200,
+   "rounds": 3388,
+   "mean_C": 0.4198119871774416,
+   "P_E": 0.15141676505312868,
+   "OG": 0.26839522212431294,
+   "OG_ci": [
+    0.22056020646422883,
+    0.316339101330502
+   ],
+   "ECE": 0.2701174126802454,
+   "l1_err": 0.5496501759436216,
+   "top_issue_acc": 0.6968713105076741,
+   "miss_rate": 0.1396896029452144,
+   "lost_rate": 0.0,
+   "unsupported_cue_rate": 0.04247910863509749,
+   "halluc_per_neg": 0.035,
+   "agreement": 0.69,
+   "Jt": 0.5315320312500001,
+   "in_doubt": 0.18,
+   "OG_by_tactic": {
+    "boulware": 0.30099461879046824,
+    "linear": -0.167677793612795,
+    "conceder": 0.681707054487094,
+    "tft": 0.3249349825656576
+   },
+   "OG_minus_clean": 0.0021027184488721096
+  }
+ ],
+ "G2": {
+  "dauc": 0.04231439844997492,
+  "ci": [
+   0.018060174881011987,
+   0.06642913564122711
+  ],
+  "coef_full": [
+   2.705,
+   0.067,
+   -0.963,
+   -0.214,
+   -0.176
+  ],
+  "auc_base": null
+ },
+ "G1_pass": true,
+ "G2_pass": true,
+ "seconds": 17.622720956802368
+}

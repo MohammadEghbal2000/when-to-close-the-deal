@@ -1,0 +1,25 @@
+  ran clean/wide (37s)
+  ran indep/wide (72s)
+  ran bursty/wide (107s)
+  ran delay/wide (143s)
+  ran bursty/narrow (178s)
+
+== decision-event pilot [v3] (179s), recalibration on clean: a=-0.58 b=0.22
+condition       n_tgt  P_acc    acc     gap    AUC       recal gap [95% CI] rand ECE CG-miss  miss agree    Jt
+clean/wide        232  0.726  0.414  +0.312  0.587  +0.045 [-0.060,+0.147]    0.046   0.000 0.000  0.73 0.505
+                by tactic (n, P_acc, accept): {'boulware': (77, 0.676, 0.403), 'linear': (49, 0.708, 0.633), 'conceder': (36, 0.823, 0.611), 'tft': (70, 0.744, 0.171)}   TFT accept | CG ok: (70, 0.17142857142857143), | CG broken: (0, None)
+                random-bid reliability (lo, hi, n, pred, actual): [(0.05, 0.3, 1954, 0.139, 0.172), (0.3, 0.5, 469, 0.392, 0.471), (0.5, 0.7, 270, 0.592, 0.578), (0.7, 0.9, 280, 0.801, 0.714), (0.9, 1.01, 703, 0.982, 0.922)]
+indep/wide        256  0.712  0.414  +0.298  0.599  +0.027 [-0.083,+0.135]    0.045   0.013 0.148  0.72 0.514
+                by tactic (n, P_acc, accept): {'boulware': (90, 0.652, 0.411), 'linear': (57, 0.733, 0.632), 'conceder': (38, 0.8, 0.658), 'tft': (71, 0.724, 0.113)}   TFT accept | CG ok: (71, 0.11267605633802817), | CG broken: (0, None)
+                random-bid reliability (lo, hi, n, pred, actual): [(0.05, 0.3, 2108, 0.134, 0.164), (0.3, 0.5, 486, 0.391, 0.475), (0.5, 0.7, 315, 0.587, 0.584), (0.7, 0.9, 305, 0.807, 0.721), (0.9, 1.01, 705, 0.98, 0.918)]
+bursty/wide       259  0.734  0.459  +0.275  0.643  -0.005 [-0.102,+0.094]    0.040   0.038 0.150  0.70 0.524
+                by tactic (n, P_acc, accept): {'boulware': (81, 0.679, 0.444), 'linear': (58, 0.744, 0.724), 'conceder': (47, 0.795, 0.617), 'tft': (73, 0.748, 0.164)}   TFT accept | CG ok: (71, 0.16901408450704225), | CG broken: (2, 0.0)
+                random-bid reliability (lo, hi, n, pred, actual): [(0.05, 0.3, 2179, 0.134, 0.167), (0.3, 0.5, 517, 0.397, 0.472), (0.5, 0.7, 286, 0.592, 0.601), (0.7, 0.9, 292, 0.8, 0.716), (0.9, 1.01, 693, 0.98, 0.937)]
+delay/wide        265  0.717  0.434  +0.283  0.639  +0.017 [-0.083,+0.113]    0.042   0.009 0.141  0.69 0.529
+                by tactic (n, P_acc, accept): {'boulware': (81, 0.67, 0.407), 'linear': (61, 0.739, 0.689), 'conceder': (43, 0.757, 0.628), 'tft': (80, 0.726, 0.163)}   TFT accept | CG ok: (80, 0.1625), | CG broken: (0, None)
+                random-bid reliability (lo, hi, n, pred, actual): [(0.05, 0.3, 2076, 0.138, 0.171), (0.3, 0.5, 468, 0.395, 0.468), (0.5, 0.7, 296, 0.592, 0.557), (0.7, 0.9, 306, 0.803, 0.719), (0.9, 1.01, 713, 0.983, 0.93)]
+bursty/narrow     271  0.712  0.443  +0.269  0.618  +0.001 [-0.102,+0.098]    0.042   0.038 0.215  0.70 0.527
+                by tactic (n, P_acc, accept): {'boulware': (79, 0.661, 0.43), 'linear': (66, 0.706, 0.667), 'conceder': (54, 0.756, 0.556), 'tft': (72, 0.741, 0.167)}   TFT accept | CG ok: (70, 0.15714285714285714), | CG broken: (2, 0.5)
+                random-bid reliability (lo, hi, n, pred, actual): [(0.05, 0.3, 2535, 0.132, 0.142), (0.3, 0.5, 573, 0.394, 0.454), (0.5, 0.7, 333, 0.594, 0.556), (0.7, 0.9, 333, 0.798, 0.709), (0.9, 1.01, 680, 0.979, 0.924)]
+G2' dAUC = -0.0093  95% CI [-0.0333,+0.0173]  coef(1, logitP, rho, A, g) for FAILURE = [-0.724, -0.408, 1.587, 0.176, 0.273]  (n_train 505)
+G1' pass: False   G2' pass (point >= 0.03): False   G2' strict (CI > 0): False   -> NO-GO (dry run, mock LLM)
