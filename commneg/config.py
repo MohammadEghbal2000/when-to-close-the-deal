@@ -12,6 +12,8 @@ from typing import Tuple
 LLM_PROVIDER = "openai"
 LLM_MODEL_ID = "gpt-4.1-mini-2025-04-14"
 LLM_PROMPT_VERSION = "v1"
+# Second extractor for the sensitivity analysis (extraction only; the bank texts stay from LLM_MODEL_ID).
+LLM_MODEL_ID_SENS = "gpt-4o-mini-2024-07-18"
 
 
 @dataclass(frozen=True)

@@ -35,14 +35,15 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--dry-run", action="store_true")
     ap.add_argument("--workers", type=int, default=8)
+    ap.add_argument("--model", default=LLM_MODEL_ID, help="pinned id from config (sensitivity: LLM_MODEL_ID_SENS)")
     a = ap.parse_args()
     utt = read_jsonl(os.path.join(BANK_DIR, UTTERANCES))
     if not utt:
         sys.exit("bank/utterances.jsonl is empty: run scripts/build_utterance_bank.py first")
     path = os.path.join(BANK_DIR, EXTRACTIONS)
     done = {r["key"] for r in read_jsonl(path)}
-    todo = [(c, t) for c, t in jobs(utt) if extraction_key(LLM_MODEL_ID, LLM_PROMPT_VERSION, c, t) not in done]
-    print(f"model {LLM_MODEL_ID}, prompt {LLM_PROMPT_VERSION}: {len(jobs(utt))} extractions, "
+    todo = [(c, t) for c, t in jobs(utt) if extraction_key(a.model, LLM_PROMPT_VERSION, c, t) not in done]
+    print(f"model {a.model}, prompt {LLM_PROMPT_VERSION}: {len(jobs(utt))} extractions, "
           f"{len(todo)} API calls needed")
     if a.dry_run or not todo:
         return
@@ -51,8 +52,8 @@ def main():
 
     def one(job):
         c, t = job
-        obj, text, use = chat_json(cl, EXTRACT_SYSTEM, extract_user(c, t), EXTRACT_SCHEMA, "cue")
-        return dict(key=extraction_key(LLM_MODEL_ID, LLM_PROMPT_VERSION, c, t), model=LLM_MODEL_ID,
+        obj, text, use = chat_json(cl, EXTRACT_SYSTEM, extract_user(c, t), EXTRACT_SCHEMA, "cue", a.model)
+        return dict(key=extraction_key(a.model, LLM_PROMPT_VERSION, c, t), model=a.model,
                     prompt_version=LLM_PROMPT_VERSION, context=c, text=t, raw=obj,
                     result=parse_result(obj), usage=use)
 

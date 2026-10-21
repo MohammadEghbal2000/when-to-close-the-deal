@@ -370,3 +370,35 @@ Gain at λ = 0.75 minus gain at λ = 0: −0.003 [−0.019, +0.014]. At λ = 1 m
   the last rounds, where bursts kill deals. A little model uncertainty protects it.
 - So the filter's large value is protection against confident waiting. It grows sharply as the
   acceptance model approaches certainty, not smoothly with model quality.
+
+## Sensitivity: second extractor model (21 Oct 2026)
+
+`gpt-4o-mini-2024-07-18` (`LLM_MODEL_ID_SENS`) ran the same 1,100 extractions on the same bank
+texts (`results/extractor_report_E1_gpt-4o-mini-2024-07-18.txt`). Same picture: issue misread
+0.035, relation wrong 2/480, **gap hallucination 0/60 with both prompts**, false cues 0/20. Strength
+is inflated even more (exact 0.37; most "low" read as medium or high). Both models are from one
+vendor; that is a limit.
+
+## Validation runs and power analysis (21 Oct 2026, seeds 700000–700199)
+
+Planning only, not results. V1: the pilot's eight arms with real LLM text (`source=bank`),
+200 seeds per cell. V2: urgency 7 min/round, EU-blind vs EU-ge. Logs:
+`results/validation_run.log`, `results/power_main.log`; script `scripts/power_main.py`
+(tests `tests/test_power.py`).
+
+| Estimand | Estimate | sd per seed | Seeds for 90% power (estimate / conservative) |
+|---|---|---|---|
+| H1 EU-ge − EU-blind, impaired | −0.014 | 0.084 | 836 / not reachable under the pilot rule |
+| H3 EU-ge − EU-heur | −0.005 | 0.061 | 1,864 / not reachable |
+| H4b wrong assumption on clean (margin 0.02) | +0.007 | 0.060 | 292 / 888 |
+| H5 INFO-ge − INFO-blind | −0.098 | 0.170 | 40 / 56 |
+| H6 EU-ge − B0 | −0.043 | 0.141 | 144 / 288 |
+| HU urgency changes the gain | +0.009 | 0.102 | 1,632 / not reachable |
+
+- **With real LLM text the effect is smaller than in the pilot** (−0.014 vs −0.022 with
+  MockLLM), close to the pilot's GO threshold of −0.01.
+- At 1,000 seeds per cell, a standard superiority test (one-sided 0.025) has power 0.96 if the
+  true effect is −0.010 and 1.00 at −0.014. The pilot rule (point ≤ −0.01 and CI < 0) has power
+  0.50 at −0.010. H3 has power 0.63.
+- HU is not powered at any feasible size, and urgency runs are slow (V2: 70 min for 3,200
+  negotiations, against 12.5 min for 12,800 in V1).

@@ -16,10 +16,10 @@ def client():
     return OpenAI()
 
 
-def chat_json(cl, system, user, schema, name):
-    """One call; returns (parsed JSON, raw text, usage dict)."""
+def chat_json(cl, system, user, schema, name, model=LLM_MODEL_ID):
+    """One call; returns (parsed JSON, raw text, usage dict). model: a pinned id from config."""
     r = cl.chat.completions.create(
-        model=LLM_MODEL_ID, temperature=0, seed=0,
+        model=model, temperature=0, seed=0,
         messages=[{"role": "system", "content": system}, {"role": "user", "content": user}],
         response_format={"type": "json_schema",
                          "json_schema": {"name": name, "schema": schema, "strict": True}})

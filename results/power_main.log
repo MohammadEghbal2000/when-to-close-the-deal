@@ -1,0 +1,12 @@
+Power analysis from valV1 + valV2_u7: 200 validation seeds per cell.
+Secondary tests: one-sided, Bonferroni alpha = 0.05/5 (conservative for Holm). Power 0.90.
+
+estimand                                              estimate  sd/seed 80% CI near null  n (est)  n (cons)  MCSE@n
+H1 EU-ge - EU-blind, impaired                          -0.0137   0.0842          -0.0061      836       n/a  0.0029
+H3 EU-ge - EU-heur, impaired                           -0.0051   0.0607          +0.0004     1864       n/a  0.0014
+H4b EU-ge@bursty15 - EU-blind, clean (margin +0.02)    +0.0072   0.0604          +0.0127      292       888  0.0020
+H5 INFO-ge - INFO-blind, impaired                      -0.0981   0.1700          -0.0826       40        56  0.0227
+H6 EU-ge - B0, all cells                               -0.0428   0.1412          -0.0300      144       288  0.0083
+HU gain(urgency 7) - gain(no urgency), impaired        +0.0092   0.1024          -0.0001     1632       n/a  0.0025
+
+n/a = the estimate (or its conservative end) is on the wrong side of the null: not powered.

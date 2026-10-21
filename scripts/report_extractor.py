@@ -8,7 +8,7 @@ Reads bank/utterances.jsonl and bank/extractions.jsonl (no API calls) and report
 next to MockLLM's p_misread and p_gap_hallucination. Rates are over bank items, which the
 simulation picks uniformly. 95% Wilson intervals.
 
-Usage: py -3.12 scripts/report_extractor.py   (writes results/extractor_report_E1.{txt,json})
+Usage: py -3.12 scripts/report_extractor.py [model id]   (writes results/extractor_report_E1[_model].{txt,json})
 """
 import json, math, os, sys
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
@@ -31,14 +31,14 @@ def rate(k, n):
     return dict(k=k, n=n, p=p, lo=lo, hi=hi, txt=f"{p:.3f} [{lo:.3f}, {hi:.3f}] ({k}/{n})")
 
 
-def report(utt, ext):
+def report(utt, ext, model=LLM_MODEL_ID):
     res = {r["key"]: r["result"] for r in ext}
-    look = lambda c, t: res.get(extraction_key(LLM_MODEL_ID, LLM_PROMPT_VERSION, c, t))
+    look = lambda c, t: res.get(extraction_key(model, LLM_PROMPT_VERSION, c, t))
     hint = [(u, look("none", u["text"])) for u in utt if u["kind"] == "hint"]
     missing_keys = sum(r is None for _, r in hint)
     hint = [(u, r) for u, r in hint if r is not None]
     cue = [(u, r) for u, r in hint if r["issue"] is not None and r["relation"] is not None]
-    out = dict(model=LLM_MODEL_ID, prompt_version=LLM_PROMPT_VERSION, missing_keys=missing_keys)
+    out = dict(model=model, prompt_version=LLM_PROMPT_VERSION, missing_keys=missing_keys)
     out["hint_issue_acc"] = rate(sum(r["issue"] == u["fact"][1] for u, r in hint), len(hint))
     out["hint_relation_acc"] = rate(sum(r["relation"] == u["fact"][0] for u, r in hint), len(hint))
     out["hint_both_acc"] = rate(sum(r["issue"] == u["fact"][1] and r["relation"] == u["fact"][0]
@@ -64,7 +64,7 @@ def report(utt, ext):
     br = [u for u in utt if u["kind"] == "backref"]
     br_texts = {u["text"] for u in br}
     rec = [r["result"] for r in ext if r["context"].startswith("earlier: ") and r["text"] in br_texts
-           and r["model"] == LLM_MODEL_ID and r["prompt_version"] == LLM_PROMPT_VERSION]
+           and r["model"] == model and r["prompt_version"] == LLM_PROMPT_VERSION]
     out["backref_received_refers_back"] = rate(sum(r["refers_back"] for r in rec), len(rec))
     mis = [look("missing", u["text"]) for u in br]
     mis = [r for r in mis if r is not None]
@@ -114,12 +114,14 @@ def main():
     ext = read_jsonl(os.path.join(BANK_DIR, EXTRACTIONS))
     if not utt or not ext:
         sys.exit("bank is empty: run build_utterance_bank.py and extract_bank.py first")
-    o = report(utt, ext)
+    model = sys.argv[1] if len(sys.argv) > 1 else LLM_MODEL_ID     # e.g. LLM_MODEL_ID_SENS
+    o = report(utt, ext, model)
     txt = as_text(o)
     print(txt)
     os.makedirs("results", exist_ok=True)
-    open("results/extractor_report_E1.txt", "w", encoding="utf-8").write(txt + "\n")
-    json.dump(o, open("results/extractor_report_E1.json", "w"), indent=1)
+    out = "results/extractor_report_E1" + ("" if model == LLM_MODEL_ID else f"_{model}")
+    open(out + ".txt", "w", encoding="utf-8").write(txt + "\n")
+    json.dump(o, open(out + ".json", "w"), indent=1)
 
 
 if __name__ == "__main__":
