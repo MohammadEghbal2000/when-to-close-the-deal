@@ -34,52 +34,68 @@ class Provider:
         self.U = dom.V @ self.w
         self.feas = dom.feasible_mask(capacity, earliest_start)
         self.Umax = self.U[self.feas].max()
+        self.cap, self.e0, self._um = capacity, earliest_start, {}
         self.hint_msgs = {}            # seq -> fact actually stated (possibly wrong)
         self.first_dso_u = None
         self.first_dso_seq = None     # which DSO offer the provider anchors on (in-reply-to)
         self.committed = None          # flat bid index
         self.pending_accept = None     # seq of DSO offer we accepted
 
+    # ---- feasibility in round t (E4 urgency; without it, the fixed set) ----
+    def F(self, t):
+        if self.dom.cfg.urgency_min_per_round == 0:
+            return self.feas
+        return self.dom.feasible_at(self.cap, self.e0, t)
+
+    def UM(self, t):
+        if self.dom.cfg.urgency_min_per_round == 0:
+            return self.Umax
+        m = self.F(t)
+        if id(m) not in self._um:
+            self._um[id(m)] = self.U[m].max()
+        return self._um[id(m)]
+
     # ---- concession ----
     def target(self, t, latest_dso_u):
         c = self.cfg
         if c.tactic == "tft":
             if latest_dso_u is None or self.first_dso_u is None:
-                return self.Umax
+                return self.UM(t)
             give = max(0.0, latest_dso_u - self.first_dso_u)
-            return max(self.r, self.Umax - give)
+            return max(self.r, self.UM(t) - give)
         e = TACTIC_E[c.tactic]
-        return self.r + (self.Umax - self.r) * (1 - (t / self.D) ** (1 / e))
+        return self.r + (self.UM(t) - self.r) * (1 - (t / self.D) ** (1 / e))
 
     def accept_mask(self, t_next):
         """Which DSO bids the provider WOULD accept if delivered in round t_next."""
         if self.cfg.tactic == "tft":
             if self.first_dso_u is None:
-                tgt = np.full(self.dom.N, self.Umax)
+                tgt = np.full(self.dom.N, self.UM(t_next))
             else:
-                tgt = np.maximum(self.r, self.Umax - np.maximum(0.0, self.U - self.first_dso_u))
+                tgt = np.maximum(self.r, self.UM(t_next) - np.maximum(0.0, self.U - self.first_dso_u))
         else:
             tgt = self.target(t_next, None)
-        return self.feas & (self.U >= tgt)
+        return self.F(t_next) & (self.U >= tgt)
 
     def threshold(self, t_next):
         """Acceptance threshold for every bid if it arrives for decision in round t_next
         (inf if infeasible). accept_mask(t) == (U >= threshold(t))."""
         if self.cfg.tactic == "tft":
             if self.first_dso_u is None:
-                thr = np.full(self.dom.N, self.Umax)
+                thr = np.full(self.dom.N, self.UM(t_next))
             else:
-                thr = np.maximum(self.r, self.Umax - np.maximum(0.0, self.U - self.first_dso_u))
+                thr = np.maximum(self.r, self.UM(t_next) - np.maximum(0.0, self.U - self.first_dso_u))
         else:
             thr = np.full(self.dom.N, self.target(t_next, None))
-        return np.where(self.feas, thr, np.inf)
+        return np.where(self.F(t_next), thr, np.inf)
 
-    def choose_bid(self, tgt, ref_bid):
-        band = self.feas & (self.U >= tgt) & (self.U <= tgt + self.cfg.band)
+    def choose_bid(self, tgt, ref_bid, t):
+        feas = self.F(t)
+        band = feas & (self.U >= tgt) & (self.U <= tgt + self.cfg.band)
         cand = np.nonzero(band)[0]
         if len(cand) == 0:
-            above = np.nonzero(self.feas & (self.U >= tgt))[0]
-            cand = above[[np.argmin(self.U[above])]] if len(above) else np.nonzero(self.feas)[0][[0]]
+            above = np.nonzero(feas & (self.U >= tgt))[0]
+            cand = above[[np.argmin(self.U[above])]] if len(above) else np.nonzero(feas)[0][[0]]
         if ref_bid is None:
             return int(cand[np.argmax(self.U[cand])])
         dist = np.abs(self.dom.V[cand] - self.dom.V[ref_bid]).sum(1)
@@ -143,10 +159,10 @@ class Provider:
         if self.pending_accept is not None:                       # keep re-sending accept
             return dict(kind="accept", bid=self.pending_bid, ref=self.pending_accept,
                         utter=None, bytes=64)
-        if latest is not None and lu >= tgt and self.feas[latest["bid"]]:
+        if latest is not None and lu >= tgt and self.F(t)[latest["bid"]]:
             self.pending_accept, self.pending_bid = latest["seq"], latest["bid"]
             return dict(kind="accept", bid=latest["bid"], ref=latest["seq"], utter=None, bytes=64)
-        bid = self.choose_bid(tgt, latest["bid"] if latest else None)
+        bid = self.choose_bid(tgt, latest["bid"] if latest else None, t)
         utt = self.make_utterance(t)
         # in-reply-to fields (FIPA-ACL style): which DSO offers this reply is based on
         return dict(kind="offer", bid=bid, ref=None, utter=utt, bytes=utt["bytes"] + 32,

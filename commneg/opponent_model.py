@@ -39,13 +39,16 @@ def cue_predicate(H, relation, issue):
 
 
 class OpponentModel:
-    def __init__(self, dom, mcfg, deadline, feas=None):
+    def __init__(self, dom, mcfg, deadline, feas=None, feas_at=None):
+        """feas_at: round -> the provider's feasible set in that round (E4 urgency); None = the
+        fixed set `feas` in every round (the pilot's model)."""
         self.dom, self.cfg, self.D = dom, mcfg, deadline
         self.H = simplex_grid(mcfg.weight_step)
         self.UH = dom.V @ self.H.T                         # (N bids, nH)
         self.feas = np.ones(dom.N, bool) if feas is None else feas
         self._fkey = hashlib.md5(self.feas.tobytes()).hexdigest()
         self.Umax = self.UH[self.feas].max(0)              # (nH,)
+        self.feas_at, self._per_set = feas_at, {}
         if mcfg.concession == "joint":
             self.K = [(e, r) for e in mcfg.e_grid for r in mcfg.r_grid]
             if mcfg.reactive:
@@ -89,24 +92,35 @@ class OpponentModel:
         first, _ = self._first_last(t_next + 1)
         return first
 
+    def _set(self, t):
+        """(feasible mask, cache key, Umax per hypothesis) in round t."""
+        if self.feas_at is None:
+            return self.feas, self._fkey, self.Umax
+        m = self.feas_at(t)
+        if id(m) not in self._per_set:                     # masks are cached objects (Domain)
+            self._per_set[id(m)] = (m, hashlib.md5(m.tobytes()).hexdigest(), self.UH[m].max(0))
+        return self._per_set[id(m)]
+
     def ubar(self, tau, k=None):
         """Concession level: scalar (fixed) or vector over h (joint, k index)."""
         x = min(1.0, tau / self.D)
+        Umax = self._set(tau)[2]
         if self.K[0] is None:
             return 1 - (1 - self.cfg.ubar_end) * x
         e, r = self.K[k]
         if e == "tft":
             first, last = self._first_last(tau)
             if first is None:
-                return self.Umax.copy()
+                return Umax.copy()
             give = np.maximum(0.0, self.UH[last] - self.UH[first])
-            return np.maximum(r, self.Umax - give)
-        return r + (self.Umax - r) * (1 - x ** (1 / e))
+            return np.maximum(r, Umax - give)
+        return r + (Umax - r) * (1 - x ** (1 / e))
 
-    def _hist(self):
-        key = (self._fkey, self.cfg.weight_step)
+    def _hist(self, tau):
+        feas, fkey, _ = self._set(tau)
+        key = (fkey, self.cfg.weight_step)
         if key not in _HIST:
-            Uf = self.UH[self.feas]                                    # (nf, nH)
+            Uf = self.UH[feas]                                         # (nf, nH)
             ib = np.clip(np.rint(Uf / BIN).astype(int), 0, len(CENTERS) - 1)
             Hc = np.zeros((len(self.H), len(CENTERS)))
             for h in range(len(self.H)):
@@ -114,12 +128,12 @@ class OpponentModel:
             _HIST[key] = np.log(np.maximum(Hc, 1e-300)), Hc > 0
         return _HIST[key]
 
-    def _ztable(self):
+    def _ztable(self, tau):
         """L[h, j] = log sum_b exp(-(U_h(b) - c_j)^2 / 2 sigma^2) for every grid level c_j.
         Built once per (feasible set, sigma); afterwards a normaliser is an O(nH) lookup."""
-        key = (self._fkey, self.cfg.weight_step, self.cfg.sigma_o)
+        key = (self._set(tau)[1], self.cfg.weight_step, self.cfg.sigma_o)
         if key not in _LOGZ:
-            logc, nz = self._hist()
+            logc, nz = self._hist(tau)
             L = np.empty((len(self.H), len(CENTERS)))
             K = -0.5 * ((CENTERS[:, None] - CENTERS[None, :]) / self.cfg.sigma_o) ** 2  # (ub, bin)
             for h in range(len(self.H)):
@@ -131,7 +145,7 @@ class OpponentModel:
 
     def _logZ_k(self, tau, k):
         """Normaliser of the offer likelihood, by linear interpolation in the table."""
-        L = self._ztable()
+        L = self._ztable(tau)
         ub = np.clip(np.broadcast_to(self.ubar(tau, k), (len(self.H),)), 0, 1)
         x = ub / BIN
         j = np.minimum(np.floor(x).astype(int), len(CENTERS) - 2)
@@ -198,18 +212,21 @@ class OpponentModel:
         p = np.exp(self.logp - self.logp.max()); p /= p.sum()          # (nH, nK)
         out = np.zeros(len(bids))
         Ub = self.UH[bids]                                             # (nb, nH)
+        feas, _, Umax = self._set(t_next)
         first = self._next_anchor(t_next)          # b itself would be the latest offer
         for k in range(len(self.K)):
             if self.K[k] is not None and self.K[k][0] == "tft":
                 r = self.K[k][1]
                 if first is None:
-                    T = np.broadcast_to(self.Umax, Ub.shape)
+                    T = np.broadcast_to(Umax, Ub.shape)
                 else:
-                    T = np.maximum(r, self.Umax - np.maximum(0.0, Ub - self.UH[first]))
+                    T = np.maximum(r, Umax - np.maximum(0.0, Ub - self.UH[first]))
                 out += (Ub >= T - TIE) @ p[:, k]
             else:
                 T = np.broadcast_to(self.ubar(t_next, k), (len(self.H),))
                 out += (Ub >= T[None, :] - TIE) @ p[:, k]
+        if self.feas_at is not None:
+            out = out * feas[bids]                 # E4: a bid that is no longer feasible is refused
         return out
 
     def accept_prob_rounds(self, rounds, bids):
@@ -220,7 +237,10 @@ class OpponentModel:
         with z = (Umax_h - U_h(b)) / (Umax_h - r). So the first acceptable round is
         s* = ceil(D z^e) (0 if z <= 0, never if z > 1), and the curve over rounds is a
         cumulative histogram of posterior mass over s*. TFT hypotheses do not depend on s.
-        Equal to calling accept_prob(s, bids) for each s (tested)."""
+        Equal to calling accept_prob(s, bids) for each s (tested). Under E4 urgency Umax_h
+        depends on s, so the closed form does not apply and we call accept_prob per round."""
+        if self.feas_at is not None:
+            return np.array([self.accept_prob(int(s), bids) for s in rounds]).reshape(len(rounds), len(bids))
         p = np.exp(self.logp - self.logp.max()); p /= p.sum()          # (nH, nK)
         rounds = np.asarray(rounds, int)
         Ub = self.UH[bids]                                             # (nb, nH)

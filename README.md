@@ -310,3 +310,34 @@ Clean-channel identities hold: 0 of 200 negotiations differ in every comparison.
   model. This agrees with E3: whether there is loss matters, not its exact rate.
 - **On a delay-only channel the filter gains little** (−0.005, not significant). There is no
   hidden burst state to track; the planner only has to allow for late replies.
+
+## E4: cost of time (urgency) (21 Oct 2026, development only)
+
+**What.** New flag `domain.urgency_min_per_round` (Δ, default 0). Each round the earliest start
+moves Δ minutes later, so feasible bids shrink as the talk goes on. Everyone sees the same
+shrinking set: the provider (feasible set, Umax and concession per round), the operator
+(candidates and band for the next round) and the opponent model (Umax per hypothesis per round,
+offer normaliser per round, acceptance 0 for a bid that is no longer feasible). Implemented for
+`policy="eu"` only; other policies raise an error when Δ > 0. Δ × D must stay ≤ 90 min (the last
+start on the grid is 19:00). Tests: `tests/test_e4_urgency.py` (brute-force P_acc under urgency,
+nested sets, clean identity). Δ = 0 is unchanged (pilot replay OK).
+
+**Run.** Seeds 520000–520099, 100 per cell, EU-blind vs EU-ge, `hold=tactic`. Δ = 0 is the E1
+template run on the same seeds. Logs: `results/e4_devrun.log`, `results/e4_analysis.log`.
+
+| Δ (min/round) | Filter gain, pooled impaired | Cells with a gain | Jt change, EU-ge vs Δ = 0 |
+|---|---|---|---|
+| 0 | −0.018 [−0.038, −0.001] | 5 of 6 | — |
+| 3 | −0.015 [−0.034, +0.001] | 4 of 6 | +0.005 [+0.002, +0.009] |
+| 7 | −0.010 [−0.022, −0.000] | 3 of 6 | +0.028 [+0.002, +0.055] |
+
+**Reading.**
+- Urgency costs the operator, as it should: at Δ = 7, Jt rises by about 0.03, most at D = 12
+  (clean: 0.49 → 0.55), where the window shrinks the most.
+- **The filter's gain shrinks as time gets more expensive.** At D = 8 it stays (−0.010 to −0.045
+  per impaired cell at Δ = 7). At D = 12 with Δ = 7 it is gone (+0.001 to +0.005). The change
+  against Δ = 0 is not significant at 100 seeds (+0.008 [−0.007, +0.025]).
+- A likely reason: when waiting is costly, the blind planner already closes early, because its
+  model knows the feasible set shrinks. The channel then adds little extra reason to close.
+- Cost: each negotiation is about 6× slower under urgency (a normaliser table per feasible set).
+  Not profiled; optimise before a large run.

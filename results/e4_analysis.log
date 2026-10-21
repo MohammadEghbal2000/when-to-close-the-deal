@@ -1,0 +1,50 @@
+===== Δ=0 vs Δ=3
+100 seeds per cell; A = devE1_template, B = devE4_u3
+
+  D channel       EU-blind A     EU-blind B     EU-ge A     EU-ge B
+  8 clean             0.5088         0.5083      0.5088      0.5083
+  8 bursty15          0.5898         0.5833      0.5812      0.5870
+  8 bursty30          0.6789         0.6780      0.6364      0.6418
+  8 indep30           0.6235         0.6293      0.5983      0.5987
+ 12 clean             0.4924         0.5014      0.4924      0.5014
+ 12 bursty15          0.5507         0.5572      0.5606      0.5650
+ 12 bursty30          0.6518         0.6272      0.6187      0.6204
+ 12 indep30           0.6093         0.6417      0.5993      0.6121
+
+H1 [A] EU-ge - EU-blind, pooled impaired                   -0.0182  95% CI [-0.0381, -0.0006]  one-sided p 0.0210
+   H2 [A] 5/6 cells <= 0: D8-bursty15 -0.0086, D8-bursty30 -0.0425, D8-indep30 -0.0252, D12-bursty15 +0.0099, D12-bursty30 -0.0330, D12-indep30 -0.0099
+   H4a [A] clean-channel identity: 0 non-identical negotiations
+H1 [B] EU-ge - EU-blind, pooled impaired                   -0.0153  95% CI [-0.0341, +0.0012]  one-sided p 0.0355
+   H2 [B] 4/6 cells <= 0: D8-bursty15 +0.0037, D8-bursty30 -0.0362, D8-indep30 -0.0305, D12-bursty15 +0.0078, D12-bursty30 -0.0068, D12-indep30 -0.0296
+   H4a [B] clean-channel identity: 0 non-identical negotiations
+
+gain(B) - gain(A), pooled impaired                         +0.0030  95% CI [-0.0052, +0.0125]  two-sided p 0.5252
+Jt B - A, EU-blind, all 8 cells                            +0.0026  95% CI [-0.0037, +0.0085]  two-sided p 0.3816
+   negotiations with a different Jt: 87 of 800
+Jt B - A, EU-ge, all 8 cells                               +0.0048  95% CI [+0.0017, +0.0088]  two-sided p 0.0000
+   negotiations with a different Jt: 57 of 800
+===== Δ=0 vs Δ=7
+100 seeds per cell; A = devE1_template, B = devE4_u7
+
+  D channel       EU-blind A     EU-blind B     EU-ge A     EU-ge B
+  8 clean             0.5088         0.5173      0.5088      0.5173
+  8 bursty15          0.5898         0.5998      0.5812      0.5894
+  8 bursty30          0.6789         0.6911      0.6364      0.6457
+  8 indep30           0.6235         0.6426      0.5983      0.6279
+ 12 clean             0.4924         0.5516      0.4924      0.5516
+ 12 bursty15          0.5507         0.6063      0.5606      0.6072
+ 12 bursty30          0.6518         0.6456      0.6187      0.6489
+ 12 indep30           0.6093         0.6288      0.5993      0.6341
+
+H1 [A] EU-ge - EU-blind, pooled impaired                   -0.0182  95% CI [-0.0381, -0.0006]  one-sided p 0.0210
+   H2 [A] 5/6 cells <= 0: D8-bursty15 -0.0086, D8-bursty30 -0.0425, D8-indep30 -0.0252, D12-bursty15 +0.0099, D12-bursty30 -0.0330, D12-indep30 -0.0099
+   H4a [A] clean-channel identity: 0 non-identical negotiations
+H1 [B] EU-ge - EU-blind, pooled impaired                   -0.0101  95% CI [-0.0219, -0.0002]  one-sided p 0.0225
+   H2 [B] 3/6 cells <= 0: D8-bursty15 -0.0103, D8-bursty30 -0.0454, D8-indep30 -0.0147, D12-bursty15 +0.0009, D12-bursty30 +0.0033, D12-indep30 +0.0054
+   H4a [B] clean-channel identity: 0 non-identical negotiations
+
+gain(B) - gain(A), pooled impaired                         +0.0081  95% CI [-0.0066, +0.0245]  two-sided p 0.3112
+Jt B - A, EU-blind, all 8 cells                            +0.0222  95% CI [-0.0054, +0.0495]  two-sided p 0.1146
+   negotiations with a different Jt: 412 of 800
+Jt B - A, EU-ge, all 8 cells                               +0.0283  95% CI [+0.0021, +0.0545]  two-sided p 0.0326
+   negotiations with a different Jt: 357 of 800

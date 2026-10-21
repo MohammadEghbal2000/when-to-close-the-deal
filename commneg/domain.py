@@ -9,6 +9,12 @@ import numpy as np
 ISSUES = ("q", "s", "d", "c")
 
 
+def earliest_at(cfg, earliest0, t):
+    """Earliest start in round t (E4, Proposal v3 Sec. 7): Delta minutes later every round,
+    so the feasible set shrinks as the talk goes on. Delta = 0 keeps it fixed."""
+    return earliest0 + cfg.urgency_min_per_round * max(t - 1, 0)
+
+
 def fmt_time(m):
     return f"{m // 60:02d}:{m % 60:02d}"
 
@@ -30,6 +36,7 @@ class Domain:
         self.J = self.cost_phys(self.phys)
         self.J0 = cfg.voll * cfg.R_kw / 1000 * (cfg.win_end_min - cfg.win_start_min) / 60
         self.Uop = 1 - self.J / self.J0
+        self._feas = {}                          # (capacity, earliest) -> mask, shared by all agents
 
     # ---- operator cost, Eq. (2)-(4) ----
     def cost_phys(self, phys):
@@ -78,6 +85,17 @@ class Domain:
         q, s, d, comp = self.phys.T
         return ((q <= capacity_kw) & (s >= earliest_start_min) &
                 (s + d <= c.latest_end_min) & (comp <= c.c_cap))
+
+    def feasible_at(self, capacity_kw, earliest0, t):
+        """Feasible set in round t under urgency (E4). Cached; the same mask object is
+        returned for the same earliest start, so agents can key caches on it."""
+        key = (capacity_kw, earliest_at(self.cfg, earliest0, t))
+        if key not in self._feas:
+            m = self.feasible_mask(*key)
+            if not m.any():
+                raise ValueError(f"E4: no feasible bid in round {t}; lower urgency_min_per_round")
+            self._feas[key] = m
+        return self._feas[key]
 
     def is_feasible_phys(self, phys, capacity_kw, earliest_start_min):
         c = self.cfg

@@ -27,6 +27,7 @@ class DomainCfg:
     c_cap: int = 1000                   # [v2] regulatory cap
     latest_end_min: int = 20 * 60 + 30  # [choice] provider's declared latest end
     notice_min: int = 0                 # [choice] earliest start = 17:30 + notice
+    urgency_min_per_round: float = 0.0  # [E4] earliest start moves this many minutes later each round
 
 
 @dataclass(frozen=True)

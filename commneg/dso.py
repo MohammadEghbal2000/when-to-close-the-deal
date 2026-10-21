@@ -41,7 +41,12 @@ class DSOAgent:
         self.dom, self.cfg, self.acfg, self.llm = dom, cfg, cfg.agent, llm
         self.seed = seed
         self.val = Validator(dom, capacity, earliest_start)
-        self.model = OpponentModel(dom, cfg.model, cfg.agent.deadline, feas=self.val.feas)
+        self.urgent = dom.cfg.urgency_min_per_round != 0
+        if self.urgent and cfg.agent.policy != "eu":
+            raise NotImplementedError("E4 urgency is implemented for policy 'eu' only")
+        self.cap, self.e0 = capacity, earliest_start
+        self.model = OpponentModel(dom, cfg.model, cfg.agent.deadline, feas=self.val.feas,
+                                   feas_at=self.F if self.urgent else None)
         self.feas = self.val.feas
         self.u_max = float(dom.Uop[self.feas].max())
         self.mode = SAFE
@@ -64,6 +69,10 @@ class DSOAgent:
                 self._ge = DL.ge_params(ccfg)
             self._filter = DL.GEFilter(self._ge)
 
+    def F(self, t):
+        """Feasible set in round t (E4 urgency; without it, the fixed set)."""
+        return self.dom.feasible_at(self.cap, self.e0, t) if self.urgent else self.feas
+
     def u_star(self, t, q=1.0):
         """Operator tactic level. Channel-aware: concede on the EFFECTIVE deadline
         D_eff = t + (D - t) q, where q estimates the share of remaining rounds whose
@@ -71,7 +80,8 @@ class DSOAgent:
         a = self.acfg
         D_eff = t + (a.deadline - t) * q if a.channel_aware else a.deadline
         x = min(1.0, t / max(D_eff, 1e-9))
-        return self.u_max - (self.u_max - a.u_min) * x ** (1 / a.beta)
+        u_max = float(self.dom.Uop[self.F(t + 1)].max()) if self.urgent else self.u_max
+        return u_max - (u_max - a.u_min) * x ** (1 / a.beta)
 
     def closing(self, t, q=1.0):
         a = self.acfg
@@ -79,10 +89,11 @@ class DSOAgent:
             return (a.deadline - t) * q <= a.lead
         return t >= a.deadline - a.lead
 
-    def band(self, u_star):
-        cand = np.nonzero(self.feas & (np.abs(self.dom.Uop - u_star) <= self.acfg.band))[0]
+    def band(self, u_star, feas=None):
+        feas = self.feas if feas is None else feas
+        cand = np.nonzero(feas & (np.abs(self.dom.Uop - u_star) <= self.acfg.band))[0]
         if len(cand) == 0:
-            f = np.nonzero(self.feas)[0]
+            f = np.nonzero(feas)[0]
             cand = f[np.argsort(np.abs(self.dom.Uop[f] - u_star))[:5]]
         return cand
 
@@ -304,10 +315,11 @@ class DSOAgent:
         a, D = self.acfg, self.acfg.deadline
         rho, A, g = evidence(t, [m["seq"] for m in received], a.window, new_ref)
         us = self.u_star(t)
-        band = self.band(us)
+        feas = self.F(t + 1)                               # the provider decides next round
+        band = self.band(us, feas)
         uni = np.full(4, 0.25)
         b_safe = argmax_on(band, self.dom.V[band] @ uni, self.dom.Uop)
-        okb = pareto_bids(self.dom, self.feas & (self.dom.Uop >= a.u_min))
+        okb = pareto_bids(self.dom, feas & (self.dom.Uop >= a.u_min))
         cand = np.unique(np.append(okb, b_safe))
         rounds = np.arange(t + 1, D + 1)
         # ---- acceptance curve over the provider's decision rounds t+1..D ----
@@ -365,7 +377,7 @@ class DSOAgent:
         # ---- accept the provider's latest offer if it is worth more than our best move ----
         offers = [m for m in received if m["kind"] == "offer"]
         latest = max(offers, key=lambda m: m["seq"]) if offers else None
-        if latest is not None and self.feas[latest["bid"]]:
+        if latest is not None and feas[latest["bid"]]:
             v = float(self.dom.Uop[latest["bid"]])
             if v >= a.u_min and v * RD >= best - 1e-12 and RD > 0:
                 self.pending_accept, self.pending_bid = latest["seq"], latest["bid"]
