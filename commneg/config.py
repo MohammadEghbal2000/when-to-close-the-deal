@@ -70,6 +70,7 @@ class LLMCfg:
     p_invalid: float = 0.05             # [choice] proposer leaves domain / feasibility
     p_unparseable: float = 0.01         # [choice]
     utter_bytes: Tuple[int, int] = (250, 700)  # [choice] utterance length range
+    bank_extractor: str = ""            # [E1] extractor model for source "bank" ("" = LLM_MODEL_ID)
 
 
 @dataclass(frozen=True)

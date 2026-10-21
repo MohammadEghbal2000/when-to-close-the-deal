@@ -32,13 +32,14 @@ def channel_kw(spec):
     raise ValueError(spec)
 
 
-def arm_cfg(arm, D, ch, tactic, cal, assumed, hold="near", source="template", link="wide", urgency=0.0):
+def arm_cfg(arm, D, ch, tactic, cal, assumed, hold="near", source="template", link="wide", urgency=0.0,
+            extractor=""):
     """Arm names: B0 | EU-<cm> | INFO-<cm> | NOISY<sigma>-<cm> | MIX<lambda>-<cm>,
     cm in blind/heur/ge/gek/clairv. MIX<lambda> (E5) = EU with P = lambda P_true + (1-lambda) P_model.
     source: provider utterance source, "template" or "bank" (E1 real-LLM bank)."""
     cfg = with_(SimCfg(), channel=dict(channel_kw(ch), link=link),
                 provider=dict(tactic=tactic, utterance_source=source),
-                domain=dict(urgency_min_per_round=urgency))
+                domain=dict(urgency_min_per_round=urgency), llm=dict(bank_extractor=extractor))
     if arm == "B0":
         return with_(cfg, agent=dict(policy="target", method="B0", deadline=D))
     if "@" in arm:                                    # per-arm channel assumption: EU-ge@bursty15
@@ -57,8 +58,8 @@ def arm_cfg(arm, D, ch, tactic, cal, assumed, hold="near", source="template", li
 
 
 def _one(args):
-    arm, D, ch, i, seed, cal, assumed, keep, hold, source, link, urgency = args
-    cfg = arm_cfg(arm, D, ch, TAC[i % 4], cal, assumed, hold, source, link, urgency)
+    arm, D, ch, i, seed, cal, assumed, keep, hold, source, link, urgency, extractor = args
+    cfg = arm_cfg(arm, D, ch, TAC[i % 4], cal, assumed, hold, source, link, urgency, extractor)
     res, rows = run_negotiation(cfg, seed, keep_rows=keep)
     rec = dict(arm=arm, D=D, ch=ch, i=i, seed=seed, tactic=TAC[i % 4], Jt=res["Jt"],
                agree=res["agreement"], in_doubt=res["in_doubt"], rounds=res["rounds"],
@@ -107,11 +108,12 @@ def main():
     ap.add_argument("--link", default="wide", help="wide | narrow (E2a: messages split into packets)")
     ap.add_argument("--urgency", type=float, default=0.0,
                     help="E4: earliest start moves this many minutes later each round")
+    ap.add_argument("--extractor", default="", help="source bank: extractor model id ('' = LLM_MODEL_ID)")
     a = ap.parse_args()
     arms, Ds, chans = a.arms.split(","), [int(x) for x in a.D.split(",")], a.channels.split(",")
     t0 = time.time()
     items = [(arm, D, ch, i, a.seed0 + i, tuple(a.cal), a.assumed, a.keep, a.hold, a.source, a.link,
-              a.urgency)
+              a.urgency, a.extractor)
              for arm in arms for D in Ds for ch in chans for i in range(a.n)]
     recs = pmap(_one, items, a.procs)
     os.makedirs("results", exist_ok=True)
@@ -119,7 +121,7 @@ def main():
         json.dump(dict(args=vars(a), records=recs), f)
     print(f"[{a.tag}] {len(recs)} negotiations, seeds {a.seed0}..{a.seed0 + a.n - 1}, "
           f"cal={tuple(a.cal)}, assumed={a.assumed}, hold={a.hold}, source={a.source}, link={a.link}, "
-          f"urgency={a.urgency} "
+          f"urgency={a.urgency}, extractor={a.extractor or 'default'} "
           f"({time.time() - t0:.0f}s)")
     summarize(recs, arms, Ds, chans)
 

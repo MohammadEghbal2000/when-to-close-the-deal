@@ -190,10 +190,10 @@ def pick_utterance(bank, seed, t, kind, fact=None, strength=None):
 class BankLLM(MockLLM):
     """Same interface as MockLLM; extract() is a pure cache lookup (KeyError if the key is missing)."""
 
-    def __init__(self, lcfg, seed, bank_dir=BANK_DIR, model=LLM_MODEL_ID,
-                 prompt_version=LLM_PROMPT_VERSION):
+    def __init__(self, lcfg, seed, bank_dir=BANK_DIR, model=None, prompt_version=LLM_PROMPT_VERSION):
         super().__init__(lcfg, seed)
-        self.model, self.pv = model, prompt_version
+        self.model = model or lcfg.bank_extractor or LLM_MODEL_ID
+        self.pv = prompt_version
         self.cache = {r["key"]: r["result"]
                       for r in read_jsonl(os.path.join(bank_dir, EXTRACTIONS))}
 
