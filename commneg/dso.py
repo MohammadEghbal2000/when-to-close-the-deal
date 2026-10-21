@@ -340,6 +340,9 @@ class DSOAgent:
             P = self.model.accept_prob_rounds(rounds, cand)
             if tuple(a.pacc_cal) != (0.0, 1.0):
                 P = _sigmoid(a.pacc_cal[0] + a.pacc_cal[1] * _logit(P))
+            if a.pacc_mix > 0:      # E5 (analysis only): move the model toward the truth
+                P_true = np.stack([oracle["acc_fn"](int(s))[cand] for s in rounds]).astype(float)
+                P = a.pacc_mix * P_true + (1 - a.pacc_mix) * P
         U = self.dom.Uop[cand]
         # ---- channel model and plan ----
         beta_B = 0.0

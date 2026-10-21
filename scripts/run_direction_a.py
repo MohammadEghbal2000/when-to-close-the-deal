@@ -33,7 +33,8 @@ def channel_kw(spec):
 
 
 def arm_cfg(arm, D, ch, tactic, cal, assumed, hold="near", source="template", link="wide", urgency=0.0):
-    """Arm names: B0 | EU-<cm> | INFO-<cm> | NOISY<sigma>-<cm>, cm in blind/heur/ge/clairv.
+    """Arm names: B0 | EU-<cm> | INFO-<cm> | NOISY<sigma>-<cm> | MIX<lambda>-<cm>,
+    cm in blind/heur/ge/gek/clairv. MIX<lambda> (E5) = EU with P = lambda P_true + (1-lambda) P_model.
     source: provider utterance source, "template" or "bank" (E1 real-LLM bank)."""
     cfg = with_(SimCfg(), channel=dict(channel_kw(ch), link=link),
                 provider=dict(tactic=tactic, utterance_source=source),
@@ -44,11 +45,14 @@ def arm_cfg(arm, D, ch, tactic, cal, assumed, hold="near", source="template", li
         arm, assumed = arm.split("@")
     meth, cm = arm.split("-")
     noise = 0.0
+    mix = 0.0
     if meth.startswith("NOISY"):
         noise, meth = float(meth[5:]), "NOISY"
+    elif meth.startswith("MIX"):
+        mix, meth = float(meth[3:]), "EU"
     return with_(cfg, agent=dict(policy="eu", method=meth, channel_model=cm, deadline=D,
                                  use_llm_proposer=False, assumed_channel=assumed,
-                                 oracle_noise=noise, hold_rule=hold,
+                                 oracle_noise=noise, hold_rule=hold, pacc_mix=mix,
                                  pacc_cal=tuple(cal) if meth == "EU" else (0.0, 1.0)))
 
 

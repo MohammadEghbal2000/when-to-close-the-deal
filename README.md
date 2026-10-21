@@ -341,3 +341,32 @@ template run on the same seeds. Logs: `results/e4_devrun.log`, `results/e4_analy
   model knows the feasible set shrinks. The channel then adds little extra reason to close.
 - Cost: each negotiation is about 6× slower under urgency (a normaliser table per feasible set).
   Not profiled; optimise before a large run.
+
+## E5: opponent-model quality axis (21 Oct 2026, development only)
+
+**What.** New flag `agent.pacc_mix` λ (analysis only, default 0): the planner uses
+P = λ·P_true + (1 − λ)·P_model. Runner arm `MIX<λ>-<cm>`. Identities (tested,
+`tests/test_e5_mix.py`): MIX0 = EU (learned model), MIX1 = INFO (true acceptance). Seeds
+520000–520099, 100 per cell, λ ∈ {0, 0.25, 0.5, 0.75, 1}. Logs: `results/e5_devrun.log`,
+`results/e5_analysis.log`.
+
+| λ | Jt blind | Jt filter | Filter gain, pooled impaired | Agreement blind / filter |
+|---|---|---|---|---|
+| 0 (learned) | 0.617 | 0.599 | −0.018 [−0.038, −0.001] | 0.55 / 0.61 |
+| 0.25 | 0.586 | 0.566 | −0.019 [−0.039, −0.002] | 0.59 / 0.65 |
+| 0.5 | 0.579 | 0.558 | −0.021 [−0.039, −0.005] | 0.59 / 0.65 |
+| 0.75 | 0.581 | 0.560 | −0.021 [−0.039, −0.005] | 0.58 / 0.64 |
+| 1 (true) | 0.640 | 0.545 | **−0.095** [−0.130, −0.062] | 0.49 / 0.65 |
+
+Gain at λ = 0.75 minus gain at λ = 0: −0.003 [−0.019, +0.014]. At λ = 1 minus λ = 0:
+−0.077 [−0.111, −0.044].
+
+**Reading.**
+- **"The filter matters more as opponent models improve" holds only at the end.** The gain is
+  flat (about −0.02) from λ = 0 to 0.75 and jumps only when the model is exact.
+- The jump comes from the blind arm, not the filter. With the filter, cost falls steadily as the
+  model improves (0.599 → 0.545). The blind arm improves with partial knowledge, then gets worse
+  with perfect knowledge (0.581 → 0.640): sure of the provider's lowest threshold, it waits for
+  the last rounds, where bursts kill deals. A little model uncertainty protects it.
+- So the filter's large value is protection against confident waiting. It grows sharply as the
+  acceptance model approaches certainty, not smoothly with model quality.

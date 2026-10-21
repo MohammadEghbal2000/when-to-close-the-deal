@@ -112,6 +112,7 @@ class AgentCfg:
     assumed_channel: str = "true"       # channel class the GE filter assumes ("true" or e.g. "bursty15")
     pacc_cal: Tuple[float, float] = (0.0, 1.0)   # P_acc recalibration sigma(a + b logit P), fit on clean dev
     oracle_noise: float = 0.0           # NOISY arm: agent sees provider utilities + N(0, sigma^2) (calibrated)
+    pacc_mix: float = 0.0               # [E5] analysis only: P = mix * P_true + (1 - mix) * P_model
     hold_rule: str = "near"             # eu hold bid: "near" (closest above tactic level) | "tactic"
     lead: int = 2                       # [choice] rounds before D where full mode must close
     kappa: float = 0.10                 # [choice] shrinkage safety margin on predicted provider utility
