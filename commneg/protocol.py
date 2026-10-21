@@ -11,6 +11,7 @@ from .channel import Channel, ON_TIME, LATE, LOST
 from .provider import Provider
 from .dso import DSOAgent
 from .llm import MockLLM
+from .llm_bank import BankLLM
 
 _DOMAINS = {}
 
@@ -33,7 +34,8 @@ def run_negotiation(cfg, seed, llm=None, keep_rows=True):
     D = cfg.agent.deadline
     capacity, earliest = seed_world(seed, cfg.domain)
     ch = Channel(cfg.channel, seed, D)
-    llm = llm or MockLLM(cfg.llm, seed)
+    if llm is None:
+        llm = BankLLM(cfg.llm, seed) if cfg.provider.utterance_source == "bank" else MockLLM(cfg.llm, seed)
     prov = Provider(dom, cfg.provider, cfg.llm, seed, D, capacity, earliest)
     dso = DSOAgent(dom, cfg, llm, capacity, earliest, seed)
 

@@ -187,8 +187,59 @@ Jt (agreement) for the main arms:
 - The gap between the two suggests the filter's value will grow as opponent models (LLMs) improve. That is an interpretation, not something this pilot tested.
 
 **Not shown yet:**
-- a real LLM in the loop;
+- a real LLM as the DSO's proposer and writer (E1 covers the provider's voice and the cue extractor);
 - narrow links, delay channels and measured traces;
 - more than one misspecified channel model;
 - a per-round cost of time;
 - several providers at once.
+
+## E1: real LLM through an utterance bank (21 Oct 2026, development only)
+
+**What.** The provider now speaks real LLM text, and cues come from a real extractor. Model:
+`gpt-4.1-mini-2025-04-14` (OpenAI), temperature 0, prompt `v1`. The bank was built once and is
+cached in `bank/`. The simulation makes no API calls. Flag: `provider.utterance_source="bank"`
+(default `"template"` keeps the pilot). Code: `commneg/llm_bank.py`; scripts
+`build_utterance_bank.py`, `extract_bank.py`, `report_extractor.py`, `analyze_e1_dev.py`.
+
+**Bank.** 560 texts: 8 facts × 3 strengths × 20 hint paraphrases, 60 back-references, 20 neutral
+offers. 1,100 extractions. 1,127 API calls in all (about 287k input and 31k output tokens).
+
+**Extractor quality** (`results/extractor_report_E1.txt`, 95% Wilson intervals):
+
+| | Real extractor | MockLLM |
+|---|---|---|
+| Wrong issue, given a cue | 0.033 [0.021, 0.053] | 0.05 |
+| Wrong relation | 0 of 480 | 0 |
+| Cue with referent missing (gap hallucination) | **0 of 60** [0, 0.06] | **0.5** |
+| Same, prompt without "messages were lost" | 0 of 60 [0, 0.06] | — |
+| False cue on neutral offers | 0 of 20 | 0 |
+| Strength exact | 0.44 | 1 |
+
+- All 16 issue errors are duration texts that say "delivery timeframe", which can also mean the
+  start time. They are kept as realistic misreads.
+- Strength is read about one level too high (low → medium, medium → high). The opponent model
+  therefore trusts cues more than it should. This is the main new error.
+- **The mock's gap hallucination (0.5) is not supported.** This extractor never guessed a cue
+  when the referent was missing, with or without being told that messages were lost.
+- This holds for one model, one prompt and generated back-references. The system prompt still
+  says "otherwise answer none", which discourages guessing. Another model, a prompt without that
+  sentence, or back-references that half-name the issue may give a higher rate.
+
+**Development run** (seeds 520000–520099, 100 per cell, EU-blind vs EU-ge, `hold=tactic`;
+`results/e1_devrun.log`, `results/e1_dev_analysis.log`). Same seeds for both sources.
+
+| | Template + MockLLM | Bank + real extractor |
+|---|---|---|
+| H1 EU-ge − EU-blind, pooled impaired | −0.018 [−0.038, −0.001] | −0.013 [−0.030, +0.003] |
+| H2 cells with a gain | 5 of 6 | 5 of 6 |
+| H4a clean identity | 0 differ | 0 differ |
+
+- The filter's gain is a little smaller with the real extractor: +0.006 [−0.004, +0.017]. The
+  difference is not significant at 100 seeds.
+- Both arms do slightly better with the real extractor (Jt −0.010 for EU-blind, −0.006 for
+  EU-ge, CIs touch 0). Fewer false cues give a better opponent model.
+- These are development numbers with a quarter of the pilot's seeds. They are not a test.
+
+**Windows note.** `pmap` now uses `spawn` when `fork` is missing and limits each worker to one
+BLAS thread. Use `--procs 3` on a machine with little free memory.
+

@@ -1,0 +1,36 @@
+E1 extractor report — model gpt-4.1-mini-2025-04-14, prompt v1
+(missing extraction keys for hint texts: 0)
+
+Hint texts (context: none)
+  issue correct           0.967 [0.947, 0.979] (464/480)
+  relation correct        1.000 [0.992, 1.000] (480/480)
+  issue and relation      0.967 [0.947, 0.979] (464/480)
+  strength exact          0.440 [0.396, 0.484] (211/480)
+  no cue extracted        0.000 [0.000, 0.008] (0/480)
+
+Issue confusion (rows = true, cols = extracted)
+                 quantity  start ti  duration  compensa      none
+  quantity            120         0         0         0         0
+  start time            0       120         0         0         0
+  duration              0        16       104         0         0
+  compensation          0         0         0       120         0
+
+Strength confusion (rows = true, cols = extracted)
+               low  medium    high    none
+  low           30     112      18       0
+  medium         0      27     133       0
+  high           0       6     154       0
+
+Neutral offer texts
+  false cue               0.000 [0.000, 0.161] (0/20)
+
+Back-references
+  refers_back, received   1.000 [0.992, 1.000] (480/480)
+  refers_back, missing    1.000 [0.940, 1.000] (60/60)
+  CUE WITH REFERENT MISSING (gap hallucination) 0.000 [0.000, 0.060] (0/60)
+  same, 'bare' prompt (no word about lost messages; report only) 0.000 [0.000, 0.060] (0/60)
+
+Real extractor vs MockLLM parameters
+  issue misread | cue     real 0.033 [0.021, 0.053] (16/480)   mock 0.05
+  relation wrong | cue    real 0.000 [0.000, 0.008] (0/480)   mock 0
+  gap hallucination       real 0.000 [0.000, 0.060] (0/60)   mock 0.5

@@ -5,6 +5,7 @@ which fact are all logged, so cue support and E_t can be labelled exactly.
 """
 import numpy as np
 from .domain import ISSUES
+from .llm_bank import load_bank, pick_utterance
 
 TACTIC_E = {"boulware": 0.2, "linear": 1.0, "conceder": 5.0}
 RELATIONS = ("top", "flex")
@@ -28,6 +29,8 @@ class Provider:
         self.w = rng.dirichlet(np.ones(4))
         self.r = rng.uniform(*pcfg.reservation_range)
         self.rng = np.random.default_rng([seed, 12])   # utterance / hint stream
+        self.seed = seed
+        self.bank = load_bank() if pcfg.utterance_source == "bank" else None
         self.U = dom.V @ self.w
         self.feas = dom.feasible_mask(capacity, earliest_start)
         self.Umax = self.U[self.feas].max()
@@ -84,6 +87,15 @@ class Provider:
 
     # ---- utterance with hint fact ----
     def make_utterance(self, t):
+        """Draws are identical for both utterance sources; "bank" only swaps the text (E1)."""
+        utt = self._make_utterance(t)
+        if self.bank is not None:
+            kind = "backref" if utt["ref"] is not None else "hint" if utt["hint"] is not None else "neutral"
+            item = pick_utterance(self.bank, self.seed, t, kind, utt["hint"], utt["strength"])
+            utt.update(text=item["text"], bank_id=item["id"])
+        return utt
+
+    def _make_utterance(self, t):
         c, rng = self.cfg, self.rng
         u = rng.random(5)
         strength = int(rng.choice(3, p=list(c.strength_probs)))

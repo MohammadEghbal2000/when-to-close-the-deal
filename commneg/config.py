@@ -7,6 +7,12 @@ and registered before any test run.
 from dataclasses import dataclass, field, asdict, replace
 from typing import Tuple
 
+# [E1] Real-LLM backend, used only by the offline bank scripts (never inside the simulation loop).
+# Pinned dated snapshot; temperature 0; every response cached under bank/.
+LLM_PROVIDER = "openai"
+LLM_MODEL_ID = "gpt-4.1-mini-2025-04-14"
+LLM_PROMPT_VERSION = "v1"
+
 
 @dataclass(frozen=True)
 class DomainCfg:
@@ -49,6 +55,7 @@ class ProviderCfg:
     p_wrong_hint: float = 0.15          # [v2] "controlled fraction" -> [choice] value
     p_ref: float = 0.30                 # [choice] utterance refers back to earlier hint
     strength_probs: Tuple[float, float, float] = (0.3, 0.4, 0.3)  # low/med/high
+    utterance_source: str = "template"  # [E1] "template" | "bank" (real-LLM utterance bank)
 
 
 @dataclass(frozen=True)
