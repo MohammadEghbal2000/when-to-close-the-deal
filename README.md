@@ -243,3 +243,35 @@ offers. 1,100 extractions. 1,127 API calls in all (about 287k input and 31k outp
 **Windows note.** `pmap` now uses `spawn` when `fork` is missing and limits each worker to one
 BLAS thread. Use `--procs 3` on a machine with little free memory.
 
+## E3: wrong channel model (21 Oct 2026, development only)
+
+**What.** The filter assumes one channel class; the true channel may be another (H-A4). Arms:
+EU-blind, EU-ge (correct), and EU-ge@{clean, indep15, indep30, bursty15, bursty30}, on four true
+channels × D ∈ {8, 12}. Seeds 520000–520099, 100 per cell, same seeds for all arms, `hold=tactic`,
+template utterances. Run: `results/e3_devrun.log`; analysis: `scripts/analyze_e3.py`,
+`results/e3_analysis.log`; figure: `results/fig_e3_heatmap_devE3.png`. No code in `commneg/` changed.
+
+**Jt(EU-ge@assumed) − Jt(EU-blind)**, pooled over D (negative = the filter helps; 95% CI over seeds):
+
+| Assumed \ true | clean | bursty 15% | bursty 30% | indep 30% |
+|---|---|---|---|---|
+| clean | 0 | 0 | 0 | 0 |
+| indep 15% | **+0.017** [+0.004, +0.029] | +0.004 | **−0.027** [−0.055, −0.004] | −0.021 |
+| indep 30% | **+0.027** [+0.013, +0.039] | −0.006 | **−0.038** [−0.073, −0.007] | −0.018 (correct) |
+| bursty 15% | **+0.013** [+0.003, +0.022] | +0.001 (correct) | **−0.031** [−0.064, −0.003] | −0.019 |
+| bursty 30% | **+0.027** [+0.014, +0.040] | +0.002 | **−0.038** [−0.073, −0.007] (correct) | −0.016 |
+
+**Identity checks.** A correct assumption reproduces EU-ge exactly, and "assume clean" reproduces
+EU-blind exactly (0 differing negotiations each).
+
+**Reading.**
+- **Whether there is loss matters more than its kind or rate.** On a lossy channel, every lossy
+  assumption gives about the same gain. Against the correct filter, the cost of a wrong lossy
+  assumption is within ±0.011 and never significant.
+- **Assuming loss on a clean channel costs real money:** +0.013 to +0.027 Jt. That is as large as
+  the filter's gain on bursty 30%. The pilot saw the same effect (H4b, +0.010).
+- **Assuming a clean channel when there is loss loses the whole gain** (it is the blind arm).
+- At bursty 15% the filter does not help under any assumption in this sample.
+- So the risk is asymmetric and sits in one question: is the channel clean or not? A learned
+  channel model (`ge-learned`, optional step 3) would mainly need to answer that. Not built.
+
