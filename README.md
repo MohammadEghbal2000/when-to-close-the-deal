@@ -275,3 +275,38 @@ EU-blind exactly (0 differing negotiations each).
 - So the risk is asymmetric and sits in one question: is the channel clean or not? A learned
   channel model (`ge-learned`, optional step 3) would mainly need to answer that. Not built.
 
+
+## E2: channel realism (21 Oct 2026, development only)
+
+**What.** (a) Narrow link: a message is split into k packets of 200 bytes (offers 2–4, accepts
+1). New `channel_model="gek"`: the filter and planner know k (on time iff all packets are, lost
+iff any is). (b) Delay-only channel: 15% or 30% of messages arrive 1–2 rounds late, none are
+lost. The filter and planner now handle delays of d rounds; before, EU-ge crashed on this
+channel. (c) Trace replay: **not done**, because there are no measured traces. We do not invent
+data. Code: `commneg/deadline.py` (`k_pmf`, `ge_params(kp)`, delay model), tests
+`tests/test_e2_channel.py`; analysis `scripts/analyze_pairs.py`, `results/e2_analysis.log`.
+
+**Shortcut.** An offer of ours that arrives late still counts as failed in the planner (as in
+the pilot). Counting it needs several pending offers in the state.
+
+**Results** (seeds 520000–520099, 100 per cell, `hold=tactic`; pooled over the impaired cells;
+negative = lower operator cost):
+
+| Comparison | Learned model (EU) | Perfect model (INFO) |
+|---|---|---|
+| (a) narrow: filter (1-packet) − blind | **−0.018** [−0.033, −0.004] | **−0.117** [−0.153, −0.082] |
+| (a) narrow: filter (k-packet) − blind | −0.012 [−0.028, +0.003] | **−0.118** [−0.155, −0.083] |
+| (a) narrow: k-packet − 1-packet | +0.006 [−0.001, +0.012] | −0.002 [−0.008, +0.004] |
+| (b) delay: filter − blind | −0.005 [−0.025, +0.013] | — |
+
+Clean-channel identities hold: 0 of 200 negotiations differ in every comparison.
+
+**Reading.**
+- **The filter still works on a narrow link.** The blind planner suffers more there (INFO-blind
+  0.82 at D = 8, indep 30%), so the filter's gain with a perfect model is a bit larger than on
+  the wide link in the pilot (−0.117 vs −0.102).
+- **Knowing the packet count adds nothing.** The k-packet model is exact (it matches a Monte
+  Carlo of the channel), but it does not beat the simple 1-packet model, with either opponent
+  model. This agrees with E3: whether there is loss matters, not its exact rate.
+- **On a delay-only channel the filter gains little** (−0.005, not significant). There is no
+  hidden burst state to track; the planner only has to allow for late replies.

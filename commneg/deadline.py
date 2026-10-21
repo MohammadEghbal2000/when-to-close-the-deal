@@ -20,9 +20,9 @@ Protocol timing used throughout (see protocol.py):
   - A DSO accept of a provider offer, sent in round j, counts if the provider receives
     it by round D (on time from j <= D-1, or late from j <= D-2); re-sent until acked.
 """
+from dataclasses import replace
 import numpy as np
-from .channel import calibrate, n_attempts_in_budget
-from .config import ChannelCfg
+from .channel import calibrate, n_attempts_in_budget, n_packets
 
 G, B = 0, 1
 
@@ -35,24 +35,37 @@ def per_message_probs(p_attempt, n_in, n_tot):
 
 
 def parse_channel(spec, true_cfg):
-    """'true' -> the real channel config; 'bursty15' / 'indep30' / 'clean' -> that model."""
+    """'true' -> the real channel config; 'bursty15' / 'indep30' / 'clean' / 'delay15' -> that
+    model, with every other field (link, timing, loss levels) taken from the true channel."""
     if spec == "true":
         return true_cfg
-    for name in ("bursty", "indep", "clean"):
+    for name in ("bursty", "indep", "clean", "delay"):
         if spec.startswith(name):
-            miss = float(spec[len(name):] or 0) / 100.0
-            return ChannelCfg(name=name, target_miss=miss, link=true_cfg.link,
-                              latency_ms=true_cfg.latency_ms, rto_ms=true_cfg.rto_ms,
-                              retries=true_cfg.retries, budget_ms=true_cfg.budget_ms,
-                              p_bg=true_cfg.p_bg, p_loss_good=true_cfg.p_loss_good,
-                              p_loss_bad=true_cfg.p_loss_bad)
+            x = float(spec[len(name):] or 0) / 100.0
+            if name == "delay":
+                return replace(true_cfg, name=name, delay_frac=x)
+            return replace(true_cfg, name=name, target_miss=x)
     raise ValueError(spec)
 
 
-def ge_params(ccfg):
+def k_pmf(ccfg, sizes):
+    """P(k packets) for a message whose total size is uniform over `sizes` bytes (E2a)."""
+    ks = [n_packets(ccfg, b) for b in sizes]
+    return {k: ks.count(k) / len(ks) for k in sorted(set(ks))}
+
+
+def ge_params(ccfg, kp=None):
     """Two-state model of a channel class: transition matrix T, stationary pi and the
-    per-message on-time / late / lost probabilities in each state (wide link, 1 packet)."""
+    per-message on-time / late / lost probabilities in each state.
+
+    kp: P(k packets) (see k_pmf); None = one packet (wide link, the pilot's model). With k
+    packets a message is on time iff all are, lost iff any is (E2a, Proposal v3 Sec. 7).
+    "delay" channel (E2b): no loss, late by d = 1..L rounds; then late has shape (2, L)."""
     n_in, n_tot = n_attempts_in_budget(ccfg), ccfg.retries + 1
+    if ccfg.name == "delay":                     # Channel: late by 1 + int(u * L) rounds, uniform
+        L, f = ccfg.delay_max_rounds, ccfg.delay_frac
+        return dict(T=np.eye(2), pi=np.array([1.0, 0.0]), on=np.full(2, 1.0 - f),
+                    late=np.full((2, L), f / L), lost=np.zeros(2))
     if ccfg.name == "bursty":
         p_gb = calibrate(ccfg)["p_gb"]
         T = np.array([[1 - p_gb, p_gb], [ccfg.p_bg, 1 - ccfg.p_bg]])
@@ -70,6 +83,10 @@ def ge_params(ccfg):
     if ccfg.name == "clean":
         pi = np.array([1.0, 0.0])
     probs = np.array([per_message_probs(p, n_in, n_tot) for p in (pg, pb)])   # (2, 3)
+    if kp is not None:
+        on = sum(w * probs[:, 0] ** k for k, w in kp.items())
+        lost = sum(w * (1.0 - (1.0 - probs[:, 2]) ** k) for k, w in kp.items())
+        probs = np.column_stack([on, np.maximum(0.0, 1.0 - on - lost), lost])
     return dict(T=T, pi=pi, on=probs[:, 0], late=probs[:, 1], lost=probs[:, 2])
 
 
@@ -79,21 +96,34 @@ class GEFilter:
 
     def __init__(self, prm):
         self.T, self.pi = prm["T"], prm["pi"]
-        self.lik = {"on": prm["on"], "late": prm["late"], "lost": prm["lost"],
+        self.late_d = _late_by_round(prm["late"])          # (2, L): late by d = 1..L rounds
+        self.L = self.late_d.shape[1]
+        self.lik = {"on": prm["on"], "late": self.late_d[:, 0], "lost": prm["lost"],
                     "notyet": 1.0 - prm["on"]}
 
     @staticmethod
-    def observations(t, arrival):
-        """arrival: provider seq -> first round in which the DSO had it."""
+    def observations(t, arrival, L=1):
+        """arrival: provider seq -> first round in which the DSO had it. L: the longest delay
+        in rounds. ("late", d) = d >= 2 rounds late; ("wait", g) = missing for g rounds but
+        could still arrive (only when L > 1)."""
         obs = []
         for s in range(1, t + 1):
             if s in arrival:
-                obs.append("on" if arrival[s] <= s else "late")
-            elif s < t:
-                obs.append("lost")
-            else:
+                d = arrival[s] - s
+                obs.append("on" if d <= 0 else "late" if d == 1 else ("late", d))
+            elif s == t:
                 obs.append("notyet")
+            else:
+                obs.append("lost" if t - s >= L else ("wait", t - s))
         return obs
+
+    def _lik(self, o):
+        if isinstance(o, str):
+            return self.lik[o]
+        kind, d = o
+        if kind == "late":
+            return self.late_d[:, d - 1]
+        return self.lik["lost"] + self.late_d[:, d:].sum(1)   # "wait": later than d rounds or lost
 
     def belief(self, obs):
         """P(x_t | o_1..o_t), t = len(obs)."""
@@ -101,32 +131,41 @@ class GEFilter:
         for i, o in enumerate(obs):
             if i > 0:
                 b = b @ self.T
-            b = b * np.maximum(self.lik[o], self.EPS)
+            b = b * np.maximum(self._lik(o), self.EPS)
             b = b / b.sum()
         return b
 
 
+def _late_by_round(late):
+    """late as (2, L): column d-1 = P(late by d rounds). A (2,) vector means L = 1."""
+    return late[:, None] if late.ndim == 1 else late
+
+
 def _return_probs(D, start, T, on, late, lost):
     """R[j](x) = P(a message re-sent every round from j to D, by the PROVIDER, is processed
-    by the DSO by round D | x_j = x), for j = start..D. Late arrivals count if j+1 <= D."""
+    by the DSO by round D | x_j = x), for j = start..D. Late by d counts if j+d <= D."""
+    late = _late_by_round(late)
     R = {D: on.copy()}
     for j in range(D - 1, start - 1, -1):
-        R[j] = (on + late) + lost * (T @ R[j + 1])
+        m = D - j                                          # a copy may be up to m rounds late
+        R[j] = (on + late[:, :m].sum(1)) + (lost + late[:, m:].sum(1)) * (T @ R[j + 1])
     return R
 
 
 def _accept_reach_probs(D, t, T, on, late, lost):
     """RD(x) = P(our accept, sent in round t and re-sent until acked, reaches the provider
-    by round D | x_t = x). Sent in j arrives j+1 (on time) or j+2 (late)."""
+    by round D | x_t = x). Sent in j arrives j+1 (on time) or j+1+d (late by d)."""
     if t >= D:
         return np.zeros(2)
+    late = _late_by_round(late)
     RD = {D - 1: on.copy()}
     for j in range(D - 2, t - 1, -1):
-        RD[j] = (on + late) + lost * (T @ RD[j + 1])
+        m = D - j - 1
+        RD[j] = (on + late[:, :m].sum(1)) + (lost + late[:, m:].sum(1)) * (T @ RD[j + 1])
     return RD[t]
 
 
-def plan_values(t, D, P, U, T, on, late, lost, beta, horizon=None):
+def plan_values(t, D, P, U, T, on, late, lost, beta, horizon=None, acc=None):
     """Backward induction for the DSO's offer in round t.
 
     P: (D - t, n) - P[i, c] = probability that the provider accepts candidate c if it
@@ -135,14 +174,19 @@ def plan_values(t, D, P, U, T, on, late, lost, beta, horizon=None):
     T, on, late, lost: channel model (2 states); beta: belief over x_t.
     horizon: last round in which a DSO offer may still close (default D-1; the heuristic
        arm passes an earlier effective deadline).
+    acc: (on, late, lost) of the short accept messages if they differ from offers (narrow
+       link); default = the offer model. late may be (2,) or (2, L) (delay channel).
+    shortcut: an offer of ours that arrives late counts as failed (as in the pilot); counting
+       it needs several pending offers in the state. Upgrade if delays dominate the results.
     Returns (Q, cont, RD): Q[c] = expected operator utility of sending c now,
     cont = value of sending nothing useful now, RD = P(our accept reaches provider in time).
     """
     last = D - 1 if horizon is None else min(D - 1, horizon)
     n = P.shape[1]
+    a_on, a_late, a_lost = acc if acc is not None else (on, late, lost)
     if t > last:
-        return np.zeros(n), 0.0, float(beta @ _accept_reach_probs(D, t, T, on, late, lost))
-    R = _return_probs(D, t + 1, T, on, late, lost)
+        return np.zeros(n), 0.0, float(beta @ _accept_reach_probs(D, t, T, a_on, a_late, a_lost))
+    R = _return_probs(D, t + 1, T, a_on, a_late, a_lost)
     W_next = np.zeros(2)                                   # W_{last+1} = 0
     for s in range(last, t, -1):                           # future offer rounds s = last..t+1
         cont = T @ W_next
@@ -155,7 +199,7 @@ def plan_values(t, D, P, U, T, on, late, lost, beta, horizon=None):
     p = on[:, None] * P[0][None, :]
     A = p * (succ_t[:, None] * U[None, :]) + (1 - p) * cont_t[:, None]
     Q = beta @ A
-    RD = float(beta @ _accept_reach_probs(D, t, T, on, late, lost))
+    RD = float(beta @ _accept_reach_probs(D, t, T, a_on, a_late, a_lost))
     return Q, float(beta @ cont_t), RD
 
 

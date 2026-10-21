@@ -24,6 +24,13 @@ def n_attempts_in_budget(cfg):
     return n
 
 
+def n_packets(cfg, n_bytes):
+    """Packets per message: 1 on the wide link, ceil(bytes / payload) on the narrow one."""
+    if cfg.link == "wide":
+        return 1
+    return max(1, min(MAX_PKTS, math.ceil(n_bytes / cfg.payload_bytes)))
+
+
 def stationary_bad(p_gb, p_bg):
     return p_gb / (p_gb + p_bg)
 
@@ -70,9 +77,7 @@ class Channel:
                 s = (1 if u < p_gb else 0) if s == 0 else (0 if u < cfg.p_bg else 1)
 
     def n_packets(self, n_bytes):
-        if self.cfg.link == "wide":
-            return 1
-        return max(1, min(MAX_PKTS, math.ceil(n_bytes / self.cfg.payload_bytes)))
+        return n_packets(self.cfg, n_bytes)
 
     def _p_loss(self, t):
         c = self.cfg

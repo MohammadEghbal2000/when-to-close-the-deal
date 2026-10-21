@@ -52,8 +52,16 @@ class DSOAgent:
         self.cue_log = []                 # (seq, fact, hallucinated)
         self.validator_log = []
         self.arrival = {}                 # provider seq -> first round the DSO had it
-        if cfg.agent.policy == "eu" and cfg.agent.channel_model == "ge":
-            self._ge = DL.ge_params(DL.parse_channel(cfg.agent.assumed_channel, cfg.channel))
+        if cfg.agent.policy == "eu" and cfg.agent.channel_model in ("ge", "gek"):
+            ccfg = DL.parse_channel(cfg.agent.assumed_channel, cfg.channel)
+            self._ge_acc = None
+            if cfg.agent.channel_model == "gek":     # E2a: offers have k packets, accepts 64 bytes
+                lo, hi = cfg.llm.utter_bytes
+                # shortcut: provider accepts and short neutral offers also use the offer-size model
+                self._ge = DL.ge_params(ccfg, DL.k_pmf(ccfg, range(lo + 32, hi + 32)))
+                self._ge_acc = DL.ge_params(ccfg, DL.k_pmf(ccfg, [64]))
+            else:
+                self._ge = DL.ge_params(ccfg)
             self._filter = DL.GEFilter(self._ge)
 
     def u_star(self, t, q=1.0):
@@ -335,10 +343,13 @@ class DSOAgent:
             p_late = {s: float(sp[s][0] == LATE and sp[s][1] == 1) for s in sp}
             Q, cont, RD = DL.plan_values_realized(t, D, P, U, d_on, p_on, p_late)
         else:
-            if cm == "ge":
+            acc = None
+            if cm in ("ge", "gek"):
                 prm = self._ge
-                beta = self._filter.belief(DL.GEFilter.observations(t, self.arrival))
+                beta = self._filter.belief(DL.GEFilter.observations(t, self.arrival, self._filter.L))
                 beta_B = float(beta[1])
+                if self._ge_acc is not None:
+                    acc = (self._ge_acc["on"], self._ge_acc["late"], self._ge_acc["lost"])
             else:
                 prm, beta = self._BLIND, np.array([1.0, 0.0])
             horizon = None
@@ -349,7 +360,7 @@ class DSOAgent:
                     q = ((rho * k + 2.0) / (k + 2.0)) ** 2
                 horizon = t + int(np.floor((D - 1 - t) * q))
             Q, cont, RD = DL.plan_values(t, D, P, U, prm["T"], prm["on"], prm["late"],
-                                         prm["lost"], beta, horizon)
+                                         prm["lost"], beta, horizon, acc)
         best = float(Q.max()) if len(Q) else 0.0
         # ---- accept the provider's latest offer if it is worth more than our best move ----
         offers = [m for m in received if m["kind"] == "offer"]

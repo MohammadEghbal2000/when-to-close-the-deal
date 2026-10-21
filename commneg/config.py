@@ -106,7 +106,8 @@ class AgentCfg:
     diag_samples: int = 0               # random Pareto bids per round for P_acc reliability (pilot)
     channel_aware: bool = False         # concede/close on the effective deadline (rounds that get through)
     # ---- direction A: policy "eu" = expected-utility closing rule (deadline.py) ----
-    channel_model: str = "blind"        # eu: blind | heur | ge | clairv (clairv = reference only)
+    channel_model: str = "blind"        # eu: blind | heur | ge | gek | clairv (clairv = reference only;
+                                        #     gek = ge with k packets per message, E2a)
     assumed_channel: str = "true"       # channel class the GE filter assumes ("true" or e.g. "bursty15")
     pacc_cal: Tuple[float, float] = (0.0, 1.0)   # P_acc recalibration sigma(a + b logit P), fit on clean dev
     oracle_noise: float = 0.0           # NOISY arm: agent sees provider utilities + N(0, sigma^2) (calibrated)
