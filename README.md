@@ -402,3 +402,4 @@ Planning only, not results. V1: the pilot's eight arms with real LLM text (`sour
   0.50 at −0.010. H3 has power 0.63.
 - HU is not powered at any feasible size, and urgency runs are slow (V2: 70 min for 3,200
   negotiations, against 12.5 min for 12,800 in V1).
+

@@ -3,7 +3,7 @@
 Forest plot of the paired difference Jt(filter) - Jt(blind) per impaired condition and
 pooled, for the learned opponent model (EU) and the perfect one (INFO), with 95%
 cluster-bootstrap CIs over seeds. Negative = the filter lowers operator cost.
-Usage: python scripts/figure_direction_a.py pilotA  -> results/fig_direction_a_<tag>.png
+Usage: python scripts/figure_direction_a.py pilotA ["subtitle label"]  -> results/fig_direction_a_<tag>.png
 """
 import json, sys
 import numpy as np
@@ -57,7 +57,8 @@ def main():
         s.set_visible(False)
     ax.set_title("Channel-aware closing lowers cost under loss", loc="left", color=INK,
                  fontsize=12, fontweight="bold", pad=40)
-    ax.text(0, 1.105, f"Pre-registered pilot, {n} seeds per condition, mock LLM; 95% cluster-bootstrap CIs",
+    label = sys.argv[2] if len(sys.argv) > 2 else "Pre-registered pilot"
+    ax.text(0, 1.105, f"{label}, {n} seeds per condition{'' if len(sys.argv) > 2 else ', mock LLM'}; 95% cluster-bootstrap CIs",
             transform=ax.transAxes, color=INK2, fontsize=8.5)
     handles = [plt.Line2D([], [], color=c, marker="o", lw=2, ms=6.5, mec=SURFACE, mew=1.5, label=l)
                for c, l in SERIES.values()]
