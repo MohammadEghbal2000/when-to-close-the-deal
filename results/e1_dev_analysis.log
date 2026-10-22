@@ -1,6 +1,6 @@
-100 seeds per cell; template = devE1_template, bank = devE1_bank
+100 seeds per cell; A = devE1_template, B = devE1_bank
 
-  D channel    EU-blind tmpl  EU-blind bank  EU-ge tmpl  EU-ge bank
+  D channel       EU-blind A     EU-blind B     EU-ge A     EU-ge B
   8 clean             0.5088         0.5036      0.5088      0.5036
   8 bursty15          0.5898         0.5771      0.5812      0.5681
   8 bursty30          0.6789         0.6620      0.6364      0.6373
@@ -10,15 +10,15 @@
  12 bursty30          0.6518         0.6220      0.6187      0.6031
  12 indep30           0.6093         0.5964      0.5993      0.5891
 
-H1 [template] EU-ge - EU-blind, pooled impaired            -0.0182  95% CI [-0.0381, -0.0006]  one-sided p 0.0210
-   H2 [template] 5/6 cells <= 0: D8-bursty15 -0.0086, D8-bursty30 -0.0425, D8-indep30 -0.0252, D12-bursty15 +0.0099, D12-bursty30 -0.0330, D12-indep30 -0.0099
-   H4a [template] clean-channel identity: 0 non-identical negotiations
-H1 [bank] EU-ge - EU-blind, pooled impaired                -0.0127  95% CI [-0.0304, +0.0033]  one-sided p 0.0631
-   H2 [bank] 5/6 cells <= 0: D8-bursty15 -0.0091, D8-bursty30 -0.0247, D8-indep30 -0.0280, D12-bursty15 +0.0115, D12-bursty30 -0.0189, D12-indep30 -0.0073
-   H4a [bank] clean-channel identity: 0 non-identical negotiations
+H1 [A] EU-ge - EU-blind, pooled impaired                   -0.0182  95% CI [-0.0381, -0.0006]  one-sided p 0.0210
+   H2 [A] 5/6 cells <= 0: D8-bursty15 -0.0086, D8-bursty30 -0.0425, D8-indep30 -0.0252, D12-bursty15 +0.0099, D12-bursty30 -0.0330, D12-indep30 -0.0099
+   H4a [A] clean-channel identity: 0 non-identical negotiations
+H1 [B] EU-ge - EU-blind, pooled impaired                   -0.0127  95% CI [-0.0304, +0.0033]  one-sided p 0.0631
+   H2 [B] 5/6 cells <= 0: D8-bursty15 -0.0091, D8-bursty30 -0.0247, D8-indep30 -0.0280, D12-bursty15 +0.0115, D12-bursty30 -0.0189, D12-indep30 -0.0073
+   H4a [B] clean-channel identity: 0 non-identical negotiations
 
-gain(bank) - gain(template), pooled impaired               +0.0055  95% CI [-0.0041, +0.0167]  two-sided p 0.2898
-Jt bank - template, EU-blind, all 8 cells                  -0.0100  95% CI [-0.0228, +0.0005]  two-sided p 0.0654
+gain(B) - gain(A), pooled impaired                         +0.0055  95% CI [-0.0041, +0.0167]  two-sided p 0.2898
+Jt B - A, EU-blind, all 8 cells                            -0.0100  95% CI [-0.0228, +0.0005]  two-sided p 0.0654
    negotiations with a different Jt: 94 of 800
-Jt bank - template, EU-ge, all 8 cells                     -0.0059  95% CI [-0.0178, +0.0025]  two-sided p 0.2448
+Jt B - A, EU-ge, all 8 cells                               -0.0059  95% CI [-0.0178, +0.0025]  two-sided p 0.2448
    negotiations with a different Jt: 96 of 800

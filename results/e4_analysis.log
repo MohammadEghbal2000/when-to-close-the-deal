@@ -1,4 +1,4 @@
-===== Δ=0 vs Δ=3
+===== no urgency vs urgency 3
 100 seeds per cell; A = devE1_template, B = devE4_u3
 
   D channel       EU-blind A     EU-blind B     EU-ge A     EU-ge B
@@ -23,7 +23,7 @@ Jt B - A, EU-blind, all 8 cells                            +0.0026  95% CI [-0.0
    negotiations with a different Jt: 87 of 800
 Jt B - A, EU-ge, all 8 cells                               +0.0048  95% CI [+0.0017, +0.0088]  two-sided p 0.0000
    negotiations with a different Jt: 57 of 800
-===== Δ=0 vs Δ=7
+===== no urgency vs urgency 7
 100 seeds per cell; A = devE1_template, B = devE4_u7
 
   D channel       EU-blind A     EU-blind B     EU-ge A     EU-ge B

@@ -1,6 +1,6 @@
 'devE2a': 100 seeds per cell. Jt(A) - Jt(B), 95% CI over seeds; negative = A better.
 
-EU-gek - EU-blind
+(EU-gek - EU-blind)
   D8 bursty15        +0.0076  [-0.0148, +0.0286]
   D8 bursty30        -0.0133  [-0.0518, +0.0232]
   D8 clean           +0.0000  [+0.0000, +0.0000]
@@ -12,7 +12,7 @@ EU-gek - EU-blind
   pooled impaired    -0.0118  [-0.0281, +0.0032]
   clean cells: 0 of 200 negotiations differ
 
-EU-ge - EU-blind
+(EU-ge - EU-blind)
   D8 bursty15        +0.0058  [-0.0165, +0.0269]
   D8 bursty30        -0.0231  [-0.0597, +0.0113]
   D8 clean           +0.0000  [+0.0000, +0.0000]
@@ -24,7 +24,7 @@ EU-ge - EU-blind
   pooled impaired    -0.0177  [-0.0333, -0.0037] *
   clean cells: 0 of 200 negotiations differ
 
-EU-gek - EU-ge
+(EU-gek - EU-ge)
   D8 bursty15        +0.0018  [-0.0028, +0.0062]
   D8 bursty30        +0.0098  [+0.0008, +0.0240] *
   D8 clean           +0.0000  [+0.0000, +0.0000]
@@ -37,7 +37,7 @@ EU-gek - EU-ge
   clean cells: 0 of 200 negotiations differ
 'devE2b': 100 seeds per cell. Jt(A) - Jt(B), 95% CI over seeds; negative = A better.
 
-EU-ge - EU-blind
+(EU-ge - EU-blind)
   D8 delay15         +0.0005  [-0.0260, +0.0211]
   D8 delay30         -0.0153  [-0.0513, +0.0167]
   D12 delay15        -0.0008  [-0.0293, +0.0209]
@@ -45,7 +45,7 @@ EU-ge - EU-blind
   pooled impaired    -0.0052  [-0.0249, +0.0126]
 'devE2a_info': 100 seeds per cell. Jt(A) - Jt(B), 95% CI over seeds; negative = A better.
 
-INFO-gek - INFO-blind
+(INFO-gek - INFO-blind)
   D8 bursty15        -0.0224  [-0.0585, +0.0077]
   D8 bursty30        -0.1283  [-0.1869, -0.0738] *
   D8 clean           +0.0000  [+0.0000, +0.0000]
@@ -57,7 +57,7 @@ INFO-gek - INFO-blind
   pooled impaired    -0.1183  [-0.1550, -0.0833] *
   clean cells: 0 of 200 negotiations differ
 
-INFO-ge - INFO-blind
+(INFO-ge - INFO-blind)
   D8 bursty15        -0.0299  [-0.0654, +0.0000]
   D8 bursty30        -0.1107  [-0.1658, -0.0601] *
   D8 clean           +0.0000  [+0.0000, +0.0000]
@@ -69,7 +69,7 @@ INFO-ge - INFO-blind
   pooled impaired    -0.1166  [-0.1527, -0.0821] *
   clean cells: 0 of 200 negotiations differ
 
-INFO-gek - INFO-ge
+(INFO-gek - INFO-ge)
   D8 bursty15        +0.0075  [+0.0021, +0.0154] *
   D8 bursty30        -0.0176  [-0.0433, +0.0019]
   D8 clean           +0.0000  [+0.0000, +0.0000]
