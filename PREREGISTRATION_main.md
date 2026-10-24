@@ -3,7 +3,7 @@
 **Status: FROZEN.** No main seed (810000–810999) had been run when it was frozen. The results of this
 run are reported in full whatever they show.
 
-**Frozen:** 2026-10-24 13:16 CEST, at commit `2719a7f`, before any main seed was run.
+**Frozen:** 2026-10-24 13:16 CEST, at commit `bb0abb0`, before any main seed was run.
 **Code and data:** sha256 `83df874f06169e603c06d7e20c07b9c4881235a5aacfef88f43ceaca9f5ff9d7` over the 20 files in `results/FROZEN_HASH_main.txt`
 (`commneg/*.py`, `scripts/run_direction_a.py`, `scripts/analyze_direction_a.py`,
 `scripts/analyze_main.py`, `bank/utterances.jsonl`, `bank/extractions.jsonl`), name + committed
