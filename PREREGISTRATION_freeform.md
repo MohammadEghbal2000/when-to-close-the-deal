@@ -1,10 +1,10 @@
 # Pre-registration: free-form LLM provider (sensitivity check for the utterance bank)
 
-**Status: DRAFT, not frozen.** No seed 820000–820299 has been run. The results are reported in full
+**Status: FROZEN.** No seed 820000–820299 had been run when it was frozen. The results are reported in full
 whatever they show.
 
-**Frozen:** _(date and time)_
-**Code and data:** sha256 _(hash)_ over the files in `results/FROZEN_HASH_freeform.txt` (`commneg/*.py`, the run
+**Frozen:** 2026-10-24 15:28 CEST, at commit `32d9081`, before any of its seeds was run.
+**Code and data:** sha256 `501fde5f4951ac907cd89081fbaacbbbb1096a4c22370a494f3445674c14c92d` over the files in `results/FROZEN_HASH_freeform.txt` (`commneg/*.py`, the run
 and analysis scripts, the bank and the free-form texts and extractions), name + committed content
 (`scripts/freeze_hash.py ... freeform`).
 
