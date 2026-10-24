@@ -1,0 +1,16 @@
+﻿model gpt-4.1-mini-2025-04-14: 3600 messages planned; API calls needed: 3600 generation + at most 4506 extraction = 8106
+  texts 500/3600
+  texts 1000/3600
+  texts 1500/3600
+  texts 2000/3600
+  texts 2500/3600
+  texts 3000/3600
+  texts 3500/3600
+  extractions 500/3560
+  extractions 1000/3560
+  extractions 1500/3560
+  extractions 2000/3560
+  extractions 2500/3560
+  extractions 3000/3560
+  extractions 3500/3560
+done: 3600 texts, 3560 extractions

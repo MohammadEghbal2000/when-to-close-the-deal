@@ -19,7 +19,8 @@ MAIN_FILES = (open(_FROZEN_MAIN).read().split()[1:] if os.path.exists(_FROZEN_MA
                  "bank/utterances.jsonl", "bank/extractions.jsonl"])
 FREEFORM_FILES = (sorted(f.replace("\\", "/") for f in glob.glob("commneg/*.py", root_dir=ROOT))
                   + ["scripts/run_direction_a.py", "scripts/run_freeform.py", "scripts/analyze_pairs.py",
-                     "scripts/analyze_e1_dev.py", "scripts/analyze_direction_a.py",
+                     "scripts/analyze_e1_dev.py", "scripts/analyze_direction_a.py", "scripts/report_freeform.py",
+                     "scripts/report_extractor.py",
                      "bank/utterances.jsonl", "bank/extractions.jsonl",
                      "bank/freeform_texts.jsonl", "bank/freeform_extractions.jsonl"])
 
