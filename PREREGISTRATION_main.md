@@ -1,10 +1,10 @@
 # Pre-registration: main study (communication-aware deadline management)
 
-**Status: DRAFT, not frozen.** No main seed (810000–810999) has been run. The results of this
+**Status: FROZEN.** No main seed (810000–810999) had been run when it was frozen. The results of this
 run are reported in full whatever they show.
 
-**Frozen:** _(date and time)_
-**Code and data:** sha256 _(hash)_ over the 20 files in `results/FROZEN_HASH_main.txt`
+**Frozen:** 2026-10-24 13:16 CEST, at commit `2719a7f`, before any main seed was run.
+**Code and data:** sha256 `83df874f06169e603c06d7e20c07b9c4881235a5aacfef88f43ceaca9f5ff9d7` over the 20 files in `results/FROZEN_HASH_main.txt`
 (`commneg/*.py`, `scripts/run_direction_a.py`, `scripts/analyze_direction_a.py`,
 `scripts/analyze_main.py`, `bank/utterances.jsonl`, `bank/extractions.jsonl`), name + committed
 content (`scripts/freeze_hash.py`, tested against the pilot hash).
