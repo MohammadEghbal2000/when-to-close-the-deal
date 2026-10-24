@@ -1,0 +1,42 @@
+Sat Oct 24 15:28:38 WEDT 2026
+multiprocessing.pool.RemoteTraceback: 
+"""
+Traceback (most recent call last):
+  File "C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.12_3.12.2800.0_x64__qbz5n2kfra8p0\Lib\multiprocessing\pool.py", line 125, in worker
+    result = (True, func(*args, **kwds))
+                    ^^^^^^^^^^^^^^^^^^^
+  File "C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.12_3.12.2800.0_x64__qbz5n2kfra8p0\Lib\multiprocessing\pool.py", line 48, in mapstar
+    return list(map(*args))
+           ^^^^^^^^^^^^^^^^
+  File "C:\Users\SEi\Desktop\Lastyaghmaeproposalversion\commneg_sim\commneg_sim\scripts\run_freeform.py", line 24, in _one
+    res, _ = protocol.run_negotiation(cfg, seed, llm=FreeformLLM(cfg.llm, seed), keep_rows=False)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\SEi\Desktop\Lastyaghmaeproposalversion\commneg_sim\commneg_sim\scripts\..\commneg\protocol.py", line 40, in run_negotiation
+    dso = DSOAgent(dom, cfg, llm, capacity, earliest, seed)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\SEi\Desktop\Lastyaghmaeproposalversion\commneg_sim\commneg_sim\scripts\..\commneg\dso.py", line 48, in __init__
+    self.model = OpponentModel(dom, cfg.model, cfg.agent.deadline, feas=self.val.feas,
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\SEi\Desktop\Lastyaghmaeproposalversion\commneg_sim\commneg_sim\scripts\..\commneg\opponent_model.py", line 50, in __init__
+    self.Umax = self.UH[self.feas].max(0)              # (nH,)
+                ~~~~~~~^^^^^^^^^^^
+numpy._core._exceptions._ArrayMemoryError: Unable to allocate 13.7 MiB for an array with shape (6256, 286) and data type float64
+"""
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\Users\SEi\Desktop\Lastyaghmaeproposalversion\commneg_sim\commneg_sim\scripts\run_freeform.py", line 51, in <module>
+    main()
+  File "C:\Users\SEi\Desktop\Lastyaghmaeproposalversion\commneg_sim\commneg_sim\scripts\run_freeform.py", line 42, in main
+    recs = pmap(_one, items, a.procs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\SEi\Desktop\Lastyaghmaeproposalversion\commneg_sim\commneg_sim\scripts\..\commneg\parallel.py", line 17, in pmap
+    return pool.map(fn, items, chunksize=chunksize)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.12_3.12.2800.0_x64__qbz5n2kfra8p0\Lib\multiprocessing\pool.py", line 367, in map
+    return self._map_async(func, iterable, mapstar, chunksize).get()
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.12_3.12.2800.0_x64__qbz5n2kfra8p0\Lib\multiprocessing\pool.py", line 774, in get
+    raise self._value
+numpy._core._exceptions._ArrayMemoryError: Unable to allocate 13.7 MiB for an array with shape (6256, 286) and data type float64

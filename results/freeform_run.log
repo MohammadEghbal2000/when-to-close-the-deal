@@ -1,0 +1,23 @@
+Sat Oct 24 15:36:09 WEDT 2026
+[ffFree] 4800 negotiations, seeds 820000..820299, free-form provider (845s)
+  D channel         EU-blind         EU-ge   Jt (agreement)
+  8 clean       0.472 (0.76)  0.472 (0.76)
+  8 bursty15    0.538 (0.67)  0.536 (0.69)
+  8 bursty30    0.607 (0.57)  0.611 (0.61)
+  8 indep30     0.617 (0.55)  0.595 (0.64)
+ 12 clean       0.471 (0.75)  0.471 (0.75)
+ 12 bursty15    0.519 (0.68)  0.509 (0.72)
+ 12 bursty30    0.576 (0.60)  0.554 (0.68)
+ 12 indep30     0.579 (0.59)  0.566 (0.66)
+Sat Oct 24 15:50:15 WEDT 2026
+[ffBank] 4800 negotiations, seeds 820000..820299, cal=(0.0, 1.0), assumed=true, hold=tactic, source=bank, link=wide, urgency=0.0, extractor=default (863s)
+  D channel         EU-blind         EU-ge   Jt (agreement)
+  8 clean       0.469 (0.76)  0.469 (0.76)
+  8 bursty15    0.537 (0.67)  0.540 (0.68)
+  8 bursty30    0.611 (0.56)  0.611 (0.61)
+  8 indep30     0.620 (0.55)  0.600 (0.63)
+ 12 clean       0.466 (0.75)  0.466 (0.75)
+ 12 bursty15    0.519 (0.68)  0.508 (0.72)
+ 12 bursty30    0.569 (0.61)  0.554 (0.68)
+ 12 indep30     0.582 (0.59)  0.562 (0.66)
+Sat Oct 24 16:04:40 WEDT 2026

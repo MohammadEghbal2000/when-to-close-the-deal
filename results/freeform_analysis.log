@@ -1,0 +1,43 @@
+'ffFree': 300 seeds per cell. Jt(A) - Jt(B), 95% CI over seeds; negative = A better.
+
+(EU-ge - EU-blind)
+  D8 bursty15        -0.0020  [-0.0167, +0.0109]
+  D8 bursty30        +0.0044  [-0.0174, +0.0249]
+  D8 clean           +0.0000  [+0.0000, +0.0000]
+  D8 indep30         -0.0218  [-0.0459, +0.0009]
+  D12 bursty15       -0.0098  [-0.0284, +0.0071]
+  D12 bursty30       -0.0219  [-0.0460, +0.0005]
+  D12 clean          +0.0000  [+0.0000, +0.0000]
+  D12 indep30        -0.0133  [-0.0352, +0.0083]
+  pooled impaired    -0.0107  [-0.0227, +0.0006]
+  clean cells: 0 of 600 negotiations differ
+300 seeds per cell; A = ffBank, B = ffFree
+
+  D channel       EU-blind A     EU-blind B     EU-ge A     EU-ge B
+  8 clean             0.4688         0.4722      0.4688      0.4722
+  8 bursty15          0.5373         0.5384      0.5397      0.5364
+  8 bursty30          0.6114         0.6066      0.6114      0.6110
+  8 indep30           0.6201         0.6172      0.5996      0.5954
+ 12 clean             0.4661         0.4707      0.4661      0.4707
+ 12 bursty15          0.5187         0.5188      0.5079      0.5089
+ 12 bursty30          0.5693         0.5757      0.5542      0.5537
+ 12 indep30           0.5819         0.5794      0.5621      0.5661
+
+H1 [A] EU-ge - EU-blind, pooled impaired                   -0.0106  95% CI [-0.0221, +0.0005]  one-sided p 0.0303
+   H2 [A] 4/6 cells <= 0: D8-bursty15 +0.0024, D8-bursty30 +0.0000, D8-indep30 -0.0205, D12-bursty15 -0.0108, D12-bursty30 -0.0151, D12-indep30 -0.0198
+   H4a [A] clean-channel identity: 0 non-identical negotiations
+H1 [B] EU-ge - EU-blind, pooled impaired                   -0.0107  95% CI [-0.0227, +0.0006]  one-sided p 0.0319
+   H2 [B] 5/6 cells <= 0: D8-bursty15 -0.0020, D8-bursty30 +0.0044, D8-indep30 -0.0218, D12-bursty15 -0.0098, D12-bursty30 -0.0219, D12-indep30 -0.0133
+   H4a [B] clean-channel identity: 0 non-identical negotiations
+
+gain(B) - gain(A), pooled impaired                         -0.0001  95% CI [-0.0047, +0.0045]  two-sided p 0.9628
+Jt B - A, EU-blind, all 8 cells                            +0.0007  95% CI [-0.0034, +0.0049]  two-sided p 0.7656
+   negotiations with a different Jt: 217 of 2400
+Jt B - A, EU-ge, all 8 cells                               +0.0006  95% CI [-0.0025, +0.0038]  two-sided p 0.7180
+   negotiations with a different Jt: 186 of 2400
+Free-form texts: 3600 (1616 hints, 1078 neutral, 906 back-references)
+  hint: issue correct        1.000 [0.998, 1.000] (1616/1616)
+  hint: relation correct     0.999 [0.997, 1.000] (1615/1616)
+  neutral: false cue         0.456 [0.427, 0.486] (492/1078)
+  back-ref: refers_back      0.990 [0.981, 0.995] (897/906)
+  back-ref, referent missing: cue (gap hallucination) 0.021 [0.013, 0.033] (19/906)

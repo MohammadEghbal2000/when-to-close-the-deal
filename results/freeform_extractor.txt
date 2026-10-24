@@ -1,0 +1,6 @@
+Free-form texts: 3600 (1616 hints, 1078 neutral, 906 back-references)
+  hint: issue correct        1.000 [0.998, 1.000] (1616/1616)
+  hint: relation correct     0.999 [0.997, 1.000] (1615/1616)
+  neutral: false cue         0.456 [0.427, 0.486] (492/1078)
+  back-ref: refers_back      0.990 [0.981, 0.995] (897/906)
+  back-ref, referent missing: cue (gap hallucination) 0.021 [0.013, 0.033] (19/906)
