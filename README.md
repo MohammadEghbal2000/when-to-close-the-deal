@@ -408,3 +408,10 @@ Planning only, not results. V1: the pilot's eight arms with real LLM text (`sour
 - HU is not powered at any feasible size, and urgency runs are slow (V2: 70 min for 3,200
   negotiations, against 12.5 min for 12,800 in V1).
 
+## Main study (pre-registered, 24 Oct 2026): H1 supported
+
+Seeds 810000–810999, real LLM text, frozen design and analysis (`PREREGISTRATION_main.md`). Full report:
+`RESULTS_main.md`. H1 (EU-ge − EU-blind, pooled impaired): **−0.0166 [−0.0227, −0.0108]**, supported and
+beyond the smallest effect of interest (−0.01); 6 of 6 impaired cells; agreement +6.2 points. H3, H4b, H5, H6
+supported (Holm). H5: −0.108, 82% of the clairvoyant gain. Sensitivity with the second extractor: −0.0168.
+Exploratory urgency: the gain mostly disappears (−0.005).

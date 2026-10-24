@@ -1,0 +1,33 @@
+main study 'main': 1000 seeds per cell, arms: B0, EU-blind, EU-ge, EU-ge@bursty15, EU-heur, INFO-blind, INFO-clairv, INFO-ge
+
+  D channel                B0        EU-blind           EU-ge  EU-ge@bursty15         EU-heur      INFO-blind     INFO-clairv         INFO-ge   Jt (agreement)
+  8 clean       0.564 (0.64)   0.485 (0.74)   0.485 (0.74)   0.488 (0.76)   0.485 (0.74)   0.405 (0.81)   0.405 (0.81)   0.405 (0.81)
+  8 bursty15    0.613 (0.56)   0.555 (0.64)   0.548 (0.68)   0.548 (0.68)   0.553 (0.66)   0.528 (0.64)   0.458 (0.74)   0.483 (0.72)
+  8 bursty30    0.662 (0.48)   0.605 (0.57)   0.593 (0.63)   0.589 (0.62)   0.598 (0.61)   0.645 (0.48)   0.500 (0.69)   0.524 (0.69)
+  8 indep30     0.650 (0.50)   0.616 (0.55)   0.607 (0.61)   0.605 (0.60)   0.607 (0.60)   0.677 (0.44)   0.504 (0.69)   0.525 (0.68)
+ 12 clean       0.537 (0.69)   0.478 (0.74)   0.478 (0.74)   0.479 (0.76)   0.478 (0.74)   0.405 (0.81)   0.405 (0.81)   0.405 (0.81)
+ 12 bursty15    0.570 (0.63)   0.541 (0.65)   0.528 (0.69)   0.528 (0.69)   0.545 (0.66)   0.512 (0.67)   0.443 (0.76)   0.467 (0.75)
+ 12 bursty30    0.624 (0.55)   0.611 (0.55)   0.573 (0.65)   0.574 (0.63)   0.591 (0.62)   0.648 (0.48)   0.491 (0.71)   0.518 (0.70)
+ 12 indep30     0.607 (0.57)   0.588 (0.58)   0.568 (0.66)   0.565 (0.65)   0.579 (0.63)   0.653 (0.48)   0.477 (0.73)   0.497 (0.73)
+
+H1  EU-ge - EU-blind, pooled impaired: -0.0166  95% CI [-0.0227, -0.0108]  -> SUPPORTED; point <= -0.01 (SESOI)
+H2  per-cell points: [('D8-bursty15', -0.0067), ('D8-bursty30', -0.0125), ('D8-indep30', -0.0088), ('D12-bursty15', -0.0129), ('D12-bursty30', -0.0383), ('D12-indep30', -0.0201)] -> 6/6 <= 0
+H3  EU-ge - EU-heur, pooled impaired                       -0.0095  95% CI [-0.0136, -0.0055]  one-sided p 0.0000
+H4a EU-ge vs EU-blind on clean: 0 non-identical negotiations
+H4b EU-ge@bursty15 - EU-blind on clean (non-inferiority 0.02) +0.0021  95% CI [-0.0034, +0.0073]  one-sided p 0.0000
+H5  INFO-ge - INFO-blind, pooled impaired                  -0.1082  95% CI [-0.1188, -0.0981]  one-sided p 0.0000
+H6  EU-ge - B0, pooled over all 8 cells                    -0.0561  95% CI [-0.0663, -0.0460]  one-sided p 0.0000
+H5  share of the clairvoyant's gain achieved by INFO-ge: 0.821  95% CI [0.798, 0.842]
+
+Holm-adjusted secondary tests (alpha 0.05):
+  H3: p 0.0000 vs 0.0125 -> supported
+  H4b: p 0.0000 vs 0.0167 -> supported
+  H5: p 0.0000 vs 0.0250 -> supported
+  H6: p 0.0000 vs 0.0500 -> supported
+
+agreement change EU-ge vs EU-blind (impaired, pooled): +0.0615
+
+SENSITIVITY H1 with the second extractor ('mainSens', 1000 seeds): -0.0168  95% CI [-0.0228, -0.0111]
+EXPLORATORY urgency ('mainUrg7', first 200 seeds): gain -0.0051 [-0.0131, +0.0025]; minus main gain on the same seeds +0.0238 [+0.0106, +0.0380]
+
+PRIMARY RESULT (H1): SUPPORTED
