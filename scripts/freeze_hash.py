@@ -1,7 +1,7 @@
 """Code hash for a pre-registration.
 
 sha256 over (file name + committed content) of each file, in the listed order. This is the
-pilot's method: it reproduces results/FROZEN_HASH.txt at commit 68cc8e6 (tested). Hashing the
+pilot's method: it reproduces results/FROZEN_HASH.txt at commit 70980d5 (tested). Hashing the
 committed blobs, not the working copy, keeps line endings out of it.
 
 Usage: py -3.12 scripts/freeze_hash.py results/FROZEN_HASH_main.txt   (tree must be clean)

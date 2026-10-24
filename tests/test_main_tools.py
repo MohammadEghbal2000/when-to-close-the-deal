@@ -16,7 +16,7 @@ ROOT = os.path.join(os.path.dirname(__file__), "..")
 
 def test_freeze_hash_reproduces_the_pilot_hash():
     lines = open(os.path.join(ROOT, "results", "FROZEN_HASH.txt")).read().split()
-    assert code_hash(lines[1:], "68cc8e6") == lines[0]
+    assert code_hash(lines[1:], "70980d5") == lines[0]
     assert "bank/extractions.jsonl" in MAIN_FILES and "scripts/analyze_main.py" in MAIN_FILES
 
 
