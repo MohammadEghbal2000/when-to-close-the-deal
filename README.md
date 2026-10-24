@@ -415,3 +415,12 @@ Seeds 810000–810999, real LLM text, frozen design and analysis (`PREREGISTRATI
 beyond the smallest effect of interest (−0.01); 6 of 6 impaired cells; agreement +6.2 points. H3, H4b, H5, H6
 supported (Holm). H5: −0.108, 82% of the clairvoyant gain. Sensitivity with the second extractor: −0.0168.
 Exploratory urgency: the gain mostly disappears (−0.005).
+
+## Free-form check (pre-registered, 24 Oct 2026): the bank does not change the result
+
+Seeds 820000–820299, 300 per cell, EU-blind vs EU-ge. Every provider message has its own LLM-written text
+(`commneg/freeform.py`, built once by `scripts/build_freeform.py`, cached in `bank/freeform_*.jsonl`); the same
+seeds were also run with bank text. Full report: `RESULTS_freeform.md`. The gain is the same with free-form and
+bank text (difference −0.0001 [−0.0047, +0.0045]). F1 (gain with free-form text below 0) is not supported on these
+300 seeds: −0.0107 [−0.0227, +0.0006], and the same with bank text (−0.0106). Gap hallucination on free-form
+back-references: 2.1%.
