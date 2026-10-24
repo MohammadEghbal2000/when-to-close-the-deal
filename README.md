@@ -1,7 +1,12 @@
-# commneg — simulator for Proposal v2 (Communication-Aware Confidence Gating)
+# When to Close the Deal: Communication-Aware Deadline Management for LLM-Assisted Emergency Flexibility Negotiation
 
-Status: **direction A (communication-aware deadline management) chosen 20 Oct 2026; closing rule built, pre-registered pilot run.** Mock LLM throughout.
-No real LLM is connected yet, so no result below is evidence about real LLMs.
+**Authors:** Mohammad Hossein Yaghmaee Moghaddam (Ferdowsi University of Mashhad); Mohammad Eghbal Kordi (Politecnico di Torino)
+
+Simulator (`commneg`), data and pre-registered analyses for the paper above. A DSO agent negotiates
+emergency flexibility with an aggregator over a lossy field network; a burst filter and an
+expected-utility closing rule decide **when to close**. The main study uses real LLM text through a
+cached utterance bank (`bank/`), so reproducing the results needs no API access. The history below
+starts with the earlier design (communication-aware confidence gating, proposal v2) and its tests.
 
 ## Layout
 
