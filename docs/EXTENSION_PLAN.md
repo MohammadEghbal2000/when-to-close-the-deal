@@ -75,7 +75,7 @@ model (late by d rounds) and the planner (a late offer still counts if it arrive
 unit tests.
 
 **c) Trace replay.** New channel `"trace"`: per-round states or per-message outcomes read from
-a CSV; the seed picks the starting offset. **Ask the user for real traces; never invent data.**
+a CSV; the seed picks the starting offset. **This needs measured traces; never invent data.**
 
 **Acceptance.** Tests for each part; clean-channel identity; development runs.
 
