@@ -14,7 +14,7 @@ committed content (`scripts/freeze_hash.py results/FROZEN_HASH_freeform2.txt fre
 The pre-registered free-form check (`PREREGISTRATION_freeform.md`, seeds 820000–820299) found that the bank does
 not change the filter's gain (F2: −0.0001 [−0.0047, +0.0045]), but its own superiority test F1 was not supported
 on 300 instances (−0.0107 [−0.0227, +0.0006]). This replication asks the same question with more instances:
-with its own LLM-written text for every provider message, does the channel-aware closing rule lower the
+with one LLM-written text generated for every provider message, does the channel-aware closing rule lower the
 operator's cost under loss?
 
 ## What was known before freezing
@@ -80,7 +80,12 @@ R5 is computed by concatenating the per-seed differences of `ffFree` and `ffRep`
   a limitation.
 - **R1 not supported:** with free-form text the gain is not shown; reported in full, next to the main study.
 
-## Cost
+## Texts as built (30 Nov 2026, before freezing)
 
-About 12,000 text generations and 11,900 extractions with `gpt-4.1-mini-2025-04-14`, roughly 5.5 M prompt and
-0.75 M completion tokens (scaled from the first check).
+12,000 messages (5,468 hints, 3,501 neutral, 3,031 back-references) and the 10,168 extractions they need; none is
+missing. Cost: 5.05 M prompt and 0.71 M completion tokens.
+
+**The texts are not all different.** Temperature 0 and a limited set of personas often give the same prompt and so
+the same text: 7,756 of the 12,000 texts are distinct (64.6%); one text occurs 71 times. The first check had 2,764
+distinct texts of 3,600 (76.8%), which its report did not state. The negotiations differ by seed in all other
+respects, and the bootstrap is over seeds. This limits how much variety in wording the check covers.
