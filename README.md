@@ -1,6 +1,6 @@
 # When to Close the Deal: Communication-Aware Deadline Management for LLM-Assisted Emergency Flexibility Negotiation
 
-**Authors:** Mohammad Hossein Yaghmaee Moghaddam (Ferdowsi University of Mashhad); Mohammad Eghbal Kordi (Politecnico di Torino)
+**Authors:** Mohammad Eghbal Kordi (Dipartimento di Automatica e Informatica, Politecnico di Torino); Mohammad Hossein Yaghmaee Moghaddam (Ferdowsi University of Mashhad)
 
 Simulator (`commneg`), data and pre-registered analyses for the paper above. A DSO agent negotiates
 emergency flexibility with an aggregator over a lossy field network; a burst filter and an
@@ -424,3 +424,57 @@ seeds were also run with bank text. Full report: `RESULTS_freeform.md`. The gain
 bank text (difference −0.0001 [−0.0047, +0.0045]). F1 (gain with free-form text below 0) is not supported on these
 300 seeds: −0.0107 [−0.0227, +0.0006], and the same with bank text (−0.0106). Gap hallucination on free-form
 back-references: 2.1%.
+
+## Learned channel model (13 Nov 2026, development only)
+
+**What.** Until now the burst filter was given the channel class. `commneg/ge_learn.py` fits it instead: a
+two-state hidden Markov model is fitted with the Baum-Welch algorithm to a delivery log of n past messages (on
+time, late, lost) from an independent realisation of the true channel. The fitted transition matrix and
+per-state probabilities replace `deadline.ge_params`; the frozen filter and planner are unchanged. A log without
+a miss gives the clean model. Arm `EU-ge@bw<n>` in `scripts/run_ext.py` (the runner for everything added after
+the main freeze; the frozen files are not touched). Tests: `tests/test_ge_learn.py` (likelihood against the sum
+over all state paths, recovery of known parameters, clean-channel identity).
+
+Seeds 560000-560199, 200 per cell, real LLM text (`source=bank`). Logs: `results/bw_devrun.log`,
+`results/bw_analysis.log`.
+
+| Filter parameters | Gain over EU-blind, pooled impaired | Difference from the true parameters |
+|---|---|---|
+| true channel class | -0.0142 [-0.0281, -0.0011] | |
+| fitted, 100 messages | -0.0127 [-0.0257, -0.0006] | +0.0015 [-0.0017, +0.0048] |
+| fitted, 300 messages | -0.0143 [-0.0281, -0.0013] | -0.0001 [-0.0031, +0.0025] |
+| fitted, 1000 messages | -0.0134 [-0.0268, -0.0006] | +0.0008 [-0.0010, +0.0028] |
+
+**Reading.**
+- A filter fitted to a few hundred messages keeps the whole gain; 100 messages are already enough. In no cell
+  does a fitted filter differ from the true one by more than 0.007.
+- On the clean channel the log has no miss, the fitted model is the clean one, and 0 of 400 negotiations differ
+  from the blind planner. This removes the main risk found in E3 (a lossy assumption on a clean channel).
+- Limit: the log comes from the same stationary channel as the negotiation. A channel that changes between the
+  log and the emergency is not covered. Development seeds only; not a confirmatory result.
+
+## LLM proposer, further extractors and writers (Nov 2026, development only)
+
+Exploratory: development seeds, no pre-registration, no correction for multiple comparisons.
+
+- `commneg/llm_proposer.py`: a real LLM writes the operator's offers (three per round: ambitious, balanced,
+  conceding); the validator drops infeasible offers and offers below the reservation; the closing rule decides
+  when to send. Responses are cached in `bank/proposals.jsonl` by `scripts/build_proposals.py`; runs need no API
+  access. Prompts p3-p6 were screened on 10 other seeds before p3 and p6 were run. Seeds 570000-570099, filter's
+  gain (EU-ge or LLM-ge minus blind) pooled over the six impaired cells (`results/llm_devrun100_p236.log`):
+
+| Offers written by | Gain | Significant cells |
+|---|---|---|
+| numeric planner | -0.0240 [-0.0429, -0.0071] | 3 better |
+| `gpt-4.1-mini`, p2 | -0.0000 [-0.0053, +0.0051] | 1 worse (D8 bursty30) |
+| `gpt-4.1-mini`, p3 | -0.0014 [-0.0115, +0.0076] | none |
+| `gpt-4.1-mini`, p6 | -0.0102 [-0.0204, -0.0015] | 1 better (D12 indep30), 1 worse (D12 bursty15) |
+
+  Only one of the three prompts shows a gain. The numeric planner is better than p6 by 0.159 [0.124, 0.197].
+- Cue extractor of another vendor (`gemini-3.5-flash-lite`, `bank/extractions_extra.jsonl`) on the bank's texts:
+  issue and relation correct 0.973, gap hallucination 0/60, false cues on neutral texts 2/20. No negotiations have
+  been run with it.
+- Texts written by another vendor (`gemini-3.1-flash-lite`, `bank/freeform_gemini_*.jsonl`), read by the main
+  extractor, seeds 576000-576099 (`results/freeform_gemini_devrun.log`): issue correct 0.957, gap hallucination
+  25/326. Gain +0.0034 [-0.0085, +0.0146]; with bank text on the same seeds -0.0038 [-0.0153, +0.0074]; difference
+  +0.0071 [+0.0010, +0.0142]. No gain is seen on these seeds, and it is smaller with the Gemini texts.

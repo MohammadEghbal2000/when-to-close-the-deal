@@ -4,10 +4,11 @@ sha256 over (file name + committed content) of each file, in the listed order. T
 pilot's method: it reproduces results/FROZEN_HASH.txt at commit 70980d5 (tested). Hashing the
 committed blobs, not the working copy, keeps line endings out of it.
 
-MAIN_FILES is the list frozen in results/FROZEN_HASH_main.txt (the glob is only used before that
-file exists). FREEFORM_FILES is the set for the free-form sensitivity check.
+MAIN_FILES and FREEFORM_FILES are the lists frozen in results/FROZEN_HASH_main.txt and
+results/FROZEN_HASH_freeform.txt (the globs are only used before those files exist).
+FREEFORM2_FILES is the set for the free-form replication (PREREGISTRATION_freeform2.md).
 
-Usage: py -3.12 scripts/freeze_hash.py results/FROZEN_HASH_<name>.txt [main|freeform]   (tree must be clean)
+Usage: py -3.12 scripts/freeze_hash.py results/FROZEN_HASH_<name>.txt [main|freeform|freeform2]   (tree must be clean)
 """
 import glob, hashlib, os, subprocess, sys
 
@@ -17,12 +18,22 @@ MAIN_FILES = (open(_FROZEN_MAIN).read().split()[1:] if os.path.exists(_FROZEN_MA
               sorted(f.replace("\\", "/") for f in glob.glob("commneg/*.py", root_dir=ROOT))
               + ["scripts/run_direction_a.py", "scripts/analyze_direction_a.py", "scripts/analyze_main.py",
                  "bank/utterances.jsonl", "bank/extractions.jsonl"])
-FREEFORM_FILES = (sorted(f.replace("\\", "/") for f in glob.glob("commneg/*.py", root_dir=ROOT))
+_FROZEN_FF = os.path.join(ROOT, "results", "FROZEN_HASH_freeform.txt")
+FREEFORM_FILES = (open(_FROZEN_FF).read().split()[1:] if os.path.exists(_FROZEN_FF) else
+                  sorted(f.replace("\\", "/") for f in glob.glob("commneg/*.py", root_dir=ROOT))
                   + ["scripts/run_direction_a.py", "scripts/run_freeform.py", "scripts/analyze_pairs.py",
                      "scripts/analyze_e1_dev.py", "scripts/analyze_direction_a.py", "scripts/report_freeform.py",
                      "scripts/report_extractor.py",
                      "bank/utterances.jsonl", "bank/extractions.jsonl",
                      "bank/freeform_texts.jsonl", "bank/freeform_extractions.jsonl"])
+_FROZEN_FF2 = os.path.join(ROOT, "results", "FROZEN_HASH_freeform2.txt")
+FREEFORM2_FILES = (open(_FROZEN_FF2).read().split()[1:] if os.path.exists(_FROZEN_FF2) else
+                   sorted(f.replace("\\", "/") for f in glob.glob("commneg/*.py", root_dir=ROOT))
+                   + ["scripts/run_direction_a.py", "scripts/run_freeform_ext.py", "scripts/analyze_pairs.py",
+                      "scripts/analyze_e1_dev.py", "scripts/analyze_direction_a.py", "scripts/report_freeform_ext.py",
+                      "scripts/analyze_pooled_runs.py", "scripts/report_extractor.py",
+                      "bank/utterances.jsonl", "bank/extractions.jsonl",
+                      "bank/freeform_rep_texts.jsonl", "bank/freeform_rep_extractions.jsonl"])
 
 
 def git(*args):
@@ -35,7 +46,7 @@ def code_hash(files, commit="HEAD"):
 
 def main():
     out = sys.argv[1]
-    files = FREEFORM_FILES if sys.argv[2:] == ["freeform"] else MAIN_FILES
+    files = {"freeform": FREEFORM_FILES, "freeform2": FREEFORM2_FILES}.get((sys.argv[2:] or ["main"])[0], MAIN_FILES)
     if git("status", "--porcelain", "--", *files).strip():
         sys.exit("uncommitted changes in frozen files: commit first")
     h = code_hash(files)

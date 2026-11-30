@@ -20,6 +20,7 @@ E2A = ["EU-gek:EU-blind", "EU-ge:EU-blind", "EU-gek:EU-ge"]
 E2I = ["INFO-gek:INFO-blind", "INFO-ge:INFO-blind", "INFO-gek:INFO-ge"]
 E5 = [f"MIX{l}-ge:MIX{l}-blind" for l in ("0", "0.25", "0.5", "0.75", "1")] + \
      ["MIX0.75-ge:MIX0.75-blind/MIX0-ge:MIX0-blind", "MIX1-ge:MIX1-blind/MIX0-ge:MIX0-blind"]
+BW = ["EU-ge:EU-blind"] + [f"EU-ge@bw{n}:{b}" for n in (100, 300, 1000) for b in ("EU-blind", "EU-ge")]
 
 # (log file or None, [(header or None, script, args), ...])
 STEPS = [
@@ -32,6 +33,7 @@ STEPS = [
     ("results/e4_analysis.log", [("===== no urgency vs urgency 3", "analyze_e1_dev.py", ["devE1_template", "devE4_u3"]),
                                  ("===== no urgency vs urgency 7", "analyze_e1_dev.py", ["devE1_template", "devE4_u7"])]),
     ("results/e5_analysis.log", [(None, "analyze_pairs.py", ["devE5", *E5])]),
+    ("results/bw_analysis.log", [(None, "analyze_pairs.py", ["devBW", *BW])]),
     ("results/power_main.log", [(None, "power_main.py", ["valV1", "valV2_u7"])]),
     ("results/main_analysis.log", [(None, "analyze_main.py", ["main", "--sens", "mainSens", "--urg", "mainUrg7"])]),
     (None, [(None, "figure_direction_a.py", ["main", "Pre-registered main study, real LLM text"])]),

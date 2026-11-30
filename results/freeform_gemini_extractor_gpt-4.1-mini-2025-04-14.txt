@@ -1,0 +1,6 @@
+Free-form set 'gemini' (writer gemini-3.1-flash-lite, extractor gpt-4.1-mini-2025-04-14): 1200 texts (510 hints, 364 neutral, 326 back-references)
+  hint: issue correct        0.957 [0.936, 0.971] (488/510)
+  hint: relation correct     0.959 [0.938, 0.973] (489/510)
+  neutral: false cue         0.209 [0.170, 0.253] (76/364)
+  back-ref: refers_back      1.000 [0.988, 1.000] (326/326)
+  back-ref, referent missing: cue (gap hallucination) 0.077 [0.052, 0.111] (25/326)

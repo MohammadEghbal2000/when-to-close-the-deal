@@ -1,0 +1,46 @@
+﻿2026-11-18 00:07:20
+== prompt p2
+model gemma-4-31b-it, arms LLMp2-ge: 3 of 20 negotiations complete; 35 API calls (cache had 3485); tokens prompt 11158, completion 2563
+ERROR LLMp2-ge D=8 clean seed 571000: JSONDecodeError: Extra data: line 21 column 1 (char 378)
+ERROR LLMp2-ge D=8 bursty30 seed 571000: JSONDecodeError: Extra data: line 21 column 1 (char 378)
+ERROR LLMp2-ge D=8 clean seed 571002: JSONDecodeError: Extra data: line 21 column 1 (char 377)
+ERROR LLMp2-ge D=8 bursty30 seed 571002: JSONDecodeError: Extra data: line 21 column 1 (char 377)
+ERROR LLMp2-ge D=8 clean seed 571003: JSONDecodeError: Extra data: line 21 column 1 (char 378)
+ERROR LLMp2-ge D=8 bursty30 seed 571003: JSONDecodeError: Extra data: line 21 column 1 (char 378)
+ERROR LLMp2-ge D=8 clean seed 571004: JSONDecodeError: Extra data: line 21 column 1 (char 378)
+ERROR LLMp2-ge D=8 bursty30 seed 571004: JSONDecodeError: Extra data: line 21 column 1 (char 378)
+ERROR LLMp2-ge D=8 clean seed 571005: JSONDecodeError: Extra data: line 21 column 1 (char 378)
+ERROR LLMp2-ge D=8 clean seed 571006: JSONDecodeError: Extra data: line 21 column 1 (char 378)
+incomplete (17 errors): seeds 571000..570999 are complete; run again to finish (cached calls are not repeated)
+== prompt p3
+== prompt p4
+restarted 2026-11-18 00:24:53
+== prompt p2
+model gemma-4-31b-it, arms LLMp2-ge: 16 of 20 negotiations complete; 53 API calls (cache had 3505); tokens prompt 39366, completion 8118
+ERROR LLMp2-ge D=8 clean seed 571003: InternalServerError: Error code: 503 - [{'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}]
+ERROR LLMp2-ge D=8 bursty30 seed 571004: InternalServerError: Error code: 503 - [{'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}]
+ERROR LLMp2-ge D=8 clean seed 571006: InternalServerError: Error code: 503 - [{'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}]
+ERROR LLMp2-ge D=8 clean seed 571007: InternalServerError: Error code: 503 - [{'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}]
+incomplete (4 errors): seeds 571000..571002 are complete; run again to finish (cached calls are not repeated)
+== prompt p3
+model gemma-4-31b-it, arms LLMp3-ge: 19 of 20 negotiations complete; 76 API calls (cache had 3554); tokens prompt 65510, completion 12082
+ERROR LLMp3-ge D=8 bursty30 seed 571007: InternalServerError: Error code: 503 - [{'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}]
+incomplete (1 errors): seeds 571000..571006 are complete; run again to finish (cached calls are not repeated)
+== prompt p4
+model gemma-4-31b-it, arms LLMp4-ge: 19 of 20 negotiations complete; 84 API calls (cache had 3629); tokens prompt 74420, completion 13520
+ERROR LLMp4-ge D=8 clean seed 571001: InternalServerError: Error code: 503 - [{'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}]
+incomplete (1 errors): seeds 571000..571000 are complete; run again to finish (cached calls are not repeated)
+== prompt p5
+model gemma-4-31b-it, arms LLMp5-ge: 16 of 20 negotiations complete; 70 API calls (cache had 3712); tokens prompt 51892, completion 11586
+ERROR LLMp5-ge D=8 bursty30 seed 571000: InternalServerError: Error code: 503 - [{'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}]
+ERROR LLMp5-ge D=8 clean seed 571001: InternalServerError: Error code: 503 - [{'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}]
+ERROR LLMp5-ge D=8 bursty30 seed 571005: InternalServerError: Error code: 503 - [{'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}]
+ERROR LLMp5-ge D=8 bursty30 seed 571004: InternalServerError: Error code: 503 - [{'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}]
+incomplete (4 errors): seeds 571000..570999 are complete; run again to finish (cached calls are not repeated)
+== prompt p6
+model gemma-4-31b-it, arms LLMp6-ge: 17 of 20 negotiations complete; 72 API calls (cache had 3778); tokens prompt 69673, completion 10356
+ERROR LLMp6-ge D=8 clean seed 571002: InternalServerError: Error code: 503 - [{'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}]
+ERROR LLMp6-ge D=8 clean seed 571004: InternalServerError: Error code: 503 - [{'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}]
+ERROR LLMp6-ge D=8 clean seed 571005: InternalServerError: Error code: 503 - [{'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}]
+incomplete (3 errors): seeds 571000..571001 are complete; run again to finish (cached calls are not repeated)
+2026-11-18 10:20:42

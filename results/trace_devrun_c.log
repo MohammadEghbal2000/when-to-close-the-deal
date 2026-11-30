@@ -1,0 +1,7 @@
+Tue Nov 17 23:22:46 WEST 2026
+[devTraceC] 4800 negotiations, seeds 580000..580399, cal=(0.0, 1.0), assumed=true, hold=tactic, source=bank, link=wide, urgency=0.0, extractor=default (423s)
+  D channel         EU-blind  EU-ge@bwc100  EU-ge@bwc300 EU-ge@bwc1000    INFO-blind INFO-ge@bwc300   Jt (agreement)
+  8 trace       0.541 (0.66)  0.545 (0.67)  0.546 (0.67)  0.542 (0.67)  0.496 (0.68)  0.471 (0.72)
+ 12 trace       0.535 (0.66)  0.530 (0.67)  0.531 (0.67)  0.532 (0.67)  0.510 (0.66)  0.464 (0.72)
+exit=0
+Tue Nov 17 23:29:49 WEST 2026

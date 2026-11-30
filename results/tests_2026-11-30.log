@@ -1,0 +1,18 @@
+﻿start
+test_deadline.py: ...........                                                              [100%] | 11 passed in 5.93s
+test_e2_channel.py: .........                                                                [100%] | 9 passed in 15.53s
+test_e4_urgency.py: ......                                                                   [100%] | 6 passed in 9.64s
+test_e5_mix.py: .                                                                        [100%] | 1 passed in 24.10s
+test_freeform.py: ....                                                                     [100%] | 4 passed in 7.63s
+test_freeform_ext.py: ..                                                                       [100%] | 2 passed in 2.92s
+test_ge_learn.py: ......                                                                   [100%] | 6 passed in 11.56s
+test_history.py: ....                                                                     [100%] | 4 passed in 16.82s
+test_llm_bank.py: ........                                                                 [100%] | 8 passed in 6.02s
+test_llm_proposer.py: .........                                                                [100%] | 9 passed in 4.27s
+test_main_tools.py: ..                                                                       [100%] | 2 passed in 0.84s
+test_option1.py: ........                                                                 [100%] | 8 passed in 2.04s
+test_power.py: ..                                                                       [100%] | 2 passed in 0.31s
+test_traces.py: .....                                                                    [100%] | 5 passed in 11.47s
+test_worked_examples.py: ..................                                                       [100%] | 18 passed in 35.17s
+OK: 96 negotiations reproduce the pre-registered pilot exactly
+failed: 0

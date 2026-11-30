@@ -1,0 +1,58 @@
+﻿2026-11-13 19:50:04
+  200 calls
+  200 calls
+  300 calls
+  500 calls
+  600 calls
+  700 calls
+  800 calls
+  900 calls
+  1000 calls
+  1100 calls
+  1200 calls
+  1300 calls
+2026-11-13 20:06:10
+resumed 2026-11-13 20:16:45
+resumed 2026-11-14 21:23:14
+  100 calls
+  200 calls
+  200 calls
+  300 calls
+  400 calls
+  600 calls
+  900 calls
+  1000 calls
+  1100 calls
+  1200 calls
+  1500 calls
+  1500 calls
+  1500 calls
+  1600 calls
+  1700 calls
+  1800 calls
+model gpt-4.1-mini-2025-04-14, prompt p2: 1272 of 1600 negotiations complete; 2161 API calls (cache had 1652); tokens prompt 2421785, completion 155951
+ERROR LLM-blind D=12 clean seed 570079: RateLimitError: Error code: 429 - {'error': {'message': 'You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.', 'type': 'insufficient_quota', 'param': None, 'code': 'credit_balance_exhaus
+ERROR LLM-blind D=12 bursty30 seed 570079: RateLimitError: Error code: 429 - {'error': {'message': 'You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.', 'type': 'insufficient_quota', 'param': None, 'code': 'credit_balance_exh
+ERROR LLM-blind D=12 bursty15 seed 570079: RateLimitError: Error code: 429 - {'error': {'message': 'You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.', 'type': 'insufficient_quota', 'param': None, 'code': 'credit_balance_exh
+ERROR LLM-ge D=12 bursty30 seed 570079: RateLimitError: Error code: 429 - {'error': {'message': 'You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.', 'type': 'insufficient_quota', 'param': None, 'code': 'credit_balance_exhaus
+ERROR LLM-blind D=12 indep30 seed 570079: RateLimitError: Error code: 429 - {'error': {'message': 'You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.', 'type': 'insufficient_quota', 'param': None, 'code': 'credit_balance_exha
+ERROR LLM-blind D=8 clean seed 570080: RateLimitError: Error code: 429 - {'error': {'message': 'You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.', 'type': 'insufficient_quota', 'param': None, 'code': 'credit_balance_exhaust
+ERROR LLM-ge D=12 bursty15 seed 570079: RateLimitError: Error code: 429 - {'error': {'message': 'You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.', 'type': 'insufficient_quota', 'param': None, 'code': 'credit_balance_exhaus
+ERROR LLM-ge D=12 indep30 seed 570079: RateLimitError: Error code: 429 - {'error': {'message': 'You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.', 'type': 'insufficient_quota', 'param': None, 'code': 'credit_balance_exhaust
+ERROR LLM-ge D=8 clean seed 570080: RateLimitError: Error code: 429 - {'error': {'message': 'You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.', 'type': 'insufficient_quota', 'param': None, 'code': 'credit_balance_exhausted'
+ERROR LLM-ge D=12 clean seed 570079: RateLimitError: Error code: 429 - {'error': {'message': 'You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.', 'type': 'insufficient_quota', 'param': None, 'code': 'credit_balance_exhausted
+incomplete (328 errors): seeds 570000..570078 are complete; run again to finish (cached calls are not repeated)
+2026-11-14 23:12:13
+full run 2026-11-19 21:27:31
+== LLM-blind,LLM-ge
+  600 calls
+  700 calls
+  800 calls
+model gpt-4.1-mini-2025-04-14, arms LLM-blind,LLM-ge: 1600 of 1600 negotiations complete; 868 API calls (cache had 4115); tokens prompt 1150650, completion 73853
+== LLMp6-blind,LLMp6-ge
+  4100 calls
+  4100 calls
+  4200 calls
+model gpt-4.1-mini-2025-04-14, arms LLMp6-blind,LLMp6-ge: 1600 of 1600 negotiations complete; 4269 API calls (cache had 4983); tokens prompt 6548856, completion 364448
+== LLMp3-blind,LLMp3-ge
+resumed p3 2026-11-20 11:50:24

@@ -1,0 +1,14 @@
+Tue Nov 17 23:19:29 WEST 2026
+== LLM proposer, cache only, seeds 570000-570078
+[devLLM] 2528 negotiations, seeds 570000..570078, cal=(0.0, 1.0), assumed=true, hold=tactic, source=bank, link=wide, urgency=0.0, extractor=default (182s)
+  D channel         EU-blind         EU-ge     LLM-blind        LLM-ge   Jt (agreement)
+  8 clean       0.482 (0.75)  0.482 (0.75)  0.714 (0.43)  0.714 (0.43)
+  8 bursty15    0.559 (0.63)  0.558 (0.66)  0.783 (0.33)  0.778 (0.34)
+  8 bursty30    0.648 (0.49)  0.633 (0.54)  0.805 (0.29)  0.815 (0.29)
+  8 indep30     0.599 (0.57)  0.582 (0.63)  0.788 (0.33)  0.793 (0.33)
+ 12 clean       0.466 (0.76)  0.466 (0.76)  0.726 (0.42)  0.726 (0.42)
+ 12 bursty15    0.526 (0.67)  0.529 (0.68)  0.732 (0.41)  0.735 (0.41)
+ 12 bursty30    0.594 (0.58)  0.542 (0.68)  0.786 (0.33)  0.787 (0.33)
+ 12 indep30     0.618 (0.53)  0.575 (0.63)  0.810 (0.29)  0.805 (0.30)
+exit=0
+Tue Nov 17 23:22:46 WEST 2026

@@ -1,0 +1,6 @@
+﻿start 2026-11-30 12:23:54
+set 'gemini', writer gpt-4.1-mini-2025-04-14, extractor gpt-4.1-mini-2025-04-14: 1200 messages planned; API calls needed: 0 generation + at most 1526 extraction = 1526
+  extractions 500/1194
+  extractions 1000/1194
+done: 0 texts, 1194 extractions
+exit=0 2026-11-30 12:26:15

@@ -1,0 +1,73 @@
+LLM-written offers against the validator
+
+model gemma-4-31b-it, prompt p2: 67 responses
+offer       valid infeasible over cost limit
+ambitious   1.000      0.000           0.000
+balanced    0.985      0.000           0.015
+conceding   0.806      0.000           0.194
+valid offers per response: mean 2.79 of 3; none valid 0.000; all three valid 0.806
+valid share in the first half of a negotiation 0.949, in the second half 0.889
+tokens: prompt 50524, completion 10681
+
+model gemma-4-31b-it, prompt p3: 77 responses
+offer       valid infeasible over cost limit
+ambitious   1.000      0.000           0.000
+balanced    1.000      0.000           0.000
+conceding   0.948      0.000           0.052
+valid offers per response: mean 2.95 of 3; none valid 0.000; all three valid 0.948
+valid share in the first half of a negotiation 0.993, in the second half 0.963
+tokens: prompt 66867, completion 12362
+
+model gemma-4-31b-it, prompt p4: 83 responses
+offer       valid infeasible over cost limit
+ambitious   1.000      0.000           0.000
+balanced    1.000      0.000           0.000
+conceding   0.807      0.012           0.193
+valid offers per response: mean 2.81 of 3; none valid 0.000; all three valid 0.807
+valid share in the first half of a negotiation 0.954, in the second half 0.906
+tokens: prompt 74420, completion 13520
+
+model gemma-4-31b-it, prompt p5: 66 responses
+offer       valid infeasible over cost limit
+ambitious   1.000      0.000           0.000
+balanced    1.000      0.000           0.000
+conceding   0.848      0.000           0.152
+valid offers per response: mean 2.85 of 3; none valid 0.000; all three valid 0.848
+valid share in the first half of a negotiation 0.986, in the second half 0.852
+tokens: prompt 51892, completion 11586
+
+model gemma-4-31b-it, prompt p6: 69 responses
+offer       valid infeasible over cost limit
+ambitious   1.000      0.000           0.000
+balanced    1.000      0.000           0.000
+conceding   0.899      0.000           0.101
+valid offers per response: mean 2.90 of 3; none valid 0.000; all three valid 0.899
+valid share in the first half of a negotiation 1.000, in the second half 0.894
+tokens: prompt 69673, completion 10356
+
+model gpt-4.1-mini-2025-04-14, prompt p2: 3575 responses
+offer       valid infeasible over cost limit
+ambitious   0.973      0.008           0.024
+balanced    0.559      0.004           0.441
+conceding   0.022      0.014           0.978
+valid offers per response: mean 1.55 of 3; none valid 0.022; all three valid 0.022
+valid share in the first half of a negotiation 0.485, in the second half 0.546
+tokens: prompt 4675852, completion 304151
+
+model gpt-4.1-mini-2025-04-14, prompt p3: 96 responses
+offer       valid infeasible over cost limit
+ambitious   1.000      0.000           0.000
+balanced    0.917      0.000           0.083
+conceding   0.229      0.000           0.771
+valid offers per response: mean 2.15 of 3; none valid 0.000; all three valid 0.229
+valid share in the first half of a negotiation 0.673, in the second half 0.772
+tokens: prompt 121320, completion 8168
+
+model gpt-4.1-mini-2025-04-14, prompt p6: 82 responses
+offer       valid infeasible over cost limit
+ambitious   1.000      0.000           0.000
+balanced    0.976      0.000           0.024
+conceding   0.280      0.000           0.720
+valid offers per response: mean 2.26 of 3; none valid 0.000; all three valid 0.280
+valid share in the first half of a negotiation 0.771, in the second half 0.720
+tokens: prompt 112876, completion 7000

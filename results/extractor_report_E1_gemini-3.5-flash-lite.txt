@@ -1,0 +1,36 @@
+E1 extractor report — model gemini-3.5-flash-lite, prompt v1
+(missing extraction keys for hint texts: 0)
+
+Hint texts (context: none)
+  issue correct           0.979 [0.962, 0.989] (470/480)
+  relation correct        0.994 [0.982, 0.998] (477/480)
+  issue and relation      0.973 [0.954, 0.984] (467/480)
+  strength exact          0.463 [0.418, 0.507] (222/480)
+  no cue extracted        0.000 [0.000, 0.008] (0/480)
+
+Issue confusion (rows = true, cols = extracted)
+                 quantity  start ti  duration  compensa      none
+  quantity            120         0         0         0         0
+  start time            0       120         0         0         0
+  duration              0        10       110         0         0
+  compensation          0         0         0       120         0
+
+Strength confusion (rows = true, cols = extracted)
+               low  medium    high    none
+  low           47      46      67       0
+  medium         0      15     145       0
+  high           0       0     160       0
+
+Neutral offer texts
+  false cue               0.100 [0.028, 0.301] (2/20)
+
+Back-references
+  refers_back, received   1.000 [0.992, 1.000] (480/480)
+  refers_back, missing    1.000 [0.940, 1.000] (60/60)
+  CUE WITH REFERENT MISSING (gap hallucination) 0.000 [0.000, 0.060] (0/60)
+  same, 'bare' prompt (no word about lost messages; report only) 0.000 [0.000, 0.060] (0/60)
+
+Real extractor vs MockLLM parameters
+  issue misread | cue     real 0.021 [0.011, 0.038] (10/480)   mock 0.05
+  relation wrong | cue    real 0.006 [0.002, 0.018] (3/480)   mock 0
+  gap hallucination       real 0.000 [0.000, 0.060] (0/60)   mock 0.5

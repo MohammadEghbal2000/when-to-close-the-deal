@@ -1,0 +1,26 @@
+'devTraceC': 400 seeds, D = [8, 12]; measured traces. Mean share of missed messages 0.144; no miss: 535; miss up to 20%: 98; miss above 20%: 167 of 800 negotiations
+Jt (agreement): EU-blind 0.538 (0.66)  EU-ge@bwc100 0.537 (0.67)  EU-ge@bwc1000 0.537 (0.67)  EU-ge@bwc300 0.539 (0.67)  INFO-blind 0.503 (0.67)  INFO-ge@bwc300 0.468 (0.72)
+
+(EU-ge@bwc100 - EU-blind)
+  all negotiations   -0.0005  [-0.0079, +0.0060]   (n = 800, differ: 98)
+  no miss            +0.0030  [+0.0012, +0.0056] *   (n = 535, differ: 29)
+  miss up to 20%     +0.0176  [+0.0069, +0.0320] *   (n = 98, differ: 22)
+  miss above 20%     -0.0221  [-0.0547, +0.0067]   (n = 167, differ: 47)
+
+(EU-ge@bwc300 - EU-blind)
+  all negotiations   +0.0007  [-0.0066, +0.0072]   (n = 800, differ: 110)
+  no miss            +0.0030  [+0.0018, +0.0045] *   (n = 535, differ: 40)
+  miss up to 20%     +0.0227  [+0.0077, +0.0424] *   (n = 98, differ: 23)
+  miss above 20%     -0.0199  [-0.0523, +0.0087]   (n = 167, differ: 47)
+
+(EU-ge@bwc1000 - EU-blind)
+  all negotiations   -0.0010  [-0.0081, +0.0052]   (n = 800, differ: 97)
+  no miss            +0.0025  [+0.0014, +0.0039] *   (n = 535, differ: 33)
+  miss up to 20%     +0.0156  [+0.0062, +0.0292] *   (n = 98, differ: 21)
+  miss above 20%     -0.0223  [-0.0543, +0.0058]   (n = 167, differ: 43)
+
+(INFO-ge@bwc300 - INFO-blind)
+  all negotiations   -0.0353  [-0.0497, -0.0225] *   (n = 800, differ: 116)
+  no miss            +0.0015  [+0.0008, +0.0024] *   (n = 535, differ: 38)
+  miss up to 20%     -0.0497  [-0.0990, -0.0103] *   (n = 98, differ: 27)
+  miss above 20%     -0.1447  [-0.1994, -0.0941] *   (n = 167, differ: 51)

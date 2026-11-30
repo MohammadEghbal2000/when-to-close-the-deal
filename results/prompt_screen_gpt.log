@@ -1,0 +1,8 @@
+﻿2026-11-19 21:24:46
+== prompt p2
+model gpt-4.1-mini-2025-04-14, arms LLMp2-ge: 20 of 20 negotiations complete; 90 API calls (cache had 3847); tokens prompt 106298, completion 7660
+== prompt p3
+model gpt-4.1-mini-2025-04-14, arms LLMp3-ge: 20 of 20 negotiations complete; 96 API calls (cache had 3937); tokens prompt 121320, completion 8168
+== prompt p6
+model gpt-4.1-mini-2025-04-14, arms LLMp6-ge: 20 of 20 negotiations complete; 82 API calls (cache had 4033); tokens prompt 112876, completion 7000
+2026-11-19 21:26:32
