@@ -1,11 +1,10 @@
 # Pre-registration: free-form replication with more provider instances
 
-**Status: DRAFT, not frozen.** No seed 820300–821299 has been run. It is frozen only after the authors have read
-it, the free-form texts and their extractions are built, and the hash below is filled in. The results will be
-reported in full whatever they show.
+**Status: FROZEN.** No negotiation on seeds 820300–821299 had been run when it was frozen. The results are reported
+in full whatever they show.
 
-**Frozen:** (date and commit, when frozen)
-**Code and data:** sha256 (to be filled in) over the files listed in `results/FROZEN_HASH_freeform2.txt`
+**Frozen:** 2026-12-01 11:43 CET, at commit `e7de888`, before any negotiation on its seeds was run.
+**Code and data:** sha256 `f834df3be440c6cefa3a02f66c90b86ba7443fdceded33ed025cdd0d3c099c09` over the files listed in `results/FROZEN_HASH_freeform2.txt`
 (`commneg/*.py`, the run and analysis scripts, the bank, and the new free-form texts and extractions), name +
 committed content (`scripts/freeze_hash.py results/FROZEN_HASH_freeform2.txt freeform2`).
 
