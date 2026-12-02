@@ -1,0 +1,13 @@
+start 2026-12-01 11:44:00
+frozen hash f834df3b...9c09 (35 files): committed files at 7b7eaa8 match = True, working copy unchanged = True
+[ffRep] 16000 negotiations, seeds 820300..821299, free-form set 'rep', extractor default (6393s)
+  D channel         EU-blind         EU-ge   Jt (agreement)
+  8 clean       0.492 (0.73)  0.492 (0.73)
+  8 bursty15    0.563 (0.63)  0.550 (0.67)
+  8 bursty30    0.613 (0.56)  0.598 (0.62)
+  8 indep30     0.616 (0.56)  0.606 (0.61)
+ 12 clean       0.484 (0.73)  0.484 (0.73)
+ 12 bursty15    0.551 (0.63)  0.527 (0.69)
+ 12 bursty30    0.600 (0.56)  0.575 (0.64)
+ 12 indep30     0.606 (0.56)  0.578 (0.64)
+exit=0 2026-12-01 13:30:35

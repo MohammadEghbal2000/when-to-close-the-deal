@@ -1,0 +1,6 @@
+Free-form set 'rep' (writer gpt-4.1-mini-2025-04-14, extractor gpt-4.1-mini-2025-04-14): 12000 texts (5468 hints, 3501 neutral, 3031 back-references)
+  hint: issue correct        0.999 [0.998, 1.000] (5463/5468)
+  hint: relation correct     0.998 [0.996, 0.999] (5455/5468)
+  neutral: false cue         0.446 [0.430, 0.463] (1562/3501)
+  back-ref: refers_back      0.988 [0.984, 0.992] (2996/3031)
+  back-ref, referent missing: cue (gap hallucination) 0.013 [0.009, 0.018] (39/3031)
