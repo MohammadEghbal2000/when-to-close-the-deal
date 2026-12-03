@@ -1,0 +1,6 @@
+﻿'main': 1000 seeds, six impaired cells, EU-ge - EU-blind (exploratory, post hoc)
+H1 -0.01656; Monte Carlo SE 0.00304
+agreement rate                      +0.0615 [+0.0532, +0.0703]
+EU-blind in doubt  1607 of 6000; of these counted as agreement 1607
+EU-ge    in doubt  1176 of 6000; of these counted as agreement 1176
+H1, in-doubt contract = no agreement -0.0734 [-0.0823, -0.0648]
