@@ -1,0 +1,9 @@
+﻿'devLLM100p236': validator on LLM-written offers, 100 seeds, D = [8, 12], channels clean,bursty15,bursty30,indep30; replay differs from the stored run in 0 of 4800
+arm           rounds  offers distinct  rejected  share  floor infeas all rej.
+LLM-blind       6745   20235    20233     10112  0.500  10101     11      154
+LLM-ge          6661   19983    19981     10040  0.502  10030     10      156
+LLMp3-blind     6843   20529    20508      6663  0.325   6662      1       50
+LLMp3-ge        6639   19917    19896      6573  0.330   6572      1       50
+LLMp6-blind     6573   19719    19571      5115  0.261   5115      0        3
+LLMp6-ge        6454   19362    19198      5004  0.261   5004      0        3
+rejected = distinct offers the validator dropped; floor = below the operator's reservation floor; infeas = above the floor but infeasible; all rej. = rounds in which the safe tactic bid was sent

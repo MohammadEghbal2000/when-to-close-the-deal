@@ -503,3 +503,11 @@ Exploratory: development seeds, no pre-registration, no correction for multiple 
   extractor, seeds 576000-576099 (`results/freeform_gemini_devrun.log`): issue correct 0.957, gap hallucination
   25/326. Gain +0.0034 [-0.0085, +0.0146]; with bank text on the same seeds -0.0038 [-0.0153, +0.0074]; difference
   +0.0071 [+0.0010, +0.0142]. No gain is seen on these seeds, and it is smaller with the Gemini texts.
+- Validator on LLM-written offers (`scripts/count_validator.py devLLM100p236`, replay of the cached run, 0 of
+  4,800 results differ; `results/validator_llm.log`): of about 20,000 distinct offers per arm it rejected 50% (p2),
+  33% (p3), 26% (p6), almost all below the operator's reservation floor (at most 11 per arm infeasible for another
+  reason); all three offers were rejected in 2.3% (p2), 0.7% (p3), 0.05% (p6) of rounds.
+- One burst filter for several providers (`scripts/check_shared_filter.py`, seeds 590000–591999, 2,000 runs of 12
+  rounds, `results/shared_filter.log`): pooling the arrivals of K = 2–8 links improves the prediction of one
+  link's next message (Brier −0.005 to −0.011) when all links share one burst state, and worsens it (+0.011 to
+  +0.065) when they have separate states. Prediction only; the negotiation cost was not tested.
