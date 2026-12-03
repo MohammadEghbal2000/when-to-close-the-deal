@@ -287,8 +287,8 @@ EU-blind exactly (0 differing negotiations each).
 1). New `channel_model="gek"`: the filter and planner know k (on time iff all packets are, lost
 iff any is). (b) Delay-only channel: 15% or 30% of messages arrive 1–2 rounds late, none are
 lost. The filter and planner now handle delays of d rounds; before, EU-ge crashed on this
-channel. (c) Trace replay: **not done**, because there are no measured traces. We do not invent
-data. Code: `commneg/deadline.py` (`k_pmf`, `ge_params(kp)`, delay model), tests
+channel. (c) Trace replay: not done on 21 Oct, because there were no measured traces; done later with a public
+dataset (see "Measured traces" below). Code: `commneg/deadline.py` (`k_pmf`, `ge_params(kp)`, delay model), tests
 `tests/test_e2_channel.py`; analysis `scripts/analyze_pairs.py`, `results/e2_analysis.log`.
 
 **Shortcut.** An offer of ours that arrives late still counts as failed in the planner (as in
@@ -425,6 +425,14 @@ bank text (difference −0.0001 [−0.0047, +0.0045]). F1 (gain with free-form t
 300 seeds: −0.0107 [−0.0227, +0.0006], and the same with bank text (−0.0106). Gap hallucination on free-form
 back-references: 2.1%.
 
+## Free-form replication (pre-registered, 1 Dec 2026): R1 supported
+
+`PREREGISTRATION_freeform2.md`, seeds 820300–821299, 1,000 per cell, the first check's design with new texts
+(`bank/freeform_rep_*.jsonl`, 12,000 texts, 7,756 distinct). Full report: `RESULTS_freeform2.md`. Gain with
+free-form text **−0.0191 [−0.0249, −0.0134]**, 6 of 6 impaired cells; difference from bank text +0.0003
+[−0.0024, +0.0032]; clean channel identical; pooled with the first check (1,300 seeds) −0.0172 [−0.0224, −0.0121].
+Deviation: `--procs 1` instead of 2 (memory).
+
 ## Learned channel model (13 Nov 2026, development only)
 
 **What.** Until now the burst filter was given the channel class. `commneg/ge_learn.py` fits it instead: a
@@ -452,6 +460,23 @@ Seeds 560000-560199, 200 per cell, real LLM text (`source=bank`). Logs: `results
   from the blind planner. This removes the main risk found in E3 (a lossy assumption on a clean channel).
 - Limit: the log comes from the same stationary channel as the negotiation. A channel that changes between the
   log and the emergency is not covered. Development seeds only; not a confirmatory result.
+
+## Measured traces (14 Nov 2026, development only)
+
+Public IEEE 802.15.4g SUN traces (Tuset-Peiro et al., Data 5(3):64, 2020; 11 nodes × 3 modulations = 33 links,
+one message per minute for 103 days). `commneg/traces.py`; `scripts/build_traces.py` rebuilds
+`bank/traces_uoc.npz` (not in the repository) from the public files; summary `results/traces_report.txt`. Channel
+`trace` in `scripts/run_ext.py`; the filter is fitted to the same link's 300 messages just before the negotiation.
+Seeds 580000–580399, D ∈ {8, 12}, real LLM text. Logs: `results/trace_analysis.log`, `results/trace_analysis_c.log`.
+
+| | All 800 | No miss (535) | Miss ≤ 20% (98) | Miss > 20% (167) |
+|---|---|---|---|---|
+| EU-ge@bw300 − EU-blind | +0.0005 [−0.0068, +0.0070] | +0.0030 [+0.0017, +0.0045] | +0.0219 [+0.0068, +0.0416] | −0.0203 [−0.0526, +0.0081] |
+| INFO-ge@bw300 − INFO-blind | −0.0352 [−0.0496, −0.0223] | +0.0016 [+0.0008, +0.0025] | −0.0497 [−0.0990, −0.0103] | −0.1443 [−0.1991, −0.0937] |
+
+With the learned opponent model the fitted filter gives **no net gain** on measured traces: a small cost on good
+links cancels the gain on bad ones. With the exact opponent model it gains. Logs of 100 or 1,000 messages, or a
+filter started from the state at the end of the log (`bwc`), change little.
 
 ## LLM proposer, further extractors and writers (Nov 2026, development only)
 
