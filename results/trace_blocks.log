@@ -1,0 +1,15 @@
+'devTrace': 800 negotiations on 11 nodes; 380 in the first half of the deployment, 420 in the second
+
+(EU-ge@bw300 - EU-blind)  +0.0005
+  bootstrap over seeds   [-0.0068, +0.0070]
+  bootstrap over nodes   [-0.0043, +0.0055]
+  one node left out      -0.0014 to +0.0021
+  first half   (380)  +0.0013  [-0.0094, +0.0117]
+  second half  (420)  -0.0003  [-0.0087, +0.0068]
+
+(INFO-ge@bw300 - INFO-blind)  -0.0352
+  bootstrap over seeds   [-0.0496, -0.0223]
+  bootstrap over nodes   [-0.0505, -0.0218]
+  one node left out      -0.0386 to -0.0290
+  first half   (380)  -0.0212  [-0.0349, -0.0093]
+  second half  (420)  -0.0478  [-0.0672, -0.0293]

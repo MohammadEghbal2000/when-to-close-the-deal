@@ -5,9 +5,16 @@ re-runs the analysis scripts (bootstrap seeds are fixed, so the numbers are iden
 the figures. At the end it lists the files that changed; for a faithful rebuild only the PNG
 figures may differ (matplotlib version).
 
+The later analyses (free-form checks F1-F4 and R1-R5, measured traces, LLM-written offers, the other
+vendor's writer, stale state, the post-hoc review analyses and the controls) are written to results/rebuild/,
+so that the logs that were frozen with their headers stay as committed; compare the numbers with
+results/freeform_analysis.log, freeform2_analysis.log, trace_analysis*.log and the others.
+
 Not covered: the frozen pilot (its files stay as committed; scripts/check_pilot_replay.py checks
-it), and the v2 tests and the severity sweep, which re-run simulations
-(scripts/sweep_severity.py, run_pilot_decision.py).
+it), and the analyses that re-run simulations: the v2 tests and the severity sweep
+(scripts/sweep_severity.py, run_pilot_decision.py), the validator counts (count_validator.py), the shared
+filter check (check_shared_filter.py), the delayed-offer count (count_delayed.py) and the planner latency
+(time_planner.py).
 
 Usage: py -3.12 scripts/rebuild_all.py
 """
@@ -36,7 +43,35 @@ STEPS = [
     ("results/bw_analysis.log", [(None, "analyze_pairs.py", ["devBW", *BW])]),
     ("results/power_main.log", [(None, "power_main.py", ["valV1", "valV2_u7"])]),
     ("results/main_analysis.log", [(None, "analyze_main.py", ["main", "--sens", "mainSens", "--urg", "mainUrg7"])]),
-    (None, [(None, "figure_direction_a.py", ["main", "Pre-registered main study, real LLM text"])]),
+    (None, [(None, "figure_direction_a.py", ["main"])]),
+]
+TRACE = ["EU-ge@bw100:EU-blind", "EU-ge@bw300:EU-blind", "EU-ge@bw1000:EU-blind", "INFO-ge@bw300:INFO-blind"]
+LLM = ["EU-ge:EU-blind", "LLM-ge:LLM-blind", "LLMp3-ge:LLMp3-blind", "LLMp6-ge:LLMp6-blind", "LLMp3-ge:LLM-ge",
+       "LLMp6-ge:LLM-ge", "LLMp6-ge:LLMp3-ge", "EU-ge:LLMp3-ge", "EU-ge:LLMp6-ge"]
+HIST = ["EU-ge:EU-blind", "HIST1-ge:HIST1-blind", "HIST3-ge:HIST3-blind", "HIST1-blind:EU-blind",
+        "HIST3-blind:EU-blind", "HIST3-ge:HIST3-blind/EU-ge:EU-blind"]
+RB = "results/rebuild/"
+LATER = [
+    (RB + "freeform_F1-F4.log", [(None, "analyze_pairs.py", ["ffFree", "EU-ge:EU-blind"]),
+                                 (None, "analyze_e1_dev.py", ["ffBank", "ffFree"]),
+                                 (None, "report_freeform.py", [])]),
+    (RB + "freeform2_R1-R5.log", [(None, "analyze_pairs.py", ["ffRep", "EU-ge:EU-blind"]),
+                                  (None, "analyze_e1_dev.py", ["ffRepBank", "ffRep"]),
+                                  (None, "report_freeform_ext.py", ["--set", "rep", "--seeds", "820300-821299"]),
+                                  (None, "analyze_pooled_runs.py", ["ffFree", "ffRep"])]),
+    (RB + "gemini_writer.log", [(None, "analyze_pairs.py", ["ffGemini", "EU-ge:EU-blind"]),
+                                (None, "analyze_pairs.py", ["ffGeminiBank", "EU-ge:EU-blind"]),
+                                (None, "analyze_e1_dev.py", ["ffGeminiBank", "ffGemini"])]),
+    (RB + "llm_offers.log", [(None, "analyze_pairs.py", ["devLLM100p236", *LLM])]),
+    (RB + "stale_state.log", [(None, "analyze_pairs.py", ["devHist", *HIST])]),
+    (RB + "traces.log", [(None, "analyze_trace.py", ["devTrace", *TRACE]),
+                         (None, "analyze_trace.py", ["devTraceC", *[p.replace("@bw", "@bwc") for p in TRACE]]),
+                         (None, "analyze_trace_blocks.py", ["devTrace", "EU-ge@bw300:EU-blind",
+                                                            "INFO-ge@bw300:INFO-blind"]),
+                         (None, "analyze_trace.py", ["devTraceDec", "EU-ge@bw300:EU-blind", "INFO-ge@bw300:INFO-blind"]),
+                         (None, "analyze_trace_blocks.py", ["devTraceDec", "EU-ge@bw300:EU-blind",
+                                                            "INFO-ge@bw300:INFO-blind"])]),
+    (RB + "review.log", [(None, "analyze_review.py", ["main"])]),
 ]
 
 
@@ -48,7 +83,8 @@ def run(script, args):
 
 
 def main():
-    for log, cmds in STEPS:
+    os.makedirs(os.path.join(ROOT, RB), exist_ok=True)
+    for log, cmds in STEPS + LATER:
         out = []
         for header, script, args in cmds:
             print("running", script, *args)

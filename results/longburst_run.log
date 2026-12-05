@@ -1,0 +1,8 @@
+[devLongBurst] 3600 negotiations, seeds 597000..597199, cal=(0.0, 1.0), assumed=true, hold=tactic, source=bank, link=wide, urgency=0.0, extractor=default (997s)
+  D channel         EU-blind         EU-ge       STAT-ge   Jt (agreement)
+  8 bursty30    0.580 (0.61)  0.592 (0.64)  0.592 (0.64)
+  8 bursty30b10  0.628 (0.54)  0.607 (0.60)  0.610 (0.60)
+  8 bursty30b05  0.625 (0.55)  0.610 (0.60)  0.618 (0.59)
+ 12 bursty30    0.556 (0.64)  0.545 (0.70)  0.544 (0.70)
+ 12 bursty30b10  0.614 (0.55)  0.603 (0.60)  0.602 (0.61)
+ 12 bursty30b05  0.597 (0.57)  0.586 (0.62)  0.581 (0.64)

@@ -43,3 +43,10 @@ def _w_hat(arm, src, seed):
 def test_nocue_ignores_the_text_but_cues_do_not():
     assert _w_hat("NOCUE-ge", "bank", 595950) == _w_hat("NOCUE-ge", "template", 595950)
     assert _w_hat("EU-ge", "bank", 595950) != _w_hat("EU-ge", "template", 595950)
+
+
+def test_long_burst_channel_spec():
+    cfg = run_ext.arm_cfg("EU-ge", 8, "bursty30b10", "linear", (0.0, 1.0), "true", "tactic", "template", "wide", 0.0, "")
+    ref = run_ext.arm_cfg("EU-ge", 8, "bursty30", "linear", (0.0, 1.0), "true", "tactic", "template", "wide", 0.0, "")
+    assert cfg.channel.name == "bursty" and cfg.channel.target_miss == 0.3 and cfg.channel.p_bg == 0.10
+    assert ref.channel.p_bg == 0.30 and cfg.agent == ref.agent

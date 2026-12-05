@@ -1,0 +1,4 @@
+[devTraceDec] 3200 negotiations, seeds 580000..580399, cal=(0.0, 1.0), assumed=true, hold=tactic, source=bank, link=wide, urgency=0.0, extractor=default (717s)
+  D channel         EU-blind   EU-ge@bw300    INFO-blind INFO-ge@bw300   Jt (agreement)
+  8 tracedec    0.554 (0.64)  0.558 (0.64)  0.509 (0.66)  0.482 (0.70)
+ 12 tracedec    0.556 (0.62)  0.551 (0.64)  0.524 (0.64)  0.479 (0.71)

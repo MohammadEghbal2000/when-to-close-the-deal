@@ -511,3 +511,46 @@ Exploratory: development seeds, no pre-registration, no correction for multiple 
   rounds, `results/shared_filter.log`): pooling the arrivals of K = 2–8 links improves the prediction of one
   link's next message (Brier −0.005 to −0.011) when all links share one burst state, and worsens it (+0.011 to
   +0.065) when they have separate states. Prediction only; the negotiation cost was not tested.
+- Cue extractor `gemma-4-26b-a4b-it` (open weights, another vendor; `scripts/report_extractor_extra.py`,
+  `results/extractor_report_E1_gemma-4-26b-a4b-it.txt`) on the bank's texts: issue and relation correct 0.965,
+  exact strength 0.398 (it reads most hints as stronger than meant), false cues on neutral texts 0/20, gap
+  hallucination 0/60. Replay of the main study with it: `mainSensGemma`.
+
+## Controls: where the gain comes from (4 Dec 2026, development only)
+
+Seeds 596000–596999 (`devCtlA`–`devCtlD`, merged with `scripts/merge_arms.py`), the main design, bank text.
+Arms in `commneg/controls.py` and `scripts/run_ext.py`: STAT-ge (belief held at the stationary distribution: knows
+the average loss, not the current state), LEAD1-blind (blind planner whose horizon ends one round early; L = 1 was
+the best fixed lead on seeds 595000–595199, `devLeadTune`), NOCUE (bids only), TRUECUE (the intended cue of each
+message, no LLM reading). Pooled over the six impaired cells unless stated:
+
+| Comparison | Jt difference [95% CI] |
+|---|---|
+| EU-ge − EU-blind | −0.0197 [−0.0262, −0.0135] |
+| EU-ge − STAT-ge, bursty cells | +0.0009 [−0.0012, +0.0031]; identical on the independent cells |
+| EU-ge − LEAD1-blind | −0.0106 [−0.0161, −0.0052] |
+| LEAD1-blind − EU-blind, clean | +0.042 (D = 8), +0.023 (D = 12) |
+| TRUECUE-ge − TRUECUE-blind | −0.0211 [−0.0277, −0.0146]; minus the bank-cue gain −0.0014 [−0.0043, +0.0016] |
+
+With longer bad periods (P(B→G) 0.10 and 0.05 instead of 0.30, seeds 597000–597199, `devLongBurst`,
+`results/longburst_analysis.log`) EU-ge − STAT-ge is −0.0008 [−0.0067, +0.0054]. **The gain comes from planning
+with the link's delivery probabilities; tracking the current burst state added nothing on these channels.** A
+fixed earlier close does worse under loss and costs on the clean channel. A confirmatory run is pre-registered in
+`PREREGISTRATION_controls.md`.
+
+## Further checks asked for in review (4 Dec 2026)
+
+- Late offers (`scripts/count_delayed.py main`, replay of the main study, 0 of 24,000 results differ;
+  `results/delayed_offers.log`): 2.9% (EU-blind), 3.0% (EU-ge), 2.0% (INFO-blind) and 2.9% (INFO-ge) of the
+  agreements under loss came from an operator offer that reached the provider late, which the planner does not
+  credit.
+- Decision latency (`scripts/time_planner.py`, `results/planner_latency.log`): EU-ge, bursty 30%, 1,759 decisions,
+  median 21.5 ms, 99th percentile 36.6 ms on one laptop core.
+- Measured traces by node and time (`scripts/analyze_trace_blocks.py`, `results/trace_blocks.log`): with the 11
+  nodes as bootstrap clusters the learned-model gain is +0.0005 [−0.0043, +0.0055] and the exact-model gain −0.0352
+  [−0.0505, −0.0218]; leaving out one node moves them within [−0.0014, +0.0021] and [−0.0386, −0.0290].
+- Decorrelated directions (`--channels tracedec`, `commneg/traces_dec.py`: the operator's messages come from an
+  independent window of the same link; seeds 580000–580399, `results/trace_analysis_dec.log`): −0.0009 [−0.0073,
+  +0.0051] (learned) and −0.0356 [−0.0497, −0.0231] (exact), as with the shared direction.
+- `scripts/rebuild_all.py` also rebuilds the free-form checks, the traces, the LLM offers, the other vendor's
+  writer, stale state and the review analysis into `results/rebuild/`; all numbers match the committed logs.

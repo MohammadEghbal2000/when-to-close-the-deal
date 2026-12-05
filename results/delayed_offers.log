@@ -1,0 +1,5 @@
+'main', first 1000 seeds, impaired cells; replay differs from stored Jt in 0 negotiations
+  EU-blind    6000 negotiations, 3547 agreements, 103 through a late operator offer (2.9% of agreements)
+  EU-ge       6000 negotiations, 3916 agreements, 116 through a late operator offer (3.0% of agreements)
+  INFO-blind  6000 negotiations, 3187 agreements, 65 through a late operator offer (2.0% of agreements)
+  INFO-ge     6000 negotiations, 4273 agreements, 124 through a late operator offer (2.9% of agreements)

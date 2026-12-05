@@ -1,0 +1,8 @@
+﻿[devLeadTune] 6000 negotiations, seeds 595000..595199, cal=(0.0, 1.0), assumed=true, hold=tactic, source=bank, link=wide, urgency=0.0, extractor=default (650s)
+  D channel         EU-blind   LEAD1-blind   LEAD2-blind   LEAD3-blind   LEAD4-blind   Jt (agreement)
+  8 bursty15    0.563 (0.62)  0.576 (0.64)  0.592 (0.64)  0.613 (0.61)  0.629 (0.59)
+  8 bursty30    0.625 (0.54)  0.616 (0.57)  0.638 (0.56)  0.666 (0.52)  0.671 (0.52)
+  8 indep30     0.625 (0.54)  0.597 (0.61)  0.622 (0.58)  0.644 (0.56)  0.653 (0.55)
+ 12 bursty15    0.541 (0.64)  0.549 (0.67)  0.560 (0.66)  0.581 (0.64)  0.594 (0.62)
+ 12 bursty30    0.606 (0.55)  0.571 (0.64)  0.587 (0.62)  0.601 (0.61)  0.614 (0.60)
+ 12 indep30     0.600 (0.55)  0.581 (0.61)  0.592 (0.60)  0.606 (0.59)  0.618 (0.58)

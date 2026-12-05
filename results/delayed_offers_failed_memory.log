@@ -1,0 +1,22 @@
+Traceback (most recent call last):
+  File "C:\Users\SEi\Desktop\Papers\Lastyaghmaeproposalversion\commneg_sim\commneg_sim\scripts\count_delayed.py", line 78, in <module>
+    main()
+  File "C:\Users\SEi\Desktop\Papers\Lastyaghmaeproposalversion\commneg_sim\commneg_sim\scripts\count_delayed.py", line 67, in main
+    for key, jt, agree, late in pmap(_one, items, processes=a.procs):
+                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\SEi\Desktop\Papers\Lastyaghmaeproposalversion\commneg_sim\commneg_sim\scripts\..\commneg\parallel.py", line 11, in pmap
+    return [fn(x) for x in items]
+            ^^^^^
+  File "C:\Users\SEi\Desktop\Papers\Lastyaghmaeproposalversion\commneg_sim\commneg_sim\scripts\count_delayed.py", line 48, in _one
+    res, _ = protocol.run_negotiation(cfg, seed, keep_rows=False)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\SEi\Desktop\Papers\Lastyaghmaeproposalversion\commneg_sim\commneg_sim\scripts\..\commneg\protocol.py", line 40, in run_negotiation
+    dso = DSOAgent(dom, cfg, llm, capacity, earliest, seed)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\SEi\Desktop\Papers\Lastyaghmaeproposalversion\commneg_sim\commneg_sim\scripts\..\commneg\dso.py", line 48, in __init__
+    self.model = OpponentModel(dom, cfg.model, cfg.agent.deadline, feas=self.val.feas,
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\SEi\Desktop\Papers\Lastyaghmaeproposalversion\commneg_sim\commneg_sim\scripts\..\commneg\opponent_model.py", line 50, in __init__
+    self.Umax = self.UH[self.feas].max(0)              # (nH,)
+                ~~~~~~~^^^^^^^^^^^
+numpy._core._exceptions._ArrayMemoryError: Unable to allocate 13.7 MiB for an array with shape (6256, 286) and data type float64

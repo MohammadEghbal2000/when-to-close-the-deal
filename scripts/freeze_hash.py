@@ -8,7 +8,7 @@ MAIN_FILES and FREEFORM_FILES are the lists frozen in results/FROZEN_HASH_main.t
 results/FROZEN_HASH_freeform.txt (the globs are only used before those files exist).
 FREEFORM2_FILES is the set for the free-form replication (PREREGISTRATION_freeform2.md).
 
-Usage: py -3.12 scripts/freeze_hash.py results/FROZEN_HASH_<name>.txt [main|freeform|freeform2]   (tree must be clean)
+Usage: py -3.12 scripts/freeze_hash.py results/FROZEN_HASH_<name>.txt [main|freeform|freeform2|controls]   (tree must be clean)
 """
 import glob, hashlib, os, subprocess, sys
 
@@ -35,6 +35,13 @@ FREEFORM2_FILES = (open(_FROZEN_FF2).read().split()[1:] if os.path.exists(_FROZE
                       "bank/utterances.jsonl", "bank/extractions.jsonl",
                       "bank/freeform_rep_texts.jsonl", "bank/freeform_rep_extractions.jsonl"])
 
+_FROZEN_CTL = os.path.join(ROOT, "results", "FROZEN_HASH_controls.txt")
+CONTROLS_FILES = (open(_FROZEN_CTL).read().split()[1:] if os.path.exists(_FROZEN_CTL) else
+                  sorted(f.replace("\\", "/") for f in glob.glob("commneg/*.py", root_dir=ROOT))
+                  + ["scripts/run_direction_a.py", "scripts/run_ext.py", "scripts/merge_arms.py",
+                     "scripts/analyze_controls.py", "scripts/analyze_direction_a.py",
+                     "bank/utterances.jsonl", "bank/extractions.jsonl"])
+
 
 def git(*args):
     return subprocess.run(["git", *args], cwd=ROOT, capture_output=True, check=True).stdout
@@ -46,7 +53,7 @@ def code_hash(files, commit="HEAD"):
 
 def main():
     out = sys.argv[1]
-    files = {"freeform": FREEFORM_FILES, "freeform2": FREEFORM2_FILES}.get((sys.argv[2:] or ["main"])[0], MAIN_FILES)
+    files = {"freeform": FREEFORM_FILES, "freeform2": FREEFORM2_FILES, "controls": CONTROLS_FILES}.get((sys.argv[2:] or ["main"])[0], MAIN_FILES)
     if git("status", "--porcelain", "--", *files).strip():
         sys.exit("uncommitted changes in frozen files: commit first")
     h = code_hash(files)
