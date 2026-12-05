@@ -1,6 +1,12 @@
 # Pre-registration: controls for the source of the filter's gain
 
-**Status: DRAFT.** Not frozen. No negotiation on seeds 830000–830999 has been run.
+**Status: FROZEN.** No negotiation on seeds 830000–830999 had been run when it was frozen. The results are reported
+in full whatever they show.
+
+**Frozen:** 2026-12-05 02:03 WEST, at commit `887d87c`, before any negotiation on its seeds was run.
+**Code and data:** sha256 `44495cd8a32e095dc5dad5c40320df4409d5caaf9dfacbea6ecf119a48933003` over the 32 files listed in
+`results/FROZEN_HASH_controls.txt` (`commneg/*.py`, the run, merge and analysis scripts, the bank texts and
+extractions), name + committed content (`scripts/freeze_hash.py results/FROZEN_HASH_controls.txt controls`).
 
 ## Aim
 
