@@ -1,0 +1,11 @@
+start 12-11 14:11
+ctlB try 1 12-11 14:11
+ctlB try 1 stopped (process gone, no output) - relaunched hidden
+start 12-11 14:32 (relaunch)
+ctlB try 1 12-11 14:32
+ctlB ok 12-11 15:39
+ctlC try 1 12-11 15:39
+ctlC ok 12-11 16:51
+ctlD try 1 12-11 16:51
+ctlD ok 12-11 17:43
+mainSensGemma try 1 12-11 17:43

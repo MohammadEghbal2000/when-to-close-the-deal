@@ -1,0 +1,18 @@
+Traceback (most recent call last):
+  File "C:\Users\SEi\Desktop\Papers\Lastyaghmaeproposalversion\commneg_sim\commneg_sim\scripts\run_ext.py", line 34, in <module>
+    import commneg.protocol as protocol
+  File "C:\Users\SEi\Desktop\Papers\Lastyaghmaeproposalversion\commneg_sim\commneg_sim\scripts\..\commneg\protocol.py", line 12, in <module>
+    from .dso import DSOAgent
+  File "C:\Users\SEi\Desktop\Papers\Lastyaghmaeproposalversion\commneg_sim\commneg_sim\scripts\..\commneg\dso.py", line 9, in <module>
+    from scipy.special import ndtr as _ndtr
+  File "C:\Users\SEi\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\scipy\special\__init__.py", line 785, in <module>
+    from . import _ufuncs
+  File "scipy/special/_ufuncs.pyx", line 1, in init scipy.special._ufuncs
+  File "scipy/special/_ellip_harm_2.pyx", line 1, in init scipy.special._ellip_harm_2
+  File "C:\Users\SEi\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\scipy\linalg\__init__.py", line 201, in <module>
+    from ._misc import *
+  File "C:\Users\SEi\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\scipy\linalg\_misc.py", line 4, in <module>
+    from .lapack import get_lapack_funcs
+  File "C:\Users\SEi\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\scipy\linalg\lapack.py", line 900, in <module>
+    from scipy.linalg import _flapack
+ImportError: DLL load failed while importing _flapack: The paging file is too small for this operation to complete.

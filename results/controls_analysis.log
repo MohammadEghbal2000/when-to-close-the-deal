@@ -1,0 +1,42 @@
+# frozen analysis, controls, 2026-12-11 17:43:38, HEAD 02abddf, code hash 44495cd8 (verified)
+
+$ py -3.12 scripts/merge_arms.py ctl ctlA ctlB ctlC ctlD
+$ py -3.12 scripts/analyze_controls.py ctl
+controls 'ctl': 1000 seeds per cell, arms: EU-blind, EU-ge, LEAD1-blind, NOCUE-blind, NOCUE-ge, STAT-ge, TRUECUE-blind, TRUECUE-ge
+
+  8 clean     0.498 0.498 0.538 0.506 0.506 0.498 0.500 0.500
+  8 bursty15  0.562 0.554 0.576 0.576 0.569 0.556 0.564 0.556
+  8 bursty30  0.642 0.615 0.627 0.646 0.625 0.616 0.642 0.618
+  8 indep30   0.628 0.607 0.612 0.629 0.617 0.607 0.628 0.609
+ 12 clean     0.491 0.491 0.507 0.498 0.498 0.491 0.490 0.490
+ 12 bursty15  0.543 0.538 0.550 0.550 0.547 0.536 0.543 0.535
+ 12 bursty30  0.615 0.585 0.588 0.616 0.588 0.586 0.615 0.583
+ 12 indep30   0.609 0.572 0.570 0.618 0.579 0.572 0.608 0.574
+
+K1  EU-ge - STAT-ge, pooled bursty, > -0.01                -0.0006  95% CI [-0.0024, +0.0013]  one-sided p 0.0000
+K1  EU-ge - STAT-ge, pooled bursty, < +0.01                -0.0006  95% CI [-0.0024, +0.0013]  one-sided p 0.0000
+K2  EU-ge - LEAD1-blind, pooled impaired                   -0.0085  95% CI [-0.0133, -0.0039]  one-sided p 0.0006
+K3  NOCUE-ge - NOCUE-blind, pooled impaired                -0.0183  95% CI [-0.0254, -0.0115]  one-sided p 0.0000
+
+Holm, one-sided alpha 0.025:
+  K1: p 0.0000 -> supported
+  K2: p 0.0006 -> supported
+  K3: p 0.0000 -> supported
+
+Descriptive (95% CI, no test):
+  main gain EU-ge - EU-blind, impaired             -0.0212  [-0.0281, -0.0143]
+  TRUECUE-ge - TRUECUE-blind, impaired             -0.0207  [-0.0277, -0.0138]
+  gain(NOCUE) - gain(bank cues)                    +0.0029  [-0.0023, +0.0081]
+  gain(TRUECUE) - gain(bank cues)                  +0.0005  [-0.0025, +0.0035]
+  LEAD1-blind - EU-blind, impaired                 -0.0126  [-0.0207, -0.0046]
+  LEAD1-blind - EU-blind, clean                    +0.0279  [+0.0185, +0.0371]
+  STAT-ge - EU-blind, impaired                     -0.0208  [-0.0277, -0.0142]
+  NOCUE-ge - EU-ge, all cells (value of LLM cues)  +0.0087  [+0.0053, +0.0120]
+  TRUECUE-ge - EU-ge, all cells                    +0.0006  [-0.0013, +0.0025]
+  EU-ge - STAT-ge, independent cells               +0.0000  [+0.0000, +0.0000]
+
+Clean-channel identities (negotiations that differ):
+  EU-ge vs EU-blind: 0 of 2000
+  STAT-ge vs EU-blind: 0 of 2000
+  NOCUE-ge vs NOCUE-blind: 0 of 2000
+  TRUECUE-ge vs TRUECUE-blind: 0 of 2000
