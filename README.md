@@ -514,7 +514,9 @@ Exploratory: development seeds, no pre-registration, no correction for multiple 
 - Cue extractor `gemma-4-26b-a4b-it` (open weights, another vendor; `scripts/report_extractor_extra.py`,
   `results/extractor_report_E1_gemma-4-26b-a4b-it.txt`) on the bank's texts: issue and relation correct 0.965,
   exact strength 0.398 (it reads most hints as stronger than meant), false cues on neutral texts 0/20, gap
-  hallucination 0/60. Replay of the main study with it: `mainSensGemma`.
+  hallucination 0/60. Replay of the main study (seeds 810000–810999) with its cues: `mainSensGemma`,
+  EU-ge − EU-blind pooled impaired −0.0171 [−0.0233, −0.0113], all six cells below 0, clean cells 0 of 2,000 differ
+  (`results/main_sens_gemma_analysis.log`; main extractor −0.0166). Sensitivity check, not pre-registered.
 
 ## Controls: where the gain comes from (4 Dec 2026, development only)
 

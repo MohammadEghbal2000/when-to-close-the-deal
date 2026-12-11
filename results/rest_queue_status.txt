@@ -9,3 +9,11 @@ ctlC ok 12-11 16:51
 ctlD try 1 12-11 16:51
 ctlD ok 12-11 17:43
 mainSensGemma try 1 12-11 17:43
+mainSensGemma try 1 stopped: computer shut down unexpectedly (restart 12-11 19:17), no output - relaunched
+start 12-11 20:03 (relaunch)
+ctlB already done
+ctlC already done
+ctlD already done
+mainSensGemma try 1 12-11 20:03
+mainSensGemma ok 12-11 21:17
+QUEUE_DONE 12-11 21:17

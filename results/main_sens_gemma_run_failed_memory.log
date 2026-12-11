@@ -1,0 +1,28 @@
+Traceback (most recent call last):
+  File "C:\Users\SEi\Desktop\Papers\Lastyaghmaeproposalversion\commneg_sim\commneg_sim\scripts\run_ext.py", line 96, in <module>
+    R.main()
+  File "C:\Users\SEi\Desktop\Papers\Lastyaghmaeproposalversion\commneg_sim\commneg_sim\scripts\run_direction_a.py", line 118, in main
+    recs = pmap(_one, items, a.procs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\SEi\Desktop\Papers\Lastyaghmaeproposalversion\commneg_sim\commneg_sim\scripts\..\commneg\parallel.py", line 11, in pmap
+    return [fn(x) for x in items]
+            ^^^^^
+  File "C:\Users\SEi\Desktop\Papers\Lastyaghmaeproposalversion\commneg_sim\commneg_sim\scripts\run_direction_a.py", line 63, in _one
+    res, rows = run_negotiation(cfg, seed, keep_rows=keep)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\SEi\Desktop\Papers\Lastyaghmaeproposalversion\commneg_sim\commneg_sim\scripts\..\commneg\protocol.py", line 40, in run_negotiation
+    dso = DSOAgent(dom, cfg, llm, capacity, earliest, seed)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\SEi\Desktop\Papers\Lastyaghmaeproposalversion\commneg_sim\commneg_sim\scripts\..\commneg\controls.py", line 45, in __init__
+    super().__init__(dom, cfg, llm, capacity, earliest_start, seed)
+  File "C:\Users\SEi\Desktop\Papers\Lastyaghmaeproposalversion\commneg_sim\commneg_sim\scripts\..\commneg\history.py", line 82, in __init__
+    super().__init__(dom, cfg, llm, capacity, earliest_start, seed)
+  File "C:\Users\SEi\Desktop\Papers\Lastyaghmaeproposalversion\commneg_sim\commneg_sim\scripts\..\commneg\ge_learn.py", line 116, in __init__
+    super().__init__(dom, cfg, llm, capacity, earliest_start, seed)
+  File "C:\Users\SEi\Desktop\Papers\Lastyaghmaeproposalversion\commneg_sim\commneg_sim\scripts\..\commneg\dso.py", line 48, in __init__
+    self.model = OpponentModel(dom, cfg.model, cfg.agent.deadline, feas=self.val.feas,
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\SEi\Desktop\Papers\Lastyaghmaeproposalversion\commneg_sim\commneg_sim\scripts\..\commneg\opponent_model.py", line 47, in __init__
+    self.UH = dom.V @ self.H.T                         # (N bids, nH)
+              ~~~~~~^~~~~~~~~~
+numpy._core._exceptions._ArrayMemoryError: Unable to allocate 18.2 MiB for an array with shape (8330, 286) and data type float64
