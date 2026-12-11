@@ -538,6 +538,22 @@ with the link's delivery probabilities; tracking the current burst state added n
 fixed earlier close does worse under loss and costs on the clean channel. A confirmatory run is pre-registered in
 `PREREGISTRATION_controls.md`.
 
+## Controls (pre-registered, frozen 5 Dec 2026): K1, K2 and K3 supported
+
+`PREREGISTRATION_controls.md`, seeds 830000–830999, runs `ctlA`–`ctlD`, analysis `scripts/analyze_controls.py ctl`
+(`results/controls_analysis.log`). Full record, including runs that stopped and were started again:
+`RESULTS_controls.md`. Pooled over the six impaired cells unless stated:
+
+| Test | Jt difference [95% CI] | Outcome |
+|---|---|---|
+| K1 EU-ge − STAT-ge, bursty cells, within ±0.01 | −0.0006 [−0.0024, +0.0013] | supported |
+| K2 EU-ge − LEAD1-blind | −0.0085 [−0.0133, −0.0039] | supported |
+| K3 NOCUE-ge − NOCUE-blind | −0.0183 [−0.0254, −0.0115] | supported |
+
+Holm, one-sided alpha 0.025. The main gain EU-ge − EU-blind was −0.0212 [−0.0281, −0.0143]; LEAD1-blind costs
++0.0279 [+0.0185, +0.0371] on the clean channel. The gain comes from planning with the link's delivery
+probabilities, not from tracking its current burst state, and it does not need the LLM cues.
+
 ## Further checks asked for in review (4 Dec 2026)
 
 - Late offers (`scripts/count_delayed.py main`, replay of the main study, 0 of 24,000 results differ;
