@@ -1,7 +1,12 @@
 # Pre-registration: the main result with an open-weight extractor of another vendor
 
-**Status: DRAFT, not yet frozen.** No negotiation on seeds 840000–840999 has been run. The results will be reported
+**Status: FROZEN.** No negotiation on seeds 840000–840999 had been run when it was frozen. The results are reported
 in full whatever they show.
+
+**Frozen:** 2026-12-13 00:40 WEST, at commit `7c81757`, before any negotiation on its seeds was run.
+**Code and data:** sha256 `49b998fb37b8649bb52c813a6042ed6f2cad3b376816211ea3119cf9b114a57d` over the 33 files listed in
+`results/FROZEN_HASH_gemma.txt` (`commneg/*.py`, the run and analysis scripts, the bank texts and both extraction
+files), name + committed content (`scripts/freeze_hash.py results/FROZEN_HASH_gemma.txt gemma`).
 
 ## Aim
 
