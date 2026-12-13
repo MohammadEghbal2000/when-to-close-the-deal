@@ -516,7 +516,8 @@ Exploratory: development seeds, no pre-registration, no correction for multiple 
   exact strength 0.398 (it reads most hints as stronger than meant), false cues on neutral texts 0/20, gap
   hallucination 0/60. Replay of the main study (seeds 810000–810999) with its cues: `mainSensGemma`,
   EU-ge − EU-blind pooled impaired −0.0171 [−0.0233, −0.0113], all six cells below 0, clean cells 0 of 2,000 differ
-  (`results/main_sens_gemma_analysis.log`; main extractor −0.0166). Sensitivity check, not pre-registered.
+  (`results/main_sens_gemma_analysis.log`; main extractor −0.0166). Sensitivity check, not pre-registered;
+  replicated on fresh seeds in a pre-registered study (section below).
 
 ## Controls: where the gain comes from (4 Dec 2026, development only)
 
@@ -555,6 +556,20 @@ fixed earlier close does worse under loss and costs on the clean channel. A conf
 Holm, one-sided alpha 0.025. The main gain EU-ge − EU-blind was −0.0212 [−0.0281, −0.0143]; LEAD1-blind costs
 +0.0279 [+0.0185, +0.0371] on the clean channel. The gain comes from planning with the link's delivery
 probabilities, not from tracking its current burst state, and it does not need the LLM cues.
+
+## Open-weight extractor (pre-registered, frozen 13 Dec 2026): G1 and G2 supported
+
+`PREREGISTRATION_gemma.md`, seeds 840000–840999, runs `gemO` (main extractor) and `gemG` (`gemma-4-26b-a4b-it`),
+analysis `scripts/analyze_gemma.py gemO gemG` (`results/gemma_analysis.log`, full record `RESULTS_gemma.md`).
+Pooled over the six impaired cells:
+
+| Test | Jt difference [95% CI] | Outcome |
+|---|---|---|
+| G1 EU-ge − EU-blind with Gemma's cues | −0.0145 [−0.0205, −0.0089] | supported |
+| G2 gain with Gemma − gain with main extractor, within ±0.01 | −0.0017 [−0.0035, −0.0000] | supported |
+
+Holm, one-sided alpha 0.025. With the main extractor the gain on these seeds was −0.0128 [−0.0187, −0.0073];
+clean cells 0 of 2,000 differ in both runs. The gain does not depend on which vendor's model reads the cues.
 
 ## Further checks asked for in review (4 Dec 2026)
 
