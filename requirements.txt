@@ -1,0 +1,8 @@
+# Versions installed on 14 Dec 2026, when the review-round analyses were run (Python 3.12.10, Windows 11).
+numpy==2.5.4
+scipy==1.18.1
+matplotlib==3.11.2
+pytest==9.1.1
+# Only the scripts that call an API (build_*, extract_bank.py via scripts/_openai_call.py) need this;
+# the simulations and analyses read cached responses and do not import it.
+openai==3.35.1

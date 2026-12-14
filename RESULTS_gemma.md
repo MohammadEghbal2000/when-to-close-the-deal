@@ -53,3 +53,11 @@ EU-ge −0.0002 [−0.0012, +0.0007].
 None. Both runs finished on the first try with the registered commands, run one after the other by a queue script
 (`results/gemma_queue_status.txt`, run logs `results/gemma_run_O.log`, `results/gemma_run_G.log`). The `-u` flag
 (unbuffered output) was added to the registered commands, as in the controls study; it does not change results.
+
+## Addendum (2026-12-14)
+
+- G2 is an equivalence test. Its interval, [−0.0035, −0.000043], lies within ±0.01; that it just excludes zero was
+  not a hypothesis and is not read as a better extractor. Changing only the reader changed the cost of EU-blind by
+  +0.0011 [−0.0003, +0.0026] and of EU-ge by −0.0002 [−0.0012, +0.0007] over all eight cells (descriptive;
+  `scripts/report_review2.py`, section 1).
+- Times in this file are UTC+01:00. "WEST" is how the Git shell of this machine names that offset.

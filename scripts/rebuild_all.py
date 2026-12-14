@@ -6,15 +6,19 @@ the figures. At the end it lists the files that changed; for a faithful rebuild 
 figures may differ (matplotlib version).
 
 The later analyses (free-form checks F1-F4 and R1-R5, measured traces, LLM-written offers, the other
-vendor's writer, stale state, the post-hoc review analyses and the controls) are written to results/rebuild/,
-so that the logs that were frozen with their headers stay as committed; compare the numbers with
-results/freeform_analysis.log, freeform2_analysis.log, trace_analysis*.log and the others.
+vendor's writer, stale state, the post-hoc review analyses, the controls K1-K3, the open-weight extractor
+study G1-G2 and the main-study replay with that extractor's cues) are written to results/rebuild/, so that the
+logs that were frozen with their headers stay as committed; compare the numbers with
+results/freeform_analysis.log, freeform2_analysis.log, trace_analysis*.log, controls_analysis.log,
+gemma_analysis.log and the others.
 
 Not covered: the frozen pilot (its files stay as committed; scripts/check_pilot_replay.py checks
 it), and the analyses that re-run simulations: the v2 tests and the severity sweep
 (scripts/sweep_severity.py, run_pilot_decision.py), the validator counts (count_validator.py), the shared
-filter check (check_shared_filter.py), the delayed-offer count (count_delayed.py) and the planner latency
-(time_planner.py).
+filter check (check_shared_filter.py), the delayed-offer count (count_delayed.py), the planner latency
+(time_planner.py), the contract audits (audit_contracts.py, audit_events.py; report_review2.py reads their
+stored output), the one-state run (run_review2.py) and the input manifest (input_manifest.py, which needs the
+trace dataset). docs/EXHIBITS.md gives the command of every exhibit, including these.
 
 Usage: py -3.12 scripts/rebuild_all.py
 """
@@ -72,6 +76,15 @@ LATER = [
                          (None, "analyze_trace_blocks.py", ["devTraceDec", "EU-ge@bw300:EU-blind",
                                                             "INFO-ge@bw300:INFO-blind"])]),
     (RB + "review.log", [(None, "analyze_review.py", ["main"])]),
+    (RB + "controls_dev.log", [(None, "merge_arms.py", ["devCtl", "devCtlA", "devCtlB", "devCtlC", "devCtlD"]),
+                               (None, "analyze_controls.py", ["devCtl"])]),
+    (RB + "controls_K1-K3.log", [(None, "merge_arms.py", ["ctl", "ctlA", "ctlB", "ctlC", "ctlD"]),
+                                 (None, "analyze_controls.py", ["ctl"])]),
+    (RB + "gemma_G1-G2.log", [(None, "analyze_gemma.py", ["gemO", "gemG"])]),
+    (RB + "main_sens_gemma.log", [(None, "analyze_pairs.py", ["mainSensGemma", "EU-ge:EU-blind"])]),
+    (RB + "main_pairs.log", [(None, "analyze_pairs.py", ["main", "EU-ge:EU-blind", "INFO-ge:INFO-blind"])]),
+    (RB + "ctl_K1_cells.log", [(None, "analyze_pairs.py", ["ctl", "EU-ge:STAT-ge"])]),
+    (RB + "review2.log", [(None, "report_review2.py", [])]),
 ]
 
 

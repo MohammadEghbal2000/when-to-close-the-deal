@@ -67,3 +67,19 @@ same command. A run that stops writes no result file, so nothing from those atte
   15:39–16:51 and part D 16:51–17:43, each on its first attempt.
 - All runs used `py -3.12 -u` (unbuffered output) with output redirected to the log; the arguments are the
   registered ones.
+
+## Addendum (2026-12-14)
+
+- The plan's power paragraph printed a standard error of 0.0017 for K3 from the development run. The correct value is
+  0.0034 (per-seed standard deviation 0.1065 at n = 1,000). K3's power is still above 0.99. The analysis, the test
+  and the result do not change.
+- "The cues lower every arm's cost by about 0.009" is too broad. Over all eight cells, removing the cues raised the
+  cost of EU-ge by 0.0087 [0.0053, 0.0120] (higher in 8 of 8 cells, interval above zero in 6) and of EU-blind by
+  0.0065 [0.0016, 0.0114] (higher in 8 of 8, interval above zero in 2). The intended cues changed the cost of
+  EU-ge by +0.0006 [−0.0013, +0.0025] and of EU-blind by +0.0003 [−0.0025, +0.0030]. Descriptive; from
+  `scripts/report_review2.py`, section 4 (`results/review2_analysis.log`).
+- Times in this file are UTC+01:00. "WEST" is how the Git shell of this machine names that offset.
+- "Limits" above gives −0.0008 [−0.0067, +0.0054] for bad periods of 10 or 20 rounds. That value pools all three
+  settings of the development run (3.3, 10 and 20 rounds). The two longer settings alone give −0.0012 [−0.0099,
+  +0.0080], and 3.3 rounds alone +0.0001 [−0.0010, +0.0012] (`scripts/report_review2.py`, section 5). Development
+  data, not part of K1.

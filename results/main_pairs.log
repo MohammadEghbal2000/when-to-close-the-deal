@@ -1,0 +1,25 @@
+'main': 1000 seeds per cell. Jt(A) - Jt(B), 95% CI over seeds; negative = A better.
+
+(EU-ge - EU-blind)
+  D8 bursty15        -0.0067  [-0.0153, +0.0012]
+  D8 bursty30        -0.0125  [-0.0243, -0.0013] *
+  D8 clean           +0.0000  [+0.0000, +0.0000]
+  D8 indep30         -0.0088  [-0.0201, +0.0023]
+  D12 bursty15       -0.0129  [-0.0230, -0.0032] *
+  D12 bursty30       -0.0383  [-0.0527, -0.0244] *
+  D12 clean          +0.0000  [+0.0000, +0.0000]
+  D12 indep30        -0.0201  [-0.0333, -0.0075] *
+  pooled impaired    -0.0166  [-0.0227, -0.0108] *
+  clean cells: 0 of 2000 negotiations differ
+
+(INFO-ge - INFO-blind)
+  D8 bursty15        -0.0449  [-0.0575, -0.0329] *
+  D8 bursty30        -0.1210  [-0.1399, -0.1031] *
+  D8 clean           +0.0000  [+0.0000, +0.0000]
+  D8 indep30         -0.1522  [-0.1717, -0.1326] *
+  D12 bursty15       -0.0457  [-0.0589, -0.0335] *
+  D12 bursty30       -0.1303  [-0.1490, -0.1117] *
+  D12 clean          +0.0000  [+0.0000, +0.0000]
+  D12 indep30        -0.1552  [-0.1752, -0.1358] *
+  pooled impaired    -0.1082  [-0.1188, -0.0981] *
+  clean cells: 0 of 2000 negotiations differ

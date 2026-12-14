@@ -1,0 +1,139 @@
+1. Registered tests (one-sided p = share of 10,000 resamples on the null side)
+ main (H1 alone at one-sided 0.025; Holm over H3, H4b, H5, H6 at one-sided 0.05)
+  H1 EU-ge - EU-blind, impaired                  -0.0166 [-0.0227, -0.0108]  MCSE 0.0030  p < 1e-4 (0/10000)
+  H3 EU-ge - EU-heur, impaired                   -0.0095 [-0.0136, -0.0055]  MCSE 0.0021  p < 1e-4 (0/10000), Holm 0.0000
+  H4b EU-ge@b15 - EU-blind, clean, margin +0.02  +0.0021 [-0.0034, +0.0073]  MCSE 0.0028  p < 1e-4 (0/10000), Holm 0.0000
+  H5 INFO-ge - INFO-blind, impaired              -0.1082 [-0.1188, -0.0981]  MCSE 0.0052  p < 1e-4 (0/10000), Holm 0.0000
+  H6 EU-ge - B0, all cells                       -0.0561 [-0.0663, -0.0460]  MCSE 0.0052  p < 1e-4 (0/10000), Holm 0.0000
+  H4b one-sided 95% upper bound +0.0065 (margin +0.02)
+  H1 with the second extractor                   -0.0168 [-0.0228, -0.0111]  MCSE 0.0030  
+  F1 EU-ge - EU-blind, impaired (ffFree)         -0.0107 [-0.0227, +0.0006]  MCSE 0.0059  p 0.0319 (319/10000)
+  R1 EU-ge - EU-blind, impaired (ffRep)          -0.0191 [-0.0249, -0.0134]  MCSE 0.0029  p < 1e-4 (0/10000)
+  F2 gain(ffFree) - gain(ffBank), descriptive    -0.0001 [-0.0047, +0.0045]  MCSE 0.0023  two-sided p 0.9628
+  R2 gain(ffRep) - gain(ffRepBank), descriptive  +0.0003 [-0.0024, +0.0032]  MCSE 0.0014  two-sided p 0.8146
+  R5 pooled F + R seeds (1,300), descriptive     -0.0172 [-0.0224, -0.0121]  MCSE 0.0026  
+ controls (Holm over K1-K3 at one-sided 0.025)
+  K1 EU-ge - STAT-ge, bursty, within +-0.01      -0.0006 [-0.0024, +0.0013]  MCSE 0.0009  p < 1e-4 (0/10000) (tails 0, 0), Holm 0.0000
+  K2 EU-ge - LEAD1-blind, impaired               -0.0085 [-0.0133, -0.0039]  MCSE 0.0024  p 0.0006 (6/10000), Holm 0.0006
+  K3 NOCUE-ge - NOCUE-blind, impaired            -0.0183 [-0.0254, -0.0115]  MCSE 0.0036  p < 1e-4 (0/10000), Holm 0.0000
+  K3 development (devCtl): seed SD 0.1065, SE 0.0034 (the frozen plan printed 0.0017)
+ open-weight extractor (Holm over G1, G2 at one-sided 0.025)
+  G1 EU-ge - EU-blind, impaired (open-weight)    -0.0145 [-0.0205, -0.0089]  MCSE 0.0029  p < 1e-4 (0/10000), Holm 0.0000
+  G2 gain(open-weight) - gain(main), +-0.01      -0.0017 [-0.0035, -0.0000]  MCSE 0.0009  p < 1e-4 (0/10000) (tails 0, 0), Holm 0.0000
+  G2 upper end, unrounded: -0.000043
+  EU-blind: open-weight - main reader, 8 cells   +0.0011 [-0.0003, +0.0026]  MCSE 0.0007  
+  EU-ge: open-weight - main reader, 8 cells      -0.0002 [-0.0012, +0.0007]  MCSE 0.0005  
+
+2. Radio and filter arithmetic
+  attempts arrive at [50.0, 250.0, 450.0] ms; budget 300.0 ms -> 2 in time of 3
+  independent at 12% packet loss: miss the round 1.44%, late only 1.27%, lost 0.173%
+  bursty      at 12% packet loss: miss the round 8.92%, late only 1.79%, lost 7.129%
+  bursty 30%: T = [[0.7354, 0.2646], [0.3, 0.7]], stationary P(B) 0.469
+  after one on-time message: filtered P(B) 0.241, next-round forecast 0.370
+  after one lost message:    filtered P(B) 1.0000, next-round forecast 0.700
+
+3. INFO-blind and B0 under 30% loss (main, mean Jt)
+  D= 8 bursty30  INFO-blind 0.645  B0 0.662  -> INFO-blind better
+  D= 8 indep30   INFO-blind 0.677  B0 0.650  -> INFO-blind worse
+  D=12 bursty30  INFO-blind 0.648  B0 0.624  -> INFO-blind worse
+  D=12 indep30   INFO-blind 0.653  B0 0.607  -> INFO-blind worse
+
+4. Controls: removing or replacing the LLM's cues, per arm and cell (descriptive)
+  NOCUE-ge - EU-ge, all cells                    +0.0087 [+0.0053, +0.0120]  MCSE 0.0017  cells > 0: 8/8, CI above 0: 6/8, CI below 0: 0/8
+  NOCUE-blind - EU-blind, all cells              +0.0065 [+0.0016, +0.0114]  MCSE 0.0025  cells > 0: 8/8, CI above 0: 2/8, CI below 0: 0/8
+  TRUECUE-ge - EU-ge, all cells                  +0.0006 [-0.0013, +0.0025]  MCSE 0.0009  cells > 0: 5/8, CI above 0: 0/8, CI below 0: 0/8
+  TRUECUE-blind - EU-blind, all cells            +0.0003 [-0.0025, +0.0030]  MCSE 0.0014  cells > 0: 5/8, CI above 0: 0/8, CI below 0: 0/8
+
+5. Long bursts (devLongBurst, development): EU-ge - STAT-ge
+  mean bad period 3.3, 10 and 20 rounds          -0.0008 [-0.0067, +0.0054]  MCSE 0.0031  
+  mean bad period 10 and 20 rounds               -0.0012 [-0.0099, +0.0080]  MCSE 0.0045  
+  mean bad period 3.3 rounds                     +0.0001 [-0.0010, +0.0012]  MCSE 0.0006  
+
+6. Measured traces: (INFO-ge - INFO-blind) - (EU-ge - EU-blind), fitted filter n = 300 (development)
+  devTrace, seeds as clusters                    -0.0356 [-0.0503, -0.0224]  MCSE 0.0071  nodes as clusters [-0.0514, -0.0219]
+  devTraceDec, seeds as clusters                 -0.0347 [-0.0485, -0.0223]  MCSE 0.0066  nodes as clusters [-0.0510, -0.0176]
+
+7. One-state planner ONE-ge, seeds 830000-830999 (exploratory, post hoc)
+  ONE-ge - EU-blind, impaired                    -0.0205 [-0.0275, -0.0137]  MCSE 0.0035  
+  ONE-ge - EU-blind, bursty                      -0.0164 [-0.0238, -0.0091]  MCSE 0.0037  
+  ONE-ge - EU-blind, independent                 -0.0287 [-0.0390, -0.0189]  MCSE 0.0052  
+  ONE-ge - EU-blind, 8-bursty15                  -0.0048 [-0.0147, +0.0047]  MCSE 0.0050  
+  ONE-ge - EU-blind, 8-bursty30                  -0.0278 [-0.0405, -0.0153]  MCSE 0.0064  
+  ONE-ge - EU-blind, 8-indep30                   -0.0207 [-0.0334, -0.0083]  MCSE 0.0064  
+  ONE-ge - EU-blind, 12-bursty15                 -0.0027 [-0.0128, +0.0072]  MCSE 0.0052  
+  ONE-ge - EU-blind, 12-bursty30                 -0.0302 [-0.0438, -0.0173]  MCSE 0.0068  
+  ONE-ge - EU-blind, 12-indep30                  -0.0368 [-0.0508, -0.0236]  MCSE 0.0069  
+  EU-ge - ONE-ge, impaired                       -0.0007 [-0.0022, +0.0009]  MCSE 0.0008  
+  EU-ge - ONE-ge, bursty                         -0.0010 [-0.0033, +0.0014]  MCSE 0.0012  
+  EU-ge - ONE-ge, independent                    +0.0000 [+0.0000, +0.0000]  MCSE 0.0000  
+  EU-ge - ONE-ge, 8-bursty15                     -0.0035 [-0.0088, +0.0020]  MCSE 0.0027  
+  EU-ge - ONE-ge, 8-bursty30                     +0.0012 [-0.0015, +0.0043]  MCSE 0.0015  
+  EU-ge - ONE-ge, 8-indep30                      +0.0000 [+0.0000, +0.0000]  MCSE 0.0000  
+  EU-ge - ONE-ge, 12-bursty15                    -0.0022 [-0.0080, +0.0036]  MCSE 0.0029  
+  EU-ge - ONE-ge, 12-bursty30                    +0.0004 [-0.0030, +0.0038]  MCSE 0.0017  
+  EU-ge - ONE-ge, 12-indep30                     +0.0000 [+0.0000, +0.0000]  MCSE 0.0000  
+  STAT-ge - ONE-ge, impaired                     -0.0003 [-0.0016, +0.0010]  MCSE 0.0007  
+  STAT-ge - ONE-ge, bursty                       -0.0005 [-0.0024, +0.0015]  MCSE 0.0010  
+  STAT-ge - ONE-ge, independent                  +0.0000 [+0.0000, +0.0000]  MCSE 0.0000  
+  EU-ge - EU-blind, impaired                     -0.0212 [-0.0281, -0.0143]  MCSE 0.0035  
+  EU-ge - EU-blind, bursty                       -0.0174 [-0.0248, -0.0100]  MCSE 0.0038  
+  EU-ge - EU-blind, independent                  -0.0287 [-0.0390, -0.0189]  MCSE 0.0052  
+  STAT-ge - EU-blind, impaired                   -0.0208 [-0.0277, -0.0142]  MCSE 0.0034  
+  STAT-ge - EU-blind, bursty                     -0.0169 [-0.0241, -0.0098]  MCSE 0.0036  
+  STAT-ge - EU-blind, independent                -0.0287 [-0.0390, -0.0189]  MCSE 0.0052  
+  ONE-ge vs EU-blind on clean cells: 0 of 2000 differ
+  ONE-ge vs EU-ge on independent cells: 0 of 2000 differ
+  ONE-ge vs STAT-ge on independent cells: 0 of 2000 differ
+
+8. Contract audit, main study, impaired cells (replay of 12000 negotiations, 0 differ from the stored records)
+  EU-blind: DSO accepted, confirmed 422; provider accepted, confirmed 1486; both accepted (crossing) 91; DSO's accept received, no ACK 60; provider's accept received, no ACK 1534; DSO's accept never received 36; provider's accept never received 440; no accept sent 1931
+     DSO accepted, confirmed                n   422  mean Jt 0.276  agreement 1.000
+     provider accepted, confirmed           n  1486  mean Jt 0.287  agreement 1.000
+     both accepted (crossing)               n    91  mean Jt 0.638  agreement 0.495
+     DSO's accept received, no ACK          n    60  mean Jt 0.306  agreement 1.000
+     provider's accept received, no ACK     n  1534  mean Jt 0.319  agreement 1.000
+     DSO's accept never received            n    36  mean Jt 1.000  agreement 0.000
+     provider's accept never received       n   440  mean Jt 1.000  agreement 0.000
+     no accept sent                         n  1931  mean Jt 1.000  agreement 0.000
+     planning steps 48981; waiting worth more than every bid in 0; DSO accepts 609, worth less than waiting 0
+  EU-ge: DSO accepted, confirmed 438; provider accepted, confirmed 2214; both accepted (crossing) 123; DSO's accept received, no ACK 22; provider's accept received, no ACK 1140; DSO's accept never received 11; provider's accept never received 342; no accept sent 1710
+     DSO accepted, confirmed                n   438  mean Jt 0.326  agreement 1.000
+     provider accepted, confirmed           n  2214  mean Jt 0.334  agreement 1.000
+     both accepted (crossing)               n   123  mean Jt 0.442  agreement 0.829
+     DSO's accept received, no ACK          n    22  mean Jt 0.356  agreement 1.000
+     provider's accept received, no ACK     n  1140  mean Jt 0.358  agreement 1.000
+     DSO's accept never received            n    11  mean Jt 1.000  agreement 0.000
+     provider's accept never received       n   342  mean Jt 1.000  agreement 0.000
+     no accept sent                         n  1710  mean Jt 1.000  agreement 0.000
+     planning steps 44207; waiting worth more than every bid in 0; DSO accepts 594, worth less than waiting 0
+  event replay: 12000 negotiations, 0 differ from the stored records; without a crossing the first-receipt cost differs from the frozen cost in 0
+  rule receipt (frozen): EU-ge - EU-blind        -0.0166 [-0.0227, -0.0108]  MCSE 0.0030  (Jt 0.586 -> 0.569)
+  rule receipt (frozen): agreement change        +0.0615 [+0.0532, +0.0703]  MCSE 0.0044  (0.591 -> 0.653)
+  rule first receipt: EU-ge - EU-blind           -0.0147 [-0.0207, -0.0091]  MCSE 0.0029  (Jt 0.582 -> 0.567)
+  rule first receipt: agreement change           +0.0585 [+0.0507, +0.0670]  MCSE 0.0042  (0.597 -> 0.655)
+  rule crossings fail: EU-ge - EU-blind          -0.0106 [-0.0174, -0.0041]  MCSE 0.0033  (Jt 0.591 -> 0.581)
+  rule crossings fail: agreement change          +0.0520 [+0.0430, +0.0615]  MCSE 0.0047  (0.584 -> 0.636)
+  rule confirmation: EU-ge - EU-blind            -0.0734 [-0.0823, -0.0648]  MCSE 0.0044  (Jt 0.769 -> 0.695)
+  rule confirmation: agreement change            +0.1333 [+0.1205, +0.1468]  MCSE 0.0067  (0.323 -> 0.457)
+  EU-blind: crossings 91 {'confirmed': 32, 'in doubt': 13, 'no deal': 46}; no deal although the DSO received the provider's accept 33; first receipt would add 33 deals; deals whose first received accept names another bid 17 of 45; deals on a bid other than the provider's accept 44
+     provider accepted and no contract: unilateral accepts 440, all accepts 486
+     contracts in doubt 1607, round in which the contract became binding: {('DSO accepted', 'earlier'): 12, ('DSO accepted', 'round D'): 48, ('crossing', 'round D'): 13, ('provider accepted', 'earlier'): 162, ('provider accepted', 'round D'): 1372}
+  EU-ge: crossings 123 {'confirmed': 88, 'in doubt': 14, 'no deal': 21}; no deal although the DSO received the provider's accept 15; first receipt would add 15 deals; deals whose first received accept names another bid 49 of 102; deals on a bid other than the provider's accept 102
+     provider accepted and no contract: unilateral accepts 342, all accepts 363
+     contracts in doubt 1176, round in which the contract became binding: {('DSO accepted', 'earlier'): 5, ('DSO accepted', 'round D'): 17, ('crossing', 'earlier'): 6, ('crossing', 'round D'): 8, ('provider accepted', 'earlier'): 143, ('provider accepted', 'round D'): 997}
+  wrote results/audit_crossings_main.csv (214 crossings)
+  example EU-ge seed 810353 D8 bursty30: state no deal, frozen cost 1.000, first-receipt cost 0.300; events t5 dso send_accept 6391; t6 prov send_accept 6289; t6 dso recv_accept 6289; t6 dso send_accept 6391; t7 prov send_accept 6289; t7 dso send_accept 6391; t8 prov send_accept 6289; t8 dso recv_accept 6289; t8 dso send_accept 6391
+
+9. When agreements close (main, descriptive). End round = round in which both sides had committed; D if the deadline came first
+  impaired B0          agreement 0.548  confirmed before round D 1125/3291 = 0.342  mean end round / D 0.930
+  impaired EU-blind    agreement 0.591  confirmed before round D 1068/3547 = 0.301  mean end round / D 0.915
+  impaired EU-ge       agreement 0.653  confirmed before round D 2095/3916 = 0.535  mean end round / D 0.831
+  impaired INFO-blind  agreement 0.531  confirmed before round D 115/3187 = 0.036  mean end round / D 0.994
+  impaired INFO-ge     agreement 0.712  confirmed before round D 2207/4273 = 0.516  mean end round / D 0.851
+  impaired INFO-clairv agreement 0.720  confirmed before round D 291/4319 = 0.067  mean end round / D 0.989
+  clean    B0          agreement 0.663  confirmed before round D 499/1326 = 0.376  mean end round / D 0.919
+  clean    EU-blind    agreement 0.742  confirmed before round D 497/1483 = 0.335  mean end round / D 0.903
+  clean    EU-ge       agreement 0.742  confirmed before round D 497/1483 = 0.335  mean end round / D 0.903
+  clean    INFO-blind  agreement 0.809  confirmed before round D 34/1618 = 0.021  mean end round / D 0.996
+  clean    INFO-ge     agreement 0.809  confirmed before round D 34/1618 = 0.021  mean end round / D 0.996
+  clean    INFO-clairv agreement 0.809  confirmed before round D 34/1618 = 0.021  mean end round / D 0.996

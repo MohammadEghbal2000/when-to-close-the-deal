@@ -38,3 +38,13 @@ check's F1 (−0.0107, CI touching 0, 300 seeds) was underpowered; the effect he
 - Co-author: the first author reported on 2026-12-01 at about 12:03, after the freeze and after both runs had
   started, and before any result was seen, that Mohammad Hossein Yaghmaee Moghaddam agreed. Whether the agreement
   was given before 11:43 is not recorded here.
+
+## Addendum (2026-12-14)
+
+Two sentences of the reading above go beyond the evidence and are withdrawn; the results do not change.
+- "The first check's F1 (−0.0107, CI touching 0, 300 seeds) was underpowered." F1 had 319 of 10,000 bootstrap
+  resamples on the null side and its interval included 0. No power target for that check makes this inference, and
+  the replication does not show why F1 missed its threshold.
+- "The writer often puts a hint into messages meant to be neutral." The extractor found a cue in 1,562 of 3,501
+  "neutral" texts, but without independent readings it cannot be told how many of these cues the writer put in and
+  how many the extractor added (as `RESULTS_freeform.md` and Supplementary Section S3 say).

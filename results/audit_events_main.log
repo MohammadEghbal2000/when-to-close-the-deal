@@ -1,0 +1,18 @@
+EU-blind D8 bursty15: done (223s, mismatches so far 0)
+EU-blind D8 bursty30: done (428s, mismatches so far 0)
+EU-blind D8 indep30: done (6325s, mismatches so far 0)
+EU-blind D12 bursty15: done (6609s, mismatches so far 0)
+EU-blind D12 bursty30: done (6846s, mismatches so far 0)
+EU-blind D12 indep30: done (7089s, mismatches so far 0)
+EU-ge D8 bursty15: done (7261s, mismatches so far 0)
+EU-ge D8 bursty30: done (7431s, mismatches so far 0)
+EU-ge D8 indep30: done (7606s, mismatches so far 0)
+EU-ge D12 bursty15: done (7879s, mismatches so far 0)
+EU-ge D12 bursty30: done (8120s, mismatches so far 0)
+EU-ge D12 indep30: done (8404s, mismatches so far 0)
+
+replayed 12000 negotiations, 0 differ from the stored records; without a crossing the first-receipt cost differs from the frozen cost in 0
+EU-blind impaired: crossings 91 {'no deal': 46, 'doubt': 13, 'confirmed': 32}; no deal although the operator received an accept 33; deals whose first received accept names another bid 17
+   offers below the floor: 2371, of them in round D 2371
+EU-ge impaired: crossings 123 {'confirmed': 88, 'doubt': 14, 'no deal': 21}; no deal although the operator received an accept 15; deals whose first received accept names another bid 49
+   offers below the floor: 2052, of them in round D 2052

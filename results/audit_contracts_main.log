@@ -1,0 +1,19 @@
+EU-blind D8 bursty15: done (274s, mismatches so far 0)
+EU-blind D8 bursty30: done (514s, mismatches so far 0)
+EU-blind D8 indep30: done (746s, mismatches so far 0)
+EU-blind D12 bursty15: done (1061s, mismatches so far 0)
+EU-blind D12 bursty30: done (1401s, mismatches so far 0)
+EU-blind D12 indep30: done (1715s, mismatches so far 0)
+EU-ge D8 bursty15: done (1910s, mismatches so far 0)
+EU-ge D8 bursty30: done (2101s, mismatches so far 0)
+EU-ge D8 indep30: done (2303s, mismatches so far 0)
+EU-ge D12 bursty15: done (2588s, mismatches so far 0)
+EU-ge D12 bursty30: done (2866s, mismatches so far 0)
+EU-ge D12 indep30: done (3152s, mismatches so far 0)
+
+replayed 12000 negotiations, 0 differ from the stored records
+
+EU-blind {('confirmed', 'dso'): 422, ('confirmed', 'prov'): 1486, ('crossed', 'both'): 91, ('doubt', 'dso'): 60, ('doubt', 'prov'): 1534, ('lost', 'dso'): 36, ('lost', 'prov'): 440, ('none', '-'): 1931}
+  planning steps 48981, steps where waiting beats every bid 0; DSO accept decisions 609, worth less than waiting 0
+EU-ge {('confirmed', 'dso'): 438, ('confirmed', 'prov'): 2214, ('crossed', 'both'): 123, ('doubt', 'dso'): 22, ('doubt', 'prov'): 1140, ('lost', 'dso'): 11, ('lost', 'prov'): 342, ('none', '-'): 1710}
+  planning steps 44207, steps where waiting beats every bid 0; DSO accept decisions 594, worth less than waiting 0

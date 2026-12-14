@@ -41,3 +41,14 @@ Cells with a gain (point ≤ 0): 5 of 6 with free-form text, 4 of 6 with bank te
 - Free-form "neutral" messages often carry a hint of their own (46% yield a cue): the generator does not always
   keep to "no information". This is a property of the texts, not an extractor error, and it does not change the
   filter's gain (F2).
+
+## Addendum (2026-12-14)
+
+- F2 was descriptive. Its two-sided bootstrap p-value is 0.96 (`scripts/report_review2.py`, section 1, log
+  `results/review2_analysis.log`). "The bank does not change the result" means only that the difference lies within
+  ±0.01 on these 300 instances, for this writer; the replication (`RESULTS_freeform2.md`) gives the same reading.
+- The extractor found a cue in 45.6% of the free-form "neutral" messages (492 of 1,078); the 46% above is this
+  number rounded.
+- The sentence above that the neutral-text cues are "a property of the texts, not an extractor error" is withdrawn:
+  without independent readings it cannot be told how many of these cues the writer put in and how many the extractor
+  read in.

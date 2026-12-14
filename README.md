@@ -587,3 +587,65 @@ clean cells 0 of 2,000 differ in both runs. The gain does not depend on which ve
   +0.0051] (learned) and −0.0356 [−0.0497, −0.0231] (exact), as with the shared direction.
 - `scripts/rebuild_all.py` also rebuilds the free-form checks, the traces, the LLM offers, the other vendor's
   writer, stale state and the review analysis into `results/rebuild/`; all numbers match the committed logs.
+
+## Post hoc checks for review round 2 (14 Dec 2026)
+
+Exploratory or descriptive; no registered result changes. `scripts/report_review2.py` prints all of them
+(`results/review2_analysis.log`, `results/review2_report.json`); `docs/EXHIBITS.md` maps each number to its command.
+
+- One-state planner ONE-ge (`commneg/onestate.py`, `scripts/run_review2.py --seed0 830000 --n 1000 --tag ctlE
+  --hold tactic --source bank --arms ONE-ge --procs 1`, `tests/test_onestate.py`): the planner of EU-ge with one
+  channel state whose on-time, late and lost probabilities are the stationary averages of the true two-state model.
+  It ran once on the controls seeds (14 Dec 2026, 10:55–11:38, UTC+1, one process), paired with the stored `ctl`
+  arms. ONE-ge − EU-blind under loss −0.0205 [−0.0275, −0.0137] (bursty −0.0164, independent −0.0287); EU-ge −
+  ONE-ge −0.0007 [−0.0022, +0.0009] (bursty cells −0.0010 [−0.0033, +0.0014]); STAT-ge − ONE-ge −0.0003 [−0.0016,
+  +0.0010]. ONE-ge has the same final cost as EU-ge and STAT-ge on the independent cells and as EU-blind on the
+  clean cells (0 of 2,000 differ). In these settings the gain needs the link's average delivery probabilities, not
+  its burst state.
+- Contract audit (`scripts/audit_contracts.py main 810000 1000`, `results/audit_contracts_main.log` and `.json`):
+  a replay of the 12,000 impaired negotiations of EU-blind and EU-ge of the main study; 0 differ from the stored
+  records. Contracts in doubt: 1,607 and 1,176, of them an accept of the aggregator received without an
+  acknowledgment in 1,534 and 1,140. No lost accept was credited. Counting only confirmed contracts, EU-ge − EU-blind
+  is −0.0734 [−0.0823, −0.0648]. In all 93,188 planning steps the best bid was worth at least holding, and all 1,203
+  accepts of the operator's agent were worth at least the hold value.
+- Event replay (`scripts/audit_events.py main 810000 1000`, `results/audit_events_main.json` and `.log`; it replaced
+  an unfinished per-round script): every accept, acknowledgment, commitment and offer below the floor of the same
+  12,000 negotiations; 0 differ from the stored records. See review round 3 below.
+- When agreements close (main study, all records): under loss 30% of EU-blind's agreements and 53% of EU-ge's were
+  confirmed before the last round (INFO-blind 4%, INFO-ge 52%); on the clean channel 34% (EU) and 2% (INFO).
+- Inference ledger (raw and Holm p, resample counts, Monte Carlo SE), cue contrasts per arm, long-burst pooling,
+  the paired trace contrast and the radio arithmetic: `scripts/report_review2.py`. Cell intervals of the main pairs:
+  `results/main_pairs.log`; K1 per bursty cell: `results/ctl_K1_cells.log`.
+- Window manifest of the trace replays: `scripts/trace_windows.py 580000 400` → `results/trace_windows.csv` (link,
+  segment, window, fitting prefix, second window, overlap flags; needs the rebuilt traces).
+- `docs/EXHIBITS.md` (exhibit map), `CITATION.cff`, `requirements.txt` (package versions used).
+
+## Post hoc checks for review round 3 (14 Dec 2026)
+
+Descriptive; no registered result changes. Numbers from `scripts/report_review2.py` (section 8 of
+`results/review2_analysis.log`) unless stated.
+
+- Commitment rules of the frozen code: an agent with no accept pending commits to the latest accept it receives and
+  acknowledges it. The aggregator does so even with its own accept pending; the operator, while its accept is
+  pending, ignores received accepts and commits only on the acknowledgment of its own. The score records a contract
+  if at least one side committed. Without a crossing (both sides sent an accept) the first accept to arrive makes
+  the contract (11,786 negotiations, 0 differ).
+- Crossings (impaired cells, main study): 91 with EU-blind and 123 with EU-ge; 45 and 102 ended with a contract, always
+  on the operator's accepted bid (13 and 14 of them in doubt); in 33 and 15 no contract formed although the operator
+  had received the aggregator's accept. Per crossing: `results/audit_crossings_main.csv` (214 rows).
+- EU-ge − EU-blind under four scorings of the same negotiations: frozen −0.0166 [−0.0227, −0.0108]; first receipt
+  makes the contract −0.0147 [−0.0207, −0.0091]; every crossing fails −0.0106 [−0.0174, −0.0041]; only confirmed
+  contracts −0.0734 [−0.0823, −0.0648].
+- Contracts in doubt that became binding in round D: 1,433 of 1,607 (EU-blind) and 1,022 of 1,176 (EU-ge). An
+  aggregator dispatching on its own unacknowledged accept would have acted without a contract 440 and 342 times
+  (486 and 363 with the failed crossings). Dispatch is not simulated.
+- Offers below the operator's floor: 2,371 (EU-blind) and 2,052 (EU-ge), all in round D, where the safe tactic's
+  bid may lie up to 0.03 below the floor; no agreement below the floor in any of the 64,000 stored negotiations.
+- `tests/test_eu_rules.py`: the branches of the agent's round (pending accept, round D, hold with an inferior safe
+  bid, floor).
+- Inputs: `scripts/input_manifest.py --traces-src <clone of wine-uoc/wisun_traces>` writes
+  `results/input_manifest.csv` (rows, keys and SHA-256 of every LLM cache in `bank/`; Git blob id and SHA-256 of each
+  trace input at commit 66c350d; content digest of `bank/traces_uoc.npz`) and checks that converting the 11 public
+  files again reproduces the trace arrays exactly (it did on 14 Dec 2026).
+- Withdrawn wording: two sentences of `RESULTS_freeform2.md` (addendum there); the long-burst pool in
+  `RESULTS_controls.md` (addendum there).

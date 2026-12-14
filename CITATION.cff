@@ -1,0 +1,16 @@
+cff-version: 1.2.0
+message: "If you use this code or data, please cite it as below."
+title: "When to Close the Deal: Communication-Aware Deadline Management for LLM-Assisted Emergency Flexibility Negotiation (code and data)"
+type: software
+authors:
+  - family-names: Kordi
+    given-names: Mohammad Eghbal
+  - family-names: Yaghmaee Moghaddam
+    given-names: Mohammad Hossein
+repository-code: "https://github.com/MohammadEghbal2000/when-to-close-the-deal"
+keywords:
+  - automated negotiation
+  - demand response
+  - Gilbert-Elliott channel
+  - large language models
+  - pre-registered simulation study
