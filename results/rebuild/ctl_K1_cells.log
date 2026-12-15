@@ -1,0 +1,13 @@
+'ctl': 1000 seeds per cell. Jt(A) - Jt(B), 95% CI over seeds; negative = A better.
+
+(EU-ge - STAT-ge)
+  D8 bursty15        -0.0021  [-0.0062, +0.0020]
+  D8 bursty30        -0.0005  [-0.0028, +0.0019]
+  D8 clean           +0.0000  [+0.0000, +0.0000]
+  D8 indep30         +0.0000  [+0.0000, +0.0000]
+  D12 bursty15       +0.0016  [-0.0028, +0.0059]
+  D12 bursty30       -0.0013  [-0.0039, +0.0012]
+  D12 clean          +0.0000  [+0.0000, +0.0000]
+  D12 indep30        +0.0000  [+0.0000, +0.0000]
+  pooled impaired    -0.0004  [-0.0016, +0.0009]
+  clean cells: 0 of 2000 negotiations differ

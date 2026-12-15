@@ -62,6 +62,16 @@ pre-registrations and in `README.md`.
 | Table S10 (registration record) | `PREREGISTRATION_*.md`, `results/FROZEN_HASH_*.txt`, `RESULTS_*.md`, run logs | `git log` |
 | Table S11 (inference ledger) | `results/review2_analysis.log` (section 1) | `scripts/report_review2.py` |
 
+## Offline rebuild
+
+`bash scripts/offline_rebuild.sh <clone of wine-uoc/wisun_traces>`, run in a fresh clone, blocks every network
+connection of Python, unsets the API key variables, rebuilds the traces, checks the input manifest and the pilot
+replay, and re-runs `scripts/rebuild_all.py`. Its log of 15 Dec 2026 is `results/offline_rebuild.log`: every tracked
+output came out byte for byte the same except `results/rebuild/traces.log`, which gained the devTraceDec sections
+(the same lines as `results/trace_analysis_dec.log`); the logs it added to `results/rebuild/` match the committed
+logs apart from their headers. The exhibits that re-run simulations or replays are not part of it; their commands
+are in the tables above.
+
 ## Inputs and checksums
 
 `scripts/input_manifest.py --traces-src <clone of https://github.com/wine-uoc/wisun_traces>` writes

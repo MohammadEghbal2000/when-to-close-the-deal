@@ -1,0 +1,13 @@
+'mainSensGemma': 1000 seeds per cell. Jt(A) - Jt(B), 95% CI over seeds; negative = A better.
+
+(EU-ge - EU-blind)
+  D8 bursty15        -0.0065  [-0.0153, +0.0018]
+  D8 bursty30        -0.0111  [-0.0229, -0.0001] *
+  D8 clean           +0.0000  [+0.0000, +0.0000]
+  D8 indep30         -0.0098  [-0.0212, +0.0015]
+  D12 bursty15       -0.0150  [-0.0253, -0.0052] *
+  D12 bursty30       -0.0360  [-0.0500, -0.0227] *
+  D12 clean          +0.0000  [+0.0000, +0.0000]
+  D12 indep30        -0.0242  [-0.0374, -0.0113] *
+  pooled impaired    -0.0171  [-0.0233, -0.0113] *
+  clean cells: 0 of 2000 negotiations differ

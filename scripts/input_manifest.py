@@ -4,8 +4,9 @@ For every bank/*.jsonl it lists the rows, the distinct cache keys, the SHA-256 o
 a SHA-256 of the sorted keys. With --traces-src (a clone of https://github.com/wine-uoc/wisun_traces, commit
 66c350d88d28fa39516fbc90722bdd3d9930d991) it also lists every data_<node>.csv with the SHA-256 of its content with
 LF line endings and its Git blob id (which `git ls-files -s` shows in that clone), converts the files again in
-memory and checks that the result equals bank/traces_uoc.npz array by array. The npz is not in the repository; its
-file digest depends on zip timestamps, so its content digest covers the arrays.
+memory and checks that the result equals bank/traces_uoc.npz array by array. The npz is not in the repository. Its
+file digest is reproducible (numpy writes fixed zip dates; the offline rebuild got the same file), and its content
+digest covers the arrays in case another numpy version compresses them differently.
 
 Usage: py -3.12 scripts/input_manifest.py [--traces-src ../datasets/ieee802154g_sun_uoc]
 Writes results/input_manifest.csv.

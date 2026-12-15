@@ -649,3 +649,7 @@ Descriptive; no registered result changes. Numbers from `scripts/report_review2.
   files again reproduces the trace arrays exactly (it did on 14 Dec 2026).
 - Withdrawn wording: two sentences of `RESULTS_freeform2.md` (addendum there); the long-burst pool in
   `RESULTS_controls.md` (addendum there).
+- Offline rebuild (`scripts/offline_rebuild.sh`, log `results/offline_rebuild.log`, 15 Dec 2026): in a fresh clone
+  with Python's network connections blocked and no API key set, the traces were rebuilt from the public files, the
+  pilot replay printed OK and `scripts/rebuild_all.py` reproduced every tracked output byte for byte; the only change
+  was new devTraceDec sections in `results/rebuild/traces.log`, equal to `results/trace_analysis_dec.log`.
