@@ -1324,13 +1324,13 @@
     "lost/dso": 11
    }
   },
-  "N2 EU-blind": {
+  "accept vs wait EU-blind": {
    "steps": 48981,
    "wait_wins": 0,
    "dso_accepts": 609,
    "below": 0
   },
-  "N2 EU-ge": {
+  "accept vs wait EU-ge": {
    "steps": 44207,
    "wait_wins": 0,
    "dso_accepts": 594,

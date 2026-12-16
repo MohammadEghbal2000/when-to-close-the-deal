@@ -39,7 +39,7 @@ starts with the earlier design (communication-aware confidence gating, proposal 
 
 ```
 pip install numpy scipy pytest
-python -m pytest -q tests                 # 37 tests, ~20 s
+python -m pytest -q tests                 # 123 tests; tests/test_main_tools.py needs a Git clone
 python scripts/check_pilot_replay.py      # defaults still reproduce the pre-registered pilot
 python scripts/run_pilot.py --n 200 --tag A_default        # v2 belief-level pilot
 python scripts/sweep_mechanism_c.py 160
@@ -56,7 +56,7 @@ python scripts/analyze_direction_a.py pilotA
 1. **Offer likelihood normalised per hypothesis.** v2's `P(o|h,τ) ∝ exp(...)` used as a score over h is not a likelihood; hypotheses with few bids near ū get a free bonus. Fixed (`offer_norm=True`).
 2. **Concession curve is unknown → joint posterior over (w, e, r).** With v2's single fixed curve the model is *worse than the prior mean* (L1 0.59 vs 0.64) for Boulware and Conceder opponents. Joint model: L1 0.32 (σ_o = 0.05).
 3. **Cue likelihood meaning.** In v2's binary form, ℓ = 0.75 means the speaker names the true issue only 50% of the time (0.75 / (0.75 + 3·0.25)). `cue_form="categorical"` makes ℓ the probability of a correct cue. Decide which one the paper uses.
-4. **Receipt rule for contracts.** A two-message handshake cannot guarantee common knowledge at a deadline (two generals). The contract exists once the proposer receives the accept; `in_doubt` and `conflict` are counted separately.
+4. **Commitment rule for contracts.** A two-message handshake cannot guarantee common knowledge at a deadline (two generals). A side commits when it receives the other side's accept and acknowledges it; while its own accept is pending, the operator ignores received accepts and commits only on the acknowledgment of its own. The score counts a contract if either side committed, which without a crossing (both sides accepted) is the first receipt; `in_doubt` and `conflict` are counted separately. The main study's −0.0166 is scored by this rule of the frozen code; if the first receipt made the contract it would be −0.0147 (see "Commitment, crossings and inputs" below).
 5. **Pilot G1 must be relative to clean.** See finding A.
 
 ## Option 1 (chosen 20 Oct 2026): the opponent model sets the concession
@@ -127,7 +127,7 @@ The agent with *perfect* beliefs loses as much as the others, so better beliefs 
 
 **I. Channel-aware timing helps a little** (`agent.channel_aware=True`; `sweep_timing.py`). The DSO concedes and closes on an effective deadline D_eff = t + (D − t)·q, where q is the smoothed round-trip success estimated from ρ_t (q = 1 on a clean channel). For B0 at D = 8 this recovers 0.019–0.033 Jt (≈ 2 SE, about 30% of the channel loss) and adds 4–6 points of agreement. For B1 and INFO the effect is within noise. This is a crude heuristic, not a designed policy.
 
-## Reviewer verdict after option 1
+## Verdict after option 1
 
 The v2 hypothesis (communication evidence makes the confidence gate better) is now contradicted three ways:
 1. **Theory:** ignorable loss does not bias a correct Bayesian model.
@@ -571,7 +571,7 @@ Pooled over the six impaired cells:
 Holm, one-sided alpha 0.025. With the main extractor the gain on these seeds was −0.0128 [−0.0187, −0.0073];
 clean cells 0 of 2,000 differ in both runs. The gain does not depend on which vendor's model reads the cues.
 
-## Further checks asked for in review (4 Dec 2026)
+## Further checks (4 Dec 2026)
 
 - Late offers (`scripts/count_delayed.py main`, replay of the main study, 0 of 24,000 results differ;
   `results/delayed_offers.log`): 2.9% (EU-blind), 3.0% (EU-ge), 2.0% (INFO-blind) and 2.9% (INFO-ge) of the
@@ -586,22 +586,22 @@ clean cells 0 of 2,000 differ in both runs. The gain does not depend on which ve
   independent window of the same link; seeds 580000–580399, `results/trace_analysis_dec.log`): −0.0009 [−0.0073,
   +0.0051] (learned) and −0.0356 [−0.0497, −0.0231] (exact), as with the shared direction.
 - `scripts/rebuild_all.py` also rebuilds the free-form checks, the traces, the LLM offers, the other vendor's
-  writer, stale state and the review analysis into `results/rebuild/`; all numbers match the committed logs.
+  writer, stale state and the post hoc analyses into `results/rebuild/`; all numbers match the committed logs.
 
-## Post hoc checks for review round 2 (14 Dec 2026)
+## Post hoc checks (14 Dec 2026)
 
-Exploratory or descriptive; no registered result changes. `scripts/report_review2.py` prints all of them
-(`results/review2_analysis.log`, `results/review2_report.json`); `docs/EXHIBITS.md` maps each number to its command.
+Exploratory or descriptive; no registered result changes. `scripts/report_posthoc.py` prints all of them
+(`results/posthoc_analysis.log`, `results/posthoc_report.json`); `docs/EXHIBITS.md` maps each number to its command.
 
-- One-state planner ONE-ge (`commneg/onestate.py`, `scripts/run_review2.py --seed0 830000 --n 1000 --tag ctlE
+- One-state planner ONE-ge (`commneg/onestate.py`, `scripts/run_onestate.py --seed0 830000 --n 1000 --tag ctlE
   --hold tactic --source bank --arms ONE-ge --procs 1`, `tests/test_onestate.py`): the planner of EU-ge with one
   channel state whose on-time, late and lost probabilities are the stationary averages of the true two-state model.
   It ran once on the controls seeds (14 Dec 2026, 10:55–11:38, UTC+1, one process), paired with the stored `ctl`
   arms. ONE-ge − EU-blind under loss −0.0205 [−0.0275, −0.0137] (bursty −0.0164, independent −0.0287); EU-ge −
   ONE-ge −0.0007 [−0.0022, +0.0009] (bursty cells −0.0010 [−0.0033, +0.0014]); STAT-ge − ONE-ge −0.0003 [−0.0016,
   +0.0010]. ONE-ge has the same final cost as EU-ge and STAT-ge on the independent cells and as EU-blind on the
-  clean cells (0 of 2,000 differ). In these settings the gain needs the link's average delivery probabilities, not
-  its burst state.
+  clean cells (0 of 2,000 differ). In these settings the link's average delivery probabilities sufficed for the gain;
+  this does not show that they are necessary.
 - Contract audit (`scripts/audit_contracts.py main 810000 1000`, `results/audit_contracts_main.log` and `.json`):
   a replay of the 12,000 impaired negotiations of EU-blind and EU-ge of the main study; 0 differ from the stored
   records. Contracts in doubt: 1,607 and 1,176, of them an accept of the aggregator received without an
@@ -610,20 +610,20 @@ Exploratory or descriptive; no registered result changes. `scripts/report_review
   accepts of the operator's agent were worth at least the hold value.
 - Event replay (`scripts/audit_events.py main 810000 1000`, `results/audit_events_main.json` and `.log`; it replaced
   an unfinished per-round script): every accept, acknowledgment, commitment and offer below the floor of the same
-  12,000 negotiations; 0 differ from the stored records. See review round 3 below.
+  12,000 negotiations; 0 differ from the stored records. See the next section.
 - When agreements close (main study, all records): under loss 30% of EU-blind's agreements and 53% of EU-ge's were
   confirmed before the last round (INFO-blind 4%, INFO-ge 52%); on the clean channel 34% (EU) and 2% (INFO).
 - Inference ledger (raw and Holm p, resample counts, Monte Carlo SE), cue contrasts per arm, long-burst pooling,
-  the paired trace contrast and the radio arithmetic: `scripts/report_review2.py`. Cell intervals of the main pairs:
+  the paired trace contrast and the radio arithmetic: `scripts/report_posthoc.py`. Cell intervals of the main pairs:
   `results/main_pairs.log`; K1 per bursty cell: `results/ctl_K1_cells.log`.
 - Window manifest of the trace replays: `scripts/trace_windows.py 580000 400` → `results/trace_windows.csv` (link,
   segment, window, fitting prefix, second window, overlap flags; needs the rebuilt traces).
 - `docs/EXHIBITS.md` (exhibit map), `CITATION.cff`, `requirements.txt` (package versions used).
 
-## Post hoc checks for review round 3 (14 Dec 2026)
+## Commitment, crossings and inputs (14 Dec 2026)
 
-Descriptive; no registered result changes. Numbers from `scripts/report_review2.py` (section 8 of
-`results/review2_analysis.log`) unless stated.
+Descriptive; no registered result changes. Numbers from `scripts/report_posthoc.py` (section 8 of
+`results/posthoc_analysis.log`) unless stated.
 
 - Commitment rules of the frozen code: an agent with no accept pending commits to the latest accept it receives and
   acknowledges it. The aggregator does so even with its own accept pending; the operator, while its accept is
@@ -631,7 +631,7 @@ Descriptive; no registered result changes. Numbers from `scripts/report_review2.
   if at least one side committed. Without a crossing (both sides sent an accept) the first accept to arrive makes
   the contract (11,786 negotiations, 0 differ).
 - Crossings (impaired cells, main study): 91 with EU-blind and 123 with EU-ge; 45 and 102 ended with a contract, always
-  on the operator's accepted bid (13 and 14 of them in doubt); in 33 and 15 no contract formed although the operator
+  on the bid accepted by the operator (13 and 14 of them in doubt); in 33 and 15 no contract formed although the operator
   had received the aggregator's accept. Per crossing: `results/audit_crossings_main.csv` (214 rows).
 - EU-ge − EU-blind under four scorings of the same negotiations: frozen −0.0166 [−0.0227, −0.0108]; first receipt
   makes the contract −0.0147 [−0.0207, −0.0091]; every crossing fails −0.0106 [−0.0174, −0.0041]; only confirmed
@@ -649,7 +649,9 @@ Descriptive; no registered result changes. Numbers from `scripts/report_review2.
   files again reproduces the trace arrays exactly (it did on 14 Dec 2026).
 - Withdrawn wording: two sentences of `RESULTS_freeform2.md` (addendum there); the long-burst pool in
   `RESULTS_controls.md` (addendum there).
-- Offline rebuild (`scripts/offline_rebuild.sh`, log `results/offline_rebuild.log`, 15 Dec 2026): in a fresh clone
-  with Python's network connections blocked and no API key set, the traces were rebuilt from the public files, the
-  pilot replay printed OK and `scripts/rebuild_all.py` reproduced every tracked output byte for byte; the only change
-  was new devTraceDec sections in `results/rebuild/traces.log`, equal to `results/trace_analysis_dec.log`.
+- Offline rebuild (`scripts/offline_rebuild.sh`, log `results/offline_rebuild.log`, 15 Dec 2026, commit a9d97e6): in
+  a fresh clone with Python's network connections blocked and no API key set, the traces were rebuilt from the public
+  files, the pilot replay printed OK and `scripts/rebuild_all.py` reproduced every tracked output byte for byte except
+  `results/rebuild/traces.log`, which gained 29 lines (the devTraceDec sections, the same as in
+  `results/trace_analysis_dec.log`; committed since). The log predates the changes of 16 Dec 2026: post hoc files
+  renamed, the time split of the trace replay by whole seeds, and failed steps reported in the exit status.

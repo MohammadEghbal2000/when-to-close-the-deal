@@ -1,4 +1,4 @@
-# Versions installed on 14 Dec 2026, when the review-round analyses were run (Python 3.12.10, Windows 11).
+# Versions installed on 14 Dec 2026, when the post hoc analyses were run (Python 3.12.10, Windows 11).
 numpy==2.5.4
 scipy==1.18.1
 matplotlib==3.11.2

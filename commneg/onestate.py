@@ -1,10 +1,10 @@
-"""One-state control asked for in review round 2 (N1); frozen files untouched.
+"""One-state control (post hoc): one channel state with the stationary delivery probabilities; frozen files untouched.
 
 ONE-ge   the planner of EU-ge given only the link's average behaviour: one state whose on-time, late and lost
          probabilities are the stationary averages of the two-state model. It knows the average loss and nothing
          about bursts. On a clean link it equals EU-blind; on an independent link it equals EU-ge.
 
-Arms are built in scripts/run_review2.py; OneStateDSO replaces the agent there.
+Arms are built in scripts/run_onestate.py; OneStateDSO replaces the agent there.
 """
 import numpy as np
 

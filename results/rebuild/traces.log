@@ -56,15 +56,15 @@ Jt (agreement): EU-blind 0.538 (0.66)  EU-ge@bwc100 0.537 (0.67)  EU-ge@bwc1000 
   bootstrap over seeds   [-0.0068, +0.0070]
   bootstrap over nodes   [-0.0043, +0.0055]
   one node left out      -0.0014 to +0.0021
-  first half   (380)  +0.0013  [-0.0094, +0.0117]
-  second half  (420)  -0.0003  [-0.0087, +0.0068]
+  first half   (190 seeds)  +0.0013  [-0.0111, +0.0114]
+  second half  (210 seeds)  -0.0003  [-0.0093, +0.0076]
 
 (INFO-ge@bw300 - INFO-blind)  -0.0352
   bootstrap over seeds   [-0.0496, -0.0223]
   bootstrap over nodes   [-0.0505, -0.0218]
   one node left out      -0.0386 to -0.0290
-  first half   (380)  -0.0212  [-0.0349, -0.0093]
-  second half  (420)  -0.0478  [-0.0672, -0.0293]
+  first half   (190 seeds)  -0.0212  [-0.0391, -0.0064]
+  second half  (210 seeds)  -0.0478  [-0.0701, -0.0277]
 'devTraceDec': 400 seeds, D = [8, 12]; measured traces. Mean share of missed messages 0.144; no miss: 535; miss up to 20%: 98; miss above 20%: 167 of 800 negotiations
 Jt (agreement): EU-blind 0.555 (0.63)  EU-ge@bw300 0.554 (0.64)  INFO-blind 0.516 (0.65)  INFO-ge@bw300 0.481 (0.71)
 
@@ -85,12 +85,12 @@ Jt (agreement): EU-blind 0.555 (0.63)  EU-ge@bw300 0.554 (0.64)  INFO-blind 0.51
   bootstrap over seeds   [-0.0073, +0.0051]
   bootstrap over nodes   [-0.0057, +0.0043]
   one node left out      -0.0026 to +0.0003
-  first half   (380)  +0.0004  [-0.0083, +0.0084]
-  second half  (420)  -0.0021  [-0.0111, +0.0058]
+  first half   (190 seeds)  +0.0004  [-0.0085, +0.0085]
+  second half  (210 seeds)  -0.0021  [-0.0113, +0.0062]
 
 (INFO-ge@bw300 - INFO-blind)  -0.0356
   bootstrap over seeds   [-0.0497, -0.0231]
   bootstrap over nodes   [-0.0508, -0.0201]
   one node left out      -0.0403 to -0.0311
-  first half   (380)  -0.0228  [-0.0373, -0.0098]
-  second half  (420)  -0.0473  [-0.0658, -0.0300]
+  first half   (190 seeds)  -0.0228  [-0.0405, -0.0079]
+  second half  (210 seeds)  -0.0473  [-0.0688, -0.0279]

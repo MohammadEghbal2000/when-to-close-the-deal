@@ -1,6 +1,6 @@
-"""Post-hoc analyses of the stored main study asked for in review (exploratory; no new runs).
+"""Post-hoc analyses of the stored main study: contracts in doubt and agreements (exploratory; no new runs).
 
-  py -3.12 scripts/analyze_review.py [main]
+  py -3.12 scripts/analyze_doubt.py [main]
 
 1. Monte Carlo standard error of H1 (sd of the seed means / sqrt(n)).
 2. Paired change in agreement rate, EU-ge - EU-blind, pooled impaired, with a cluster-bootstrap CI.

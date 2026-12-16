@@ -1,4 +1,4 @@
-"""Post-hoc reporting for review rounds 2 and 3. Reads stored results only; no new test.
+"""Post-hoc reporting: the exploratory and descriptive numbers of the paper. Reads stored results only; no new test.
 
  1. Ledger of the registered tests: estimate, 95% CI, Monte Carlo SE (seed SD / sqrt(n)), bootstrap tail count,
     raw and Holm-adjusted one-sided p, H4b one-sided bound. Uses the frozen bootstrap (B = 10,000, seed 0), so
@@ -14,7 +14,7 @@
  9. When agreements close (main study), descriptive.
 Sections whose inputs are missing are skipped.
 
-Usage: py -3.12 scripts/report_review2.py   (prints; writes results/review2_report.json)
+Usage: py -3.12 scripts/report_posthoc.py   (prints; writes results/posthoc_report.json)
 """
 import csv, json, os, sys
 from collections import Counter
@@ -310,7 +310,7 @@ def audit():
         below = sum(d["v_rd"] < d["cont"] - 1e-12 for d in dec)
         print(f"     planning steps {steps}; waiting worth more than every bid in {wins}; "
               f"DSO accepts {len(dec)}, worth less than waiting {below}")
-        out[f"N2 {arm}"] = dict(steps=steps, wait_wins=wins, dso_accepts=len(dec), below=below)
+        out[f"accept vs wait {arm}"] = dict(steps=steps, wait_wins=wins, dso_accepts=len(dec), below=below)
     p = "results/audit_events_main.json"
     if not os.path.exists(p):
         OUT["audit"] = out
@@ -418,7 +418,7 @@ def main():
     one_state()
     audit()
     closing()
-    json.dump(OUT, open("results/review2_report.json", "w"), indent=1, default=float)
+    json.dump(OUT, open("results/posthoc_report.json", "w"), indent=1, default=float)
 
 
 if __name__ == "__main__":

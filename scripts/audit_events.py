@@ -1,4 +1,4 @@
-"""Event-level replay of the main study's EU arms (review round 3, A1 and A3). Frozen files untouched.
+"""Event-level replay of the main study's EU arms (post hoc). Frozen files untouched.
 
 Replays every negotiation of EU-blind and EU-ge in the six impaired cells of the main study with the frozen code and logs, for
 both agents, every accept and acknowledgment sent and received, every commitment, and every operator offer below

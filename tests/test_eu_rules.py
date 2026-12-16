@@ -1,4 +1,4 @@
-"""Branches of the EU agent's round that the paper describes (review round 3, A3): a pending accept, round D
+"""Branches of the EU agent's round that the paper describes: a pending accept, round D
 (zero return probability), a hold whose safe bid is worth less than waiting, and the floor. Frozen code, no change."""
 import numpy as np
 import pytest

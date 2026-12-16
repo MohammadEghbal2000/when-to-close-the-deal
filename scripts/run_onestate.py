@@ -1,9 +1,9 @@
-"""Runner for the review-round-2 control (exploratory): run_ext.py plus the arm
+"""Runner for the one-state control (exploratory): run_ext.py plus the arm
 
   ONE-ge   EU-ge planning with one state: the stationary average on-time / late / lost probabilities
            (commneg/onestate.py).
 
-Usage: py -3.12 scripts/run_review2.py --seed0 830000 --n 1000 --tag ctlE --hold tactic --source bank \\
+Usage: py -3.12 scripts/run_onestate.py --seed0 830000 --n 1000 --tag ctlE --hold tactic --source bank \\
            --arms ONE-ge --procs 1
 """
 import os, sys

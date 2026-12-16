@@ -3,7 +3,8 @@
 A negotiation's window lies on one node's link (series <node>_<modulation>). Negotiations on the same node are
 not independent, so besides the bootstrap over seeds this gives (1) a bootstrap over the 11 nodes,
 (2) the range of the estimate when one node is left out, and (3) the estimate in the first and second half of
-the deployment (window position within its series). Negative = A lowers cost.
+the deployment (window position within its series), with whole seeds resampled, as both deadlines of a seed
+fall in the same half. Negative = A lowers cost.
 
 Usage: py -3.12 scripts/analyze_trace_blocks.py devTrace EU-ge@bw300:EU-blind INFO-ge@bw300:INFO-blind
 """
@@ -55,10 +56,12 @@ def main():
         print(f"  bootstrap over seeds   [{lo:+.4f}, {hi:+.4f}]")
         print(f"  bootstrap over nodes   [{nlo:+.4f}, {nhi:+.4f}]")
         print(f"  one node left out      {min(loo):+.4f} to {max(loo):+.4f}")
-        for name, m in [("first half", ~late), ("second half", late)]:
-            Mh = d[m]
-            hlo, hhi = np.percentile(boot(Mh[:, None], lambda X: X.mean()), [2.5, 97.5])
-            print(f"  {name:12s} ({m.sum():3d})  {Mh.mean():+.4f}  [{hlo:+.4f}, {hhi:+.4f}]")
+        L = late.reshape(n, len(Ds))
+        assert (L.all(1) == L.any(1)).all(), "a seed has windows in both halves"
+        for name, m in [("first half", ~L[:, 0]), ("second half", L[:, 0])]:
+            Mh = M[m]                                        # whole seeds, both deadlines
+            hlo, hhi = np.percentile(boot(Mh, lambda X: X.mean()), [2.5, 97.5])
+            print(f"  {name:12s} ({m.sum():3d} seeds)  {Mh.mean():+.4f}  [{hlo:+.4f}, {hhi:+.4f}]")
 
 
 if __name__ == "__main__":

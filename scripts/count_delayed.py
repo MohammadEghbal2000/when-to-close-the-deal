@@ -13,12 +13,13 @@ sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
 sys.path.insert(0, os.path.dirname(__file__))
 from run_direction_a import TAC, arm_cfg
 from commneg import protocol
+from commneg.channel import Channel
 from commneg.parallel import pmap
 
 _LAST = {}
 
 
-class LogChannel(protocol.Channel):
+class LogChannel(Channel):        # the class itself: importing run_ext replaces protocol.Channel by a function
     def transmit(self, direction, t, n_bytes):
         st, late, k = super().transmit(direction, t, n_bytes)
         if direction == 1:

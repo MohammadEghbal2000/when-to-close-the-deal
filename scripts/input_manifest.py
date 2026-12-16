@@ -1,4 +1,4 @@
-"""Manifest of the stored inputs: the LLM caches in bank/ and the measured traces (review round 3, A5). No API call.
+"""Manifest of the stored inputs: the LLM caches in bank/ and the measured traces. No API call.
 
 For every bank/*.jsonl it lists the rows, the distinct cache keys, the SHA-256 of the file and, as content digest,
 a SHA-256 of the sorted keys. With --traces-src (a clone of https://github.com/wine-uoc/wisun_traces, commit

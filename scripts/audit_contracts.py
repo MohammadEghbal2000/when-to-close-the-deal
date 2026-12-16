@@ -1,7 +1,7 @@
-"""Post-hoc audit of the main study (review round 2, N2 and N3): replays EU-blind and EU-ge on the six impaired
+"""Post-hoc audit of the main study (contract states, accept versus wait): replays EU-blind and EU-ge on the six impaired
 cells with extra logging only, and checks that every replayed negotiation matches the stored record.
 
-N3, contract states. Under the receipt rule (paper Sec. III-D) the proposer commits when it receives the accept,
+Contract states. Under the receipt rule (paper Sec. III-D) the proposer commits when it receives the accept,
 the accepter when it receives the acknowledgment. Each negotiation ends in one state:
   none       no accept was sent
   lost       an accept was sent but never reached the proposer (no contract, cost 1)
@@ -10,7 +10,7 @@ the accepter when it receives the acknowledgment. Each negotiation ends in one s
   crossed    both sides sent an accept (crossing accepts)
 and the accepter is the DSO (it accepted the provider's offer) or the provider.
 
-N2, accept versus wait. At each planning step the script records max_c Q(c) ("best") and the hold value ("cont").
+Accept versus wait. At each planning step the script records max_c Q(c) ("best") and the hold value ("cont").
 It counts steps where waiting beats every bid (best < cont) and DSO accept decisions worth less than waiting
 (Uop * RD < cont).
 

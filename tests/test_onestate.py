@@ -1,4 +1,4 @@
-"""commneg/onestate.py: the one-state control (review round 2, N1)."""
+"""commneg/onestate.py: the one-state control."""
 import numpy as np
 from commneg import deadline as DL
 from commneg.config import SimCfg, with_

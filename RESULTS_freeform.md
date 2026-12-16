@@ -44,8 +44,8 @@ Cells with a gain (point ≤ 0): 5 of 6 with free-form text, 4 of 6 with bank te
 
 ## Addendum (2026-12-14)
 
-- F2 was descriptive. Its two-sided bootstrap p-value is 0.96 (`scripts/report_review2.py`, section 1, log
-  `results/review2_analysis.log`). "The bank does not change the result" means only that the difference lies within
+- F2 was descriptive. Its two-sided bootstrap p-value is 0.96 (`scripts/report_posthoc.py`, section 1, log
+  `results/posthoc_analysis.log`). "The bank does not change the result" means only that the difference lies within
   ±0.01 on these 300 instances, for this writer; the replication (`RESULTS_freeform2.md`) gives the same reading.
 - The extractor found a cue in 45.6% of the free-form "neutral" messages (492 of 1,078); the 46% above is this
   number rounded.
