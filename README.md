@@ -2,6 +2,8 @@
 
 **Authors:** Mohammad Eghbal Kordi (Dipartimento di Automatica e Informatica, Politecnico di Torino); Mohammad Hossein Yaghmaee Moghaddam (Ferdowsi University of Mashhad)
 
+**Archived release for the paper:** tag `iotj-v2.2`, [doi:10.5281/zenodo.25363186](https://doi.org/10.5281/zenodo.25363186) (Zenodo; all versions: [doi:10.5281/zenodo.25363185](https://doi.org/10.5281/zenodo.25363185)).
+
 Simulator (`commneg`), data and pre-registered analyses for the paper above. A DSO agent negotiates
 emergency flexibility with an aggregator over a lossy field network; a burst filter and an
 expected-utility closing rule decide **when to close**. The main study uses real LLM text through a

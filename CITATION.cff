@@ -8,6 +8,9 @@ authors:
   - family-names: Yaghmaee Moghaddam
     given-names: Mohammad Hossein
 repository-code: "https://github.com/MohammadEghbal2000/when-to-close-the-deal"
+version: iotj-v2.2
+doi: 10.5281/zenodo.25363186
+date-released: 2026-12-18
 keywords:
   - automated negotiation
   - demand response
